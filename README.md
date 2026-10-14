@@ -53,3 +53,5 @@ Requiere los jars de `libs/` (ver `libs/README.md`). Se compila con Java 17 (Gra
 
 El informe con la checklist de tipos de señal, fotos y prioridades está en Claude Docs:
 https://claude.ai/code/artifact/66af807a-f5f0-4a08-ba9c-d89ca162249a
+
+Copia local (sin la checklist editable): [`docs/catalogo-senales.md`](docs/catalogo-senales.md), con las fotos en `docs/fotos/`.
