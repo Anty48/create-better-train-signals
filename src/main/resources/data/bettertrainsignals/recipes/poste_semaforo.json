@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "W",
+    "G"
+  ],
+  "key": {
+    "W": {
+      "item": "minecraft:white_concrete"
+    },
+    "G": {
+      "item": "minecraft:gray_concrete"
+    }
+  },
+  "result": {
+    "item": "bettertrainsignals:poste_semaforo",
+    "count": 4
+  }
+}

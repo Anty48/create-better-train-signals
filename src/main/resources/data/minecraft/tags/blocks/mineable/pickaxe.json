@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "bettertrainsignals:semaforo_basico",
+    "bettertrainsignals:poste_semaforo",
+    "bettertrainsignals:semaforo_cima"
+  ]
+}

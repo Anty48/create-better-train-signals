@@ -13,18 +13,21 @@ import com.simibubi.create.content.trains.signal.SignalPropagator;
 import net.minecraft.core.BlockPos;
 
 /**
- * Lectura del grafo de vias de Create (solo servidor) para calcular el ambar.
+ * Lectura del grafo de vias de Create (solo servidor) para el anuncio de parada.
  *
  * Create ya resuelve "que senales cierran la seccion que hay detras de esta" para sus senales de cruce
- * (SignalBoundary#resolveSignalChain usa SignalPropagator#collectChainedSignals). Reutilizamos lo mismo:
- * si alguna de esas senales siguientes esta en rojo, la nuestra pasa a ambar.
+ * (SignalBoundary#resolveSignalChain usa SignalPropagator#collectChainedSignals). Reutilizamos lo mismo
+ * para encontrar el semaforo siguiente cuando el jugador no ha enlazado ninguno.
  */
 public final class LecturaVia {
 
+    /** Senal siguiente: frontera de Create, sentido de esa frontera y posicion de su cabeza. */
+    public record Objetivo(UUID frontera, boolean lado, BlockPos pos) {}
+
     /** Grafo que contiene esta frontera, o null si no esta en ninguno (via rota, recien cargado...). */
-    public static TrackGraph buscarGrafo(SignalBoundary frontera) {
+    public static TrackGraph buscarGrafo(UUID frontera) {
         for (TrackGraph grafo : Create.RAILWAYS.trackNetworks.values())
-            if (grafo.getPoint(EdgePointType.SIGNAL, frontera.id) != null)
+            if (grafo.getPoint(EdgePointType.SIGNAL, frontera) != null)
                 return grafo;
         return null;
     }
@@ -43,22 +46,33 @@ public final class LecturaVia {
     }
 
     /**
-     * Devuelve true si alguna senal siguiente (con cabeza en ese lado) esta en rojo,
-     * false si ninguna lo esta, o null si el mapa ya no es valido y hay que recalcularlo.
+     * De las senales siguientes, la que tiene la cabeza mas cerca de {@code desde} (sin mirar bifurcaciones:
+     * casi siempre es la buena). Null si ninguna tiene cabeza en ese sentido.
      */
-    public static Boolean algunaEnRojo(TrackGraph grafo, Map<UUID, Boolean> siguientes) {
-        boolean rojo = false;
+    public static Objetivo masCercana(TrackGraph grafo, Map<UUID, Boolean> siguientes, BlockPos desde) {
+        Objetivo mejor = null;
+        double mejorDist = Double.MAX_VALUE;
         for (Map.Entry<UUID, Boolean> e : siguientes.entrySet()) {
             SignalBoundary otra = grafo.getPoint(EdgePointType.SIGNAL, e.getKey());
             if (otra == null)
-                return null;
-            boolean ladoOtra = e.getValue();
-            if (otra.blockEntities.get(ladoOtra).isEmpty())
-                continue; // frontera sin cabeza en ese sentido: no muestra nada, no cuenta
-            if (otra.cachedStates.get(ladoOtra) == SignalState.RED)
-                rojo = true;
+                continue;
+            for (BlockPos cabeza : otra.blockEntities.get(e.getValue()).keySet()) {
+                double d = cabeza.distSqr(desde);
+                if (d < mejorDist) {
+                    mejorDist = d;
+                    mejor = new Objetivo(e.getKey(), e.getValue(), cabeza);
+                }
+            }
         }
-        return rojo;
+        return mejor;
+    }
+
+    /** True si ese sentido de esa frontera esta en rojo (via ocupada). False si no existe. */
+    public static boolean enRojo(TrackGraph grafo, UUID frontera, boolean lado) {
+        if (grafo == null)
+            return false;
+        SignalBoundary senal = grafo.getPoint(EdgePointType.SIGNAL, frontera);
+        return senal != null && senal.cachedStates.get(lado) == SignalState.RED;
     }
 
     private LecturaVia() {}

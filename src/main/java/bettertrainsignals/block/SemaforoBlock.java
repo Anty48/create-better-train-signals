@@ -1,0 +1,188 @@
+package bettertrainsignals.block;
+
+import com.simibubi.create.AllItems;
+import com.simibubi.create.content.trains.signal.SignalBlock;
+import com.simibubi.create.content.trains.signal.SignalBlockEntity;
+
+import bettertrainsignals.ModBlocks;
+import bettertrainsignals.red.AbrirVentana;
+import bettertrainsignals.red.GuardarDefecto;
+import bettertrainsignals.senal.RegistroSemaforos;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Mirror;
+import net.minecraft.world.level.block.Rotation;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
+import net.minecraft.world.level.block.state.properties.DirectionProperty;
+import net.minecraft.world.level.block.state.properties.IntegerProperty;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.Shapes;
+import net.minecraft.world.phys.shapes.VoxelShape;
+
+/**
+ * Semaforo basico espanol. Hereda la senal de Create entera (enlace a la via, tipo entrada/cruce con la llave,
+ * rojo forzado por redstone, salida para comparador); le anadimos orientacion, numero de luces y la ventana.
+ */
+public class SemaforoBlock extends SignalBlock {
+    /** Hacia donde miran las luces (hacia el tren que llega). */
+    public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
+    /** Numero de luces: cambia el modelo (la placa es mas o menos alta). */
+    public static final IntegerProperty LUCES = IntegerProperty.create("luces", 2, 4);
+    /** Alguna luz encendida: el bloque da luz. */
+    public static final BooleanProperty ENCENDIDA = BooleanProperty.create("encendida");
+
+    /** El modelo esta escalado 1.2 desde el centro del bloque (ver tools/generar_recursos.py). */
+    public static final double ESCALA = 1.2;
+    /** Parte de abajo de la placa en el modelo de Blockbench, segun el numero de luces (2, 3, 4). */
+    private static final double[] PLACA_ABAJO = {11.5, 5.5, -0.5};
+
+    /** [luces - 2][direccion 2D]: mastil y placa (lo que cae dentro de este bloque). */
+    private static final VoxelShape[][] FORMAS = new VoxelShape[3][4];
+
+    static {
+        for (int n = 2; n <= 4; n++) {
+            VoxelShape norte = Shapes.or(
+                    caja(6, 0, 6, 10, 16, 10),
+                    caja(3, Math.max(0, PLACA_ABAJO[n - 2] * ESCALA), 2.5, 13, 16, 6));
+            for (Direction d : Direction.Plane.HORIZONTAL)
+                FORMAS[n - 2][d.get2DDataValue()] = girar(norte, d);
+        }
+    }
+
+    /** Caja con X/Z del modelo de Blockbench escaladas (Y ya en pixeles del bloque). */
+    static VoxelShape caja(double x0, double y0, double z0, double x1, double y1, double z1) {
+        return Block.box(8 + (x0 - 8) * ESCALA, y0, 8 + (z0 - 8) * ESCALA, 8 + (x1 - 8) * ESCALA, y1, 8 + (z1 - 8) * ESCALA);
+    }
+
+    public SemaforoBlock(Properties properties) {
+        super(properties);
+        registerDefaultState(defaultBlockState().setValue(FACING, Direction.NORTH).setValue(LUCES, 3).setValue(ENCENDIDA, false));
+    }
+
+    @Override
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+        super.createBlockStateDefinition(builder);
+        builder.add(FACING, LUCES, ENCENDIDA);
+    }
+
+    @Override
+    public BlockState getStateForPlacement(BlockPlaceContext context) {
+        BlockState estado = super.getStateForPlacement(context);
+        return estado == null ? null : estado.setValue(FACING, context.getHorizontalDirection().getOpposite());
+    }
+
+    @Override
+    public BlockState rotate(BlockState state, Rotation rotation) {
+        return state.setValue(FACING, rotation.rotate(state.getValue(FACING)));
+    }
+
+    @Override
+    public BlockState mirror(BlockState state, Mirror mirror) {
+        return state.rotate(mirror.getRotation(state.getValue(FACING)));
+    }
+
+    @Override
+    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+        return FORMAS[state.getValue(LUCES) - 2][state.getValue(FACING).get2DDataValue()];
+    }
+
+    /** Clic derecho con la mano vacia (o con algo que no sea un bloque ni la llave): abre la ventana. */
+    @Override
+    public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand,
+                                 BlockHitResult hit) {
+        ItemStack enMano = player.getItemInHand(hand);
+        if (enMano.is(AllItems.WRENCH.get()) || enMano.getItem() instanceof BlockItem)
+            return InteractionResult.PASS;
+        if (level.isClientSide)
+            return InteractionResult.SUCCESS;
+        if (player instanceof ServerPlayer jugador && level.getBlockEntity(pos) instanceof SemaforoBlockEntity be)
+            AbrirVentana.enviar(jugador, be);
+        return InteractionResult.CONSUME;
+    }
+
+    /** Al colocarlo se le pone la configuracion que el jugador guardo como predeterminada. */
+    @Override
+    public void setPlacedBy(Level level, BlockPos pos, BlockState state, LivingEntity placer, ItemStack stack) {
+        super.setPlacedBy(level, pos, state, placer, stack);
+        if (level.isClientSide)
+            return;
+        ponerCima(level, pos, state);
+        if (!(placer instanceof Player jugador))
+            return;
+        CompoundTag defecto = GuardarDefecto.leer(jugador);
+        if (defecto != null && level.getBlockEntity(pos) instanceof SemaforoBlockEntity be) {
+            be.config.cargar(defecto);
+            be.config.quitarEnlaces();
+            be.ajustarEstadoLuces();
+            be.notifyUpdate();
+        }
+    }
+
+    @Override
+    public void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean isMoving) {
+        if (!level.isClientSide && !state.is(newState.getBlock()) && level.getServer() != null)
+            RegistroSemaforos.de(level.getServer()).quitar(level.dimension(), pos);
+        super.onRemove(state, level, pos, newState, isMoving);
+    }
+
+    /** La cabeza sobresale por arriba: un bloque invisible encima recibe los clics (si el hueco esta libre). */
+    public static void ponerCima(Level level, BlockPos pos, BlockState state) {
+        BlockPos arriba = pos.above();
+        BlockState hay = level.getBlockState(arriba);
+        BlockState cima = ModBlocks.CIMA.get().defaultBlockState()
+                .setValue(SemaforoCimaBlock.FACING, state.getValue(FACING))
+                .setValue(SemaforoCimaBlock.ENCENDIDA, state.getValue(ENCENDIDA));
+        if (hay.is(ModBlocks.CIMA.get()) ? hay != cima : hay.isAir())
+            level.setBlock(arriba, cima, 3);
+    }
+
+    /** Cambia si da luz (el bloque y su cima). */
+    public static void ponerEncendida(Level level, BlockPos pos, boolean encendida) {
+        BlockState estado = level.getBlockState(pos);
+        if (estado.hasProperty(ENCENDIDA) && estado.getValue(ENCENDIDA) != encendida)
+            level.setBlock(pos, estado.setValue(ENCENDIDA, encendida), 3);
+        BlockState cima = level.getBlockState(pos.above());
+        if (cima.hasProperty(SemaforoCimaBlock.ENCENDIDA) && cima.getValue(SemaforoCimaBlock.ENCENDIDA) != encendida)
+            level.setBlock(pos.above(), cima.setValue(SemaforoCimaBlock.ENCENDIDA, encendida), 3);
+    }
+
+    @Override
+    public BlockEntityType<? extends SignalBlockEntity> getBlockEntityType() {
+        return ModBlocks.SEMAFORO_BE.get();
+    }
+
+    /** Gira una forma pensada mirando al norte hacia {@code hacia}. */
+    static VoxelShape girar(VoxelShape forma, Direction hacia) {
+        VoxelShape[] res = {Shapes.empty()};
+        int vueltas = (hacia.get2DDataValue() - Direction.NORTH.get2DDataValue() + 4) % 4;
+        forma.forAllBoxes((x0, y0, z0, x1, y1, z1) -> {
+            double ax = x0, az = z0, bx = x1, bz = z1;
+            for (int i = 0; i < vueltas; i++) { // 90 grados en sentido horario visto desde arriba
+                double nax = 1 - bz, nbx = 1 - az;
+                az = ax;
+                bz = bx;
+                ax = nax;
+                bx = nbx;
+            }
+            res[0] = Shapes.or(res[0], Shapes.box(ax, y0, az, bx, y1, bz));
+        });
+        return res[0];
+    }
+}

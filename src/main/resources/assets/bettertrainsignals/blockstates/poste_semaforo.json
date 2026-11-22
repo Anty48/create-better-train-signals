@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "base=true": {
+      "model": "bettertrainsignals:block/poste"
+    },
+    "base=false": {
+      "model": "bettertrainsignals:block/poste_sin_base"
+    }
+  }
+}

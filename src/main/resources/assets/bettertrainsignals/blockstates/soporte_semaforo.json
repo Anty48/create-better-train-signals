@@ -1,8 +1,0 @@
-{
-  "variants": {
-    "facing=north": { "model": "bettertrainsignals:block/soporte_provisional" },
-    "facing=east":  { "model": "bettertrainsignals:block/soporte_provisional", "y": 90 },
-    "facing=south": { "model": "bettertrainsignals:block/soporte_provisional", "y": 180 },
-    "facing=west":  { "model": "bettertrainsignals:block/soporte_provisional", "y": 270 }
-  }
-}

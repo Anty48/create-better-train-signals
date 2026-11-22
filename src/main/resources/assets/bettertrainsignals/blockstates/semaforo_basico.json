@@ -1,0 +1,49 @@
+{
+  "variants": {
+    "facing=north,luces=2": {
+      "model": "bettertrainsignals:block/semaforo_2"
+    },
+    "facing=north,luces=3": {
+      "model": "bettertrainsignals:block/semaforo_3"
+    },
+    "facing=north,luces=4": {
+      "model": "bettertrainsignals:block/semaforo_4"
+    },
+    "facing=east,luces=2": {
+      "model": "bettertrainsignals:block/semaforo_2",
+      "y": 90
+    },
+    "facing=east,luces=3": {
+      "model": "bettertrainsignals:block/semaforo_3",
+      "y": 90
+    },
+    "facing=east,luces=4": {
+      "model": "bettertrainsignals:block/semaforo_4",
+      "y": 90
+    },
+    "facing=south,luces=2": {
+      "model": "bettertrainsignals:block/semaforo_2",
+      "y": 180
+    },
+    "facing=south,luces=3": {
+      "model": "bettertrainsignals:block/semaforo_3",
+      "y": 180
+    },
+    "facing=south,luces=4": {
+      "model": "bettertrainsignals:block/semaforo_4",
+      "y": 180
+    },
+    "facing=west,luces=2": {
+      "model": "bettertrainsignals:block/semaforo_2",
+      "y": 270
+    },
+    "facing=west,luces=3": {
+      "model": "bettertrainsignals:block/semaforo_3",
+      "y": 270
+    },
+    "facing=west,luces=4": {
+      "model": "bettertrainsignals:block/semaforo_4",
+      "y": 270
+    }
+  }
+}

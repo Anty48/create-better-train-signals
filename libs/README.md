@@ -9,3 +9,6 @@ Jars necesarios para compilar y lanzar el `runClient` (no se suben al repo). Nom
 | `jei-15.62.0.217.jar` | JEI 1.20.1 forge 15.62.0.217 (solo para probar) |
 
 Son los mismos que usa `Spanish-Canteliver/libs/`; se copiaron de ahí.
+
+Para `runClient` hace falta además `run/mods/mixinextras-0.4.1.jar` (Create lo lleva dentro, pero aquí se le quitó
+el jar-in-jar). Se copia de `../Spanish-Canteliver/libs/`.
