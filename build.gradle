@@ -1,0 +1,78 @@
+plugins {
+    id 'java-library'
+    id 'eclipse'
+    id 'idea'
+    id 'net.neoforged.moddev' version '2.0.146'
+}
+
+version = mod_version
+group = mod_group_id
+
+base {
+    // Sufijo -neoforge para distinguirlo del jar de Forge 1.20.1 (bettertrainsignals-<version>.jar).
+    archivesName = "${mod_id}-neoforge"
+}
+
+// Minecraft 1.21.1 corre sobre Java 21.
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+neoForge {
+    version = project.neo_version
+
+    runs {
+        configureEach {
+            gameDirectory = project.file('run')
+            systemProperty 'forge.logging.markers', 'REGISTRIES'
+            logLevel = org.slf4j.event.Level.INFO
+        }
+        client {
+            client()
+            programArguments.addAll '--width', '1280', '--height', '720'
+        }
+        server {
+            server()
+            programArgument '--nogui'
+        }
+    }
+
+    mods {
+        "${mod_id}" {
+            sourceSet(sourceSets.main)
+        }
+    }
+}
+
+repositories {
+    // Jars de Create y sus dependencias PARA NeoForge 1.21.1 en ./libs (nombre: artefacto-version.jar).
+    // Ver libs/README.md.
+    flatDir {
+        dir 'libs'
+    }
+}
+
+dependencies {
+    implementation 'local:create:6.0.8'  // copia SIN jar-in-jar (Registrate & co. van aparte)
+    implementation 'local:flywheel:1.0.5'
+    implementation 'local:ponder:1.0.64'
+    implementation 'local:registrate:1.3.0'
+}
+
+tasks.named('processResources', ProcessResources).configure {
+    var replaceProperties = [
+            minecraft_version: minecraft_version, minecraft_version_range: minecraft_version_range,
+            neo_version: neo_version, neo_version_range: neo_version_range,
+            loader_version_range: loader_version_range,
+            mod_id: mod_id, mod_name: mod_name, mod_license: mod_license, mod_version: mod_version,
+            mod_authors: mod_authors, mod_description: mod_description,
+            create_version_range: create_version_range,
+    ]
+    inputs.properties replaceProperties
+
+    filesMatching(['META-INF/neoforge.mods.toml', 'pack.mcmeta']) {
+        expand replaceProperties + [project: project]
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}

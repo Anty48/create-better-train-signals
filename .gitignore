@@ -1,0 +1,15 @@
+# Gradle / IDE
+.gradle/
+build/
+out/
+run/
+run-data/
+.idea/
+*.iml
+.vscode/
+bin/
+*.log
+
+# Jars de terceros: no se redistribuyen (ver libs/README.md)
+libs/*.jar
+/*.jar

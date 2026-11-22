@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "S",
+    "N",
+    "D"
+  ],
+  "key": {
+    "S": {
+      "item": "create:track_signal"
+    },
+    "N": {
+      "item": "create:nixie_tube"
+    },
+    "D": {
+      "item": "minecraft:black_dye"
+    }
+  },
+  "result": {
+    "id": "bettertrainsignals:semaforo_basico",
+    "count": 1
+  }
+}
