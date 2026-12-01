@@ -5,17 +5,24 @@ import java.util.List;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
+import com.simibubi.create.AllPartialModels;
 import com.simibubi.create.content.trains.signal.SignalBlockEntity.OverlayState;
 import com.simibubi.create.content.trains.signal.SignalBoundary;
 import com.simibubi.create.content.trains.track.ITrackBlock;
 import com.simibubi.create.content.trains.track.TrackTargetingBehaviour;
 import com.simibubi.create.content.trains.track.TrackTargetingBehaviour.RenderedTrackOverlayType;
 
+import dev.engine_room.flywheel.lib.transform.TransformStack;
+import net.createmod.catnip.levelWrappers.SchematicLevel;
+import net.createmod.ponder.api.level.PonderLevel;
+
 import bettertrainsignals.BetterTrainSignals;
 import bettertrainsignals.block.SemaforoBlock;
 import bettertrainsignals.block.SemaforoBlockEntity;
+import bettertrainsignals.senal.Baliza;
 import bettertrainsignals.senal.ConfigSemaforo;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
@@ -34,7 +41,8 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
- * Pinta las bombillas (el modelo del bloque no las lleva) y la marca de la senal sobre la via igual que Create.
+ * Pinta las bombillas (el modelo del bloque no las lleva) y, sobre la via enlazada, la marca escogida en la
+ * ventana: la placa de Create o una baliza, corrida a un lado si se ha pedido.
  * Encendida: nucleo del color (algo mas blanco) a brillo maximo, cristal del mismo color translucido y encima
  * el mismo cristal sumando color, que brilla mas en el centro (ver {@link TiposRender}).
  * Apagada: nucleo y cristal con la textura del nixie tube apagado, mas gris. Todo a escala 1.2 como el modelo.
@@ -51,14 +59,21 @@ public class SemaforoRenderer implements BlockEntityRenderer<SemaforoBlockEntity
     private static final float ALFA_BRILLO = 0.3f;
     /** Cuanto se acerca el nucleo encendido al blanco (parece que brilla mas). */
     private static final float BLANCO_NUCLEO = 0.3f;
-    /** Distancia entre luces en el modelo de Blockbench (6 px). */
-    private static final float PASO = 6 / 16f;
+    /** Las luces que parpadean van encendidas la primera mitad de cada periodo (en ticks): una vez por segundo. */
+    private static final int PERIODO_PARPADEO = 20;
 
-    private final RandomSource azar = RandomSource.create();
+    /**
+     * Cuanto se sube la baliza respecto a donde Create pone su placa. En via recta el origen de Create queda en el
+     * suelo del bloque y la cabeza del rail (donde van las ruedas) llega a 5.54 px: la cara de arriba de la baliza
+     * (6 px en Blockbench) queda a 6.5 px, menos de 1 px por encima del rail. Las rampas quedan hundidas en el suelo.
+     */
+    private static final float ALTURA = 0.5f / 16;
+
+    private static final RandomSource AZAR = RandomSource.create();
 
     public SemaforoRenderer(BlockEntityRendererProvider.Context context) {}
 
-    private static ResourceLocation modelo(String nombre) {
+    static ResourceLocation modelo(String nombre) {
         return new ResourceLocation(BetterTrainSignals.MOD_ID, "block/" + nombre);
     }
 
@@ -71,7 +86,7 @@ public class SemaforoRenderer implements BlockEntityRenderer<SemaforoBlockEntity
 
     private void renderLuces(SemaforoBlockEntity be, PoseStack ms, MultiBufferSource buffer, int light) {
         BlockState estado = be.getBlockState();
-        if (!estado.hasProperty(SemaforoBlock.FACING))
+        if (!estado.hasProperty(SemaforoBlock.FACING) || !(estado.getBlock() instanceof SemaforoBlock semaforo))
             return;
         var modelos = Minecraft.getInstance().getModelManager();
         BakedModel nucleo = modelos.getModel(NUCLEO), cristal = modelos.getModel(CRISTAL);
@@ -79,18 +94,23 @@ public class SemaforoRenderer implements BlockEntityRenderer<SemaforoBlockEntity
         List<ConfigSemaforo.Luz> luces = be.config.luces;
         int n = Math.min(luces.size(), estado.getValue(SemaforoBlock.LUCES));
 
-        Direction cara = estado.getValue(SemaforoBlock.FACING);
         ms.pushPose();
-        ms.translate(0.5, 0, 0.5);
-        ms.mulPose(Axis.YP.rotationDegrees(180 - cara.toYRot())); // NORTH = sin giro
-        float escala = (float) SemaforoBlock.ESCALA; // igual que el modelo del bloque
+        ms.translate(0.5, estado.getValue(SemaforoBlock.MEDIO) ? -0.5 : 0, 0.5);
+        // NORTH = sin giro; en diagonal, 45 grados mas (en sentido horario, como el modelo)
+        ms.mulPose(Axis.YP.rotationDegrees(180 - bettertrainsignals.block.Diagonal.yaw(estado, SemaforoBlock.FACING)));
+        float escala = semaforo.escalaModelo(); // igual que el modelo del bloque
         ms.scale(escala, escala, escala);
         ms.translate(-0.5, 0, -0.5);
+        Level level = be.getLevel();
+        // reloj de animacion de catnip: va tambien en Ponder (y no se para con el juego en pausa)
+        boolean faseEncendida = level == null
+                || net.createmod.catnip.animation.AnimationTickHolder.getTicks(level) % PERIODO_PARPADEO < PERIODO_PARPADEO / 2;
         for (int i = 0; i < n; i++) {
             ConfigSemaforo.Luz luz = luces.get(i);
             ms.pushPose();
-            ms.translate(0, -PASO * i, 0);
-            if (be.encendida(i)) {
+            float[] d = semaforo.desplazamientoLuz(estado.getValue(SemaforoBlock.ESTILO), i); // bombillas: en la primera luz
+            ms.translate(d[0] / 16, d[1] / 16, 0);
+            if (be.encendida(i) && (!luz.parpadea() || faseEncendida)) {
                 float r = (luz.color() >> 16 & 0xFF) / 255f, g = (luz.color() >> 8 & 0xFF) / 255f, b = (luz.color() & 0xFF) / 255f;
                 pintar(ms, buffer.getBuffer(RenderType.beaconBeam(InventoryMenu.BLOCK_ATLAS, false)), nucleo,
                         Mth.lerp(BLANCO_NUCLEO, r, 1), Mth.lerp(BLANCO_NUCLEO, g, 1), Mth.lerp(BLANCO_NUCLEO, b, 1), 1,
@@ -98,8 +118,8 @@ public class SemaforoRenderer implements BlockEntityRenderer<SemaforoBlockEntity
                 pintar(ms, buffer.getBuffer(TiposRender.CRISTAL), cristal, r, g, b, ALFA_CRISTAL, LightTexture.FULL_BRIGHT);
                 pintar(ms, buffer.getBuffer(TiposRender.BRILLO), cristal, r, g, b, ALFA_BRILLO, LightTexture.FULL_BRIGHT);
             } else {
+                // apagada: solo el cristal (el nucleo queda dentro y no se veria; pintarlo solo hace parpadear)
                 VertexConsumer vc = buffer.getBuffer(RenderType.entityTranslucentCull(InventoryMenu.BLOCK_ATLAS));
-                pintar(ms, vc, nucleoApagado, 1, 1, 1, 1, light);
                 pintar(ms, vc, cristalApagado, 1, 1, 1, 1, light);
             }
             ms.popPose();
@@ -107,21 +127,67 @@ public class SemaforoRenderer implements BlockEntityRenderer<SemaforoBlockEntity
         ms.popPose();
     }
 
-    private void pintar(PoseStack ms, VertexConsumer vc, BakedModel modelo, float r, float g, float b, float a, int luz) {
+    static void pintar(PoseStack ms, VertexConsumer vc, BakedModel modelo, float r, float g, float b, float a, int luz) {
         PoseStack.Pose pose = ms.last();
         for (Direction d : Direction.values())
-            for (BakedQuad q : modelo.getQuads(null, d, azar))
+            for (BakedQuad q : modelo.getQuads(null, d, AZAR))
                 vc.putBulkData(pose, q, r, g, b, a, luz, OverlayTexture.NO_OVERLAY, false);
-        for (BakedQuad q : modelo.getQuads(null, null, azar))
+        for (BakedQuad q : modelo.getQuads(null, null, AZAR))
             vc.putBulkData(pose, q, r, g, b, a, luz, OverlayTexture.NO_OVERLAY, false);
     }
 
-    /** Igual que SignalRenderer de Create: dibuja la marca de la senal sobre la via enlazada. */
+    /** Un modelo de bloque con su estado y sus datos (texturas copiadas), sin tinte (vista previa de la ventana). */
+    static void pintarConDatos(PoseStack ms, VertexConsumer vc, BakedModel modelo, BlockState estado,
+                               net.minecraftforge.client.model.data.ModelData datos, int tinte, int tinte2, int luz) {
+        PoseStack.Pose pose = ms.last();
+        List<BakedQuad> quads = new java.util.ArrayList<>(modelo.getQuads(estado, null, AZAR, datos, null));
+        for (Direction d : Direction.values())
+            quads.addAll(modelo.getQuads(estado, d, AZAR, datos, null));
+        for (BakedQuad q : quads) // tintindex 0: color del cuerpo; 1: color del borde
+            if (q.isTinted() && q.getTintIndex() <= 1) {
+                int c = q.getTintIndex() == 0 ? tinte : tinte2;
+                vc.putBulkData(pose, q, (c >> 16 & 0xFF) / 255f, (c >> 8 & 0xFF) / 255f, (c & 0xFF) / 255f, 1, luz,
+                        OverlayTexture.NO_OVERLAY, false);
+            } else
+                vc.putBulkData(pose, q, 1, 1, 1, 1, luz, OverlayTexture.NO_OVERLAY, false);
+    }
+
+    /** Una bombilla encendida de ese color, opaca (vista previa de la ventana). */
+    static void pintarFoco(PoseStack ms, VertexConsumer vc, float r, float g, float b) {
+        var modelos = Minecraft.getInstance().getModelManager();
+        pintar(ms, vc, modelos.getModel(CRISTAL), r * 0.8f, g * 0.8f, b * 0.8f, 1, LightTexture.FULL_BRIGHT);
+        pintar(ms, vc, modelos.getModel(NUCLEO), Mth.lerp(BLANCO_NUCLEO, r, 1), Mth.lerp(BLANCO_NUCLEO, g, 1),
+                Mth.lerp(BLANCO_NUCLEO, b, 1), 1, LightTexture.FULL_BRIGHT);
+    }
+
+    /** Modelo de la baliza segun el tipo y el material (los genera tools/generar_recursos.py). */
+    public static ResourceLocation modeloBaliza(Baliza.Tipo tipo, ResourceLocation material) {
+        return modelo(tipo == Baliza.Tipo.PEQUENA ? "baliza/pequena_" + material.getPath() : "baliza/normal_" + material.getPath());
+    }
+
+    /** Pinta la marca tal cual, sin subirla ni correrla (tambien para la vista previa de la ventana). */
+    public static void pintarBaliza(PoseStack ms, VertexConsumer vc, Baliza.Tipo tipo, ResourceLocation material,
+                                    boolean doble, int luz) {
+        BakedModel modelo = tipo != Baliza.Tipo.CREATE
+                ? Minecraft.getInstance().getModelManager().getModel(modeloBaliza(tipo, material))
+                : (doble ? AllPartialModels.TRACK_SIGNAL_DUAL_OVERLAY : AllPartialModels.TRACK_SIGNAL_OVERLAY).get();
+        pintar(ms, vc, modelo, 1, 1, 1, 1, luz);
+    }
+
+    /**
+     * Como TrackTargetingBehaviour.render de Create (que usa SignalRenderer): la via coloca y orienta la placa
+     * (recta, curva, en pendiente o inclinada) y la flecha apunta igual que la de Create; pero en lugar de su
+     * placa se pinta la baliza, a la altura del rail. Con el tipo CREATE se pinta la placa de Create donde la
+     * pone Create. Despues se corre de lado el ajuste lateral (+X = derecha mirando hacia donde apunta la flecha).
+     */
     private void renderMarcaVia(SemaforoBlockEntity be, PoseStack ms, MultiBufferSource buffer, int light, int overlay) {
         TrackTargetingBehaviour<SignalBoundary> objetivo = be.edgePoint;
         BlockPos posVia = objetivo.getGlobalPosition();
         Level level = be.getLevel();
-        if (level == null || !(level.getBlockState(posVia).getBlock() instanceof ITrackBlock))
+        if (level == null || level instanceof SchematicLevel && !(level instanceof PonderLevel))
+            return;
+        BlockState via = level.getBlockState(posVia);
+        if (!(via.getBlock() instanceof ITrackBlock track))
             return;
         OverlayState marca = be.getOverlay();
         if (marca == OverlayState.SKIP)
@@ -132,8 +198,14 @@ public class SemaforoRenderer implements BlockEntityRenderer<SemaforoBlockEntity
         ms.translate(rel.getX(), rel.getY(), rel.getZ());
         RenderedTrackOverlayType tipo = marca == OverlayState.DUAL
                 ? RenderedTrackOverlayType.DUAL_SIGNAL : RenderedTrackOverlayType.SIGNAL;
-        TrackTargetingBehaviour.render(level, posVia, objetivo.getTargetDirection(), objetivo.getTargetBezier(), ms,
-                buffer, light, overlay, tipo, 1);
+        if (track.prepareTrackOverlay(TransformStack.of(ms), level, posVia, via, objetivo.getTargetBezier(),
+                objetivo.getTargetDirection(), tipo) != null) {
+            ms.translate(be.config.lateral / 16f, be.config.baliza == Baliza.Tipo.CREATE ? 0 : ALTURA, 0);
+            pintarBaliza(ms, buffer.getBuffer(RenderType.entityCutout(InventoryMenu.BLOCK_ATLAS)), be.config.baliza,
+                    be.config.baliza == Baliza.Tipo.PEQUENA ? be.config.metal : be.config.material,
+                    tipo == RenderedTrackOverlayType.DUAL_SIGNAL,
+                    LevelRenderer.getLightColor(level, posVia));
+        }
         ms.popPose();
     }
 

@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "base=true,doble=false,diagonal=false": {
+      "model": "bettertrainsignals:block/medio_poste"
+    },
+    "base=false,doble=false,diagonal=false": {
+      "model": "bettertrainsignals:block/medio_poste_sin_base"
+    },
+    "base=true,doble=true,diagonal=false": {
+      "model": "bettertrainsignals:block/poste"
+    },
+    "base=false,doble=true,diagonal=false": {
+      "model": "bettertrainsignals:block/poste_sin_base"
+    },
+    "base=true,doble=false,diagonal=true": {
+      "model": "bettertrainsignals:block/medio_poste_diag"
+    },
+    "base=false,doble=false,diagonal=true": {
+      "model": "bettertrainsignals:block/medio_poste_sin_base_diag"
+    },
+    "base=true,doble=true,diagonal=true": {
+      "model": "bettertrainsignals:block/poste_diag"
+    },
+    "base=false,doble=true,diagonal=true": {
+      "model": "bettertrainsignals:block/poste_sin_base_diag"
+    }
+  }
+}

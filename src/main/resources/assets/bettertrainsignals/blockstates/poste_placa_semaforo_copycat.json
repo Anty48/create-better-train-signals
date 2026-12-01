@@ -1,0 +1,64 @@
+{
+  "variants": {
+    "base=true,facing=north,diagonal=false": {
+      "model": "bettertrainsignals:block/poste_placa_copycat"
+    },
+    "base=true,facing=north,diagonal=true": {
+      "model": "bettertrainsignals:block/poste_placa_copycat_diag"
+    },
+    "base=false,facing=north,diagonal=false": {
+      "model": "bettertrainsignals:block/poste_placa_sin_base_copycat"
+    },
+    "base=false,facing=north,diagonal=true": {
+      "model": "bettertrainsignals:block/poste_placa_sin_base_copycat_diag"
+    },
+    "base=true,facing=east,diagonal=false": {
+      "model": "bettertrainsignals:block/poste_placa_copycat",
+      "y": 90
+    },
+    "base=true,facing=east,diagonal=true": {
+      "model": "bettertrainsignals:block/poste_placa_copycat_diag",
+      "y": 90
+    },
+    "base=false,facing=east,diagonal=false": {
+      "model": "bettertrainsignals:block/poste_placa_sin_base_copycat",
+      "y": 90
+    },
+    "base=false,facing=east,diagonal=true": {
+      "model": "bettertrainsignals:block/poste_placa_sin_base_copycat_diag",
+      "y": 90
+    },
+    "base=true,facing=south,diagonal=false": {
+      "model": "bettertrainsignals:block/poste_placa_copycat",
+      "y": 180
+    },
+    "base=true,facing=south,diagonal=true": {
+      "model": "bettertrainsignals:block/poste_placa_copycat_diag",
+      "y": 180
+    },
+    "base=false,facing=south,diagonal=false": {
+      "model": "bettertrainsignals:block/poste_placa_sin_base_copycat",
+      "y": 180
+    },
+    "base=false,facing=south,diagonal=true": {
+      "model": "bettertrainsignals:block/poste_placa_sin_base_copycat_diag",
+      "y": 180
+    },
+    "base=true,facing=west,diagonal=false": {
+      "model": "bettertrainsignals:block/poste_placa_copycat",
+      "y": 270
+    },
+    "base=true,facing=west,diagonal=true": {
+      "model": "bettertrainsignals:block/poste_placa_copycat_diag",
+      "y": 270
+    },
+    "base=false,facing=west,diagonal=false": {
+      "model": "bettertrainsignals:block/poste_placa_sin_base_copycat",
+      "y": 270
+    },
+    "base=false,facing=west,diagonal=true": {
+      "model": "bettertrainsignals:block/poste_placa_sin_base_copycat_diag",
+      "y": 270
+    }
+  }
+}

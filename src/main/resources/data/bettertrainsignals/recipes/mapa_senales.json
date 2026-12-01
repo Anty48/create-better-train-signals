@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "minecraft:map"
+    },
+    {
+      "item": "create:track_signal"
+    }
+  ],
+  "result": {
+    "item": "bettertrainsignals:mapa_senales",
+    "count": 1
+  }
+}

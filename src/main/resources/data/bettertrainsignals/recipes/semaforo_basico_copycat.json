@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "ingredients": [
+    {
+      "item": "bettertrainsignals:semaforo_basico"
+    },
+    {
+      "item": "create:zinc_nugget"
+    }
+  ],
+  "result": {
+    "item": "bettertrainsignals:semaforo_basico_copycat",
+    "count": 1
+  }
+}

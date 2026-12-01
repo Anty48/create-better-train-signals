@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "bettertrainsignals:poste_placa_semaforo"
+    },
+    {
+      "item": "create:zinc_nugget"
+    }
+  ],
+  "result": {
+    "item": "bettertrainsignals:poste_placa_semaforo_copycat",
+    "count": 1
+  }
+}

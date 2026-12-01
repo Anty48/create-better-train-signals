@@ -1,5 +1,7 @@
 package bettertrainsignals.block;
 
+import java.util.List;
+
 import com.simibubi.create.AllItems;
 import com.simibubi.create.content.trains.signal.SignalBlock;
 import com.simibubi.create.content.trains.signal.SignalBlockEntity;
@@ -7,11 +9,16 @@ import com.simibubi.create.content.trains.signal.SignalBlockEntity;
 import bettertrainsignals.ModBlocks;
 import bettertrainsignals.red.AbrirVentana;
 import bettertrainsignals.red.GuardarDefecto;
+import bettertrainsignals.senal.ConfigSemaforo;
+import bettertrainsignals.senal.Estilos;
+import bettertrainsignals.senal.Indicacion;
 import bettertrainsignals.senal.RegistroSemaforos;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.LivingEntity;
@@ -39,6 +46,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 /**
  * Semaforo basico espanol. Hereda la senal de Create entera (enlace a la via, tipo entrada/cruce con la llave,
  * rojo forzado por redstone, salida para comparador); le anadimos orientacion, numero de luces y la ventana.
+ * Las senales de otra forma (la baja, {@link SemaforoBajoBlock}) heredan de esta y cambian los metodos de forma.
  */
 public class SemaforoBlock extends SignalBlock {
     /** Hacia donde miran las luces (hacia el tren que llega). */
@@ -47,6 +55,12 @@ public class SemaforoBlock extends SignalBlock {
     public static final IntegerProperty LUCES = IntegerProperty.create("luces", 2, 4);
     /** Alguna luz encendida: el bloque da luz. */
     public static final BooleanProperty ENCENDIDA = BooleanProperty.create("encendida");
+    /** Estilo del modelo (ver {@link Estilos}). */
+    public static final IntegerProperty ESTILO = IntegerProperty.create("estilo", 0, Estilos.CUANTOS - 1);
+    /** Encima de un medio poste: todo el semaforo (modelo, luces y forma) baja medio bloque. */
+    public static final BooleanProperty MEDIO = BooleanProperty.create("medio");
+    /** Viseras del semaforo alto: 0 cortas, 1 normales, 2 largas. */
+    public static final IntegerProperty VISERA = IntegerProperty.create("visera", 0, 2);
 
     /** El modelo esta escalado 1.2 desde el centro del bloque (ver tools/generar_recursos.py). */
     public static final double ESCALA = 1.2;
@@ -73,19 +87,34 @@ public class SemaforoBlock extends SignalBlock {
 
     public SemaforoBlock(Properties properties) {
         super(properties);
-        registerDefaultState(defaultBlockState().setValue(FACING, Direction.NORTH).setValue(LUCES, 3).setValue(ENCENDIDA, false));
+        registerDefaultState(defaultBlockState().setValue(FACING, Direction.NORTH).setValue(LUCES, 3).setValue(ENCENDIDA, false)
+                .setValue(ESTILO, 0).setValue(MEDIO, false).setValue(VISERA, 1).setValue(Diagonal.DIAGONAL, false));
     }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         super.createBlockStateDefinition(builder);
-        builder.add(FACING, LUCES, ENCENDIDA);
+        builder.add(FACING, LUCES, ENCENDIDA, ESTILO, MEDIO, VISERA, Diagonal.DIAGONAL);
     }
 
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
         BlockState estado = super.getStateForPlacement(context);
-        return estado == null ? null : estado.setValue(FACING, context.getHorizontalDirection().getOpposite());
+        return estado == null ? null : Diagonal.colocar(estado, context, FACING) // 8 orientaciones, como los carteles
+                .setValue(MEDIO, sobreMedioPoste(context.getLevel().getBlockState(context.getClickedPos().below())));
+    }
+
+    public static boolean sobreMedioPoste(BlockState debajo) {
+        return debajo.getBlock() instanceof MedioPosteBlock && !MedioPosteBlock.doble(debajo);
+    }
+
+    @Override
+    public BlockState updateShape(BlockState state, Direction direction, BlockState vecino,
+                                  net.minecraft.world.level.LevelAccessor level, BlockPos pos, BlockPos posVecino) {
+        BlockState nuevo = super.updateShape(state, direction, vecino, level, pos, posVecino);
+        if (direction == Direction.DOWN && nuevo.hasProperty(MEDIO))
+            nuevo = nuevo.setValue(MEDIO, sobreMedioPoste(vecino));
+        return nuevo;
     }
 
     @Override
@@ -95,20 +124,111 @@ public class SemaforoBlock extends SignalBlock {
 
     @Override
     public BlockState mirror(BlockState state, Mirror mirror) {
-        return state.rotate(mirror.getRotation(state.getValue(FACING)));
+        return Diagonal.espejo(state, mirror, FACING);
     }
 
     @Override
     public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        return FORMAS[state.getValue(LUCES) - 2][state.getValue(FACING).get2DDataValue()];
+        return bajada(state, forma(FORMAS[state.getValue(LUCES) - 2], state));
     }
 
-    /** Clic derecho con la mano vacia (o con algo que no sea un bloque ni la llave): abre la ventana. */
+    /** La forma segun FACING; en diagonal (no hay cajas giradas 45 grados) la de las dos direcciones de al lado. */
+    static VoxelShape forma(VoxelShape[] formas, BlockState state) {
+        Direction cara = state.getValue(FACING);
+        VoxelShape f = formas[cara.get2DDataValue()];
+        return Diagonal.es(state) ? Shapes.or(f, formas[cara.getClockWise().get2DDataValue()]) : f;
+    }
+
+    /** La forma, medio bloque mas abajo si esta sobre un medio poste. */
+    static VoxelShape bajada(BlockState state, VoxelShape forma) {
+        return state.getValue(MEDIO) ? forma.move(0, -0.5, 0) : forma;
+    }
+
+    // ------------------------------------------------------------------ lo que cambia segun la forma de la senal
+
+    /** Si lleva el bloque invisible encima (la cabeza sobresale por arriba). */
+    public boolean llevaCima() {
+        return true;
+    }
+
+    /** Numero fijo de luces con ese estilo; 0 = se pueden quitar y anadir (de 2 a 4). */
+    public int lucesFijas(int estilo) {
+        return 0;
+    }
+
+    public List<ConfigSemaforo.Luz> lucesPorDefecto(int estilo) {
+        return ConfigSemaforo.lucesPorDefecto();
+    }
+
+    /** Escala del modelo respecto a Blockbench (el renderer de las bombillas aplica la misma). */
+    public float escalaModelo() {
+        return (float) ESCALA;
+    }
+
+    /**
+     * Donde va la luz i, en px de Blockbench {x, y}, respecto a la primera luz del semaforo alto (la de los
+     * modelos de las bombillas, foco_*.json). Aqui las luces van en columna, cada una a la distancia del estilo.
+     */
+    public float[] desplazamientoLuz(int estilo, int i) {
+        return new float[] {0, -Estilos.ALTO.get(Estilos.valido(estilo)).paso() * i};
+    }
+
+    /** Clave (en el jugador) de la configuracion guardada como predeterminada para este tipo de senal. */
+    public String claveDefecto() {
+        return "semaforo_defecto";
+    }
+
+    // ------------------------------------------------------------------ redstone
+
+    /**
+     * Con alguna luz en Redstone, el semaforo lleva la redstone el mismo (SemaforoBlockEntity#tick): enciende esas
+     * luces y, segun su efecto, no hace nada mas, fuerza via libre o fuerza via ocupada (el rojo de Create).
+     */
+    public static boolean usaRedstone(Level level, BlockPos pos) {
+        return level.getBlockEntity(pos) instanceof SemaforoBlockEntity be
+                && (be.config.tiene(Indicacion.REDSTONE) || be.isBloqueado());
+    }
+
+    @Override
+    public void neighborChanged(BlockState state, Level level, BlockPos pos, Block block, BlockPos from, boolean moving) {
+        if (!level.isClientSide && usaRedstone(level, pos)) {
+            revisarRedstone(level, pos);
+            return;
+        }
+        super.neighborChanged(state, level, pos, block, from, moving);
+    }
+
+    @Override
+    public void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+        if (usaRedstone(level, pos)) {
+            revisarRedstone(level, pos);
+            return;
+        }
+        super.tick(state, level, pos, random);
+    }
+
+    /** Tras cambiar la configuracion (o cada poco, desde el block entity): decide si la redstone lo pone en rojo. */
+    public static void revisarRedstone(Level level, BlockPos pos) {
+        BlockState estado = level.getBlockState(pos);
+        if (!estado.hasProperty(POWERED))
+            return;
+        boolean rojo;
+        if (level.getBlockEntity(pos) instanceof SemaforoBlockEntity b && b.isBloqueado())
+            rojo = true; // bloqueo de emergencia
+        else if (level.getBlockEntity(pos) instanceof SemaforoBlockEntity be && be.config.tiene(Indicacion.REDSTONE))
+            rojo = be.config.redstoneCon(ConfigSemaforo.EFECTO_OCUPADA) && be.recibeRedstone();
+        else
+            rojo = level.hasNeighborSignal(pos);
+        if (estado.getValue(POWERED) != rojo)
+            level.setBlock(pos, estado.setValue(POWERED, rojo), 2);
+    }
+
+    /** Clic derecho (con lo que sea en la mano, menos la llave de Create): abre la ventana. */
     @Override
     public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand,
                                  BlockHitResult hit) {
         ItemStack enMano = player.getItemInHand(hand);
-        if (enMano.is(AllItems.WRENCH.get()) || enMano.getItem() instanceof BlockItem)
+        if (enMano.is(AllItems.WRENCH.get()))
             return InteractionResult.PASS;
         if (level.isClientSide)
             return InteractionResult.SUCCESS;
@@ -126,12 +246,15 @@ public class SemaforoBlock extends SignalBlock {
         ponerCima(level, pos, state);
         if (!(placer instanceof Player jugador))
             return;
-        CompoundTag defecto = GuardarDefecto.leer(jugador);
+        CompoundTag defecto = GuardarDefecto.leer(jugador, claveDefecto());
         if (defecto != null && level.getBlockEntity(pos) instanceof SemaforoBlockEntity be) {
             be.config.cargar(defecto);
             be.config.quitarEnlaces();
+            if (lucesFijas(be.config.estilo) > 0)
+                be.config.ajustarNumero(lucesFijas(be.config.estilo));
             be.ajustarEstadoLuces();
             be.notifyUpdate();
+            revisarRedstone(level, pos);
         }
     }
 
@@ -144,6 +267,8 @@ public class SemaforoBlock extends SignalBlock {
 
     /** La cabeza sobresale por arriba: un bloque invisible encima recibe los clics (si el hueco esta libre). */
     public static void ponerCima(Level level, BlockPos pos, BlockState state) {
+        if (!(state.getBlock() instanceof SemaforoBlock semaforo) || !semaforo.llevaCima())
+            return;
         BlockPos arriba = pos.above();
         BlockState hay = level.getBlockState(arriba);
         BlockState cima = ModBlocks.CIMA.get().defaultBlockState()
