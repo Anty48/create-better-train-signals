@@ -1,10 +1,16 @@
 {
   "variants": {
-    "base=true": {
+    "base=true,diagonal=false": {
       "model": "bettertrainsignals:block/poste"
     },
-    "base=false": {
+    "base=false,diagonal=false": {
       "model": "bettertrainsignals:block/poste_sin_base"
+    },
+    "base=true,diagonal=true": {
+      "model": "bettertrainsignals:block/poste_diag"
+    },
+    "base=false,diagonal=true": {
+      "model": "bettertrainsignals:block/poste_sin_base_diag"
     }
   }
 }

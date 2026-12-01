@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "bettertrainsignals:poste_semaforo"
+    }
+  ],
+  "result": {
+    "id": "bettertrainsignals:medio_poste_semaforo",
+    "count": 2
+  }
+}

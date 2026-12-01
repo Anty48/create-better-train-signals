@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "base=true,diagonal=false": {
+      "model": "bettertrainsignals:block/poste_copycat"
+    },
+    "base=false,diagonal=false": {
+      "model": "bettertrainsignals:block/poste_sin_base_copycat"
+    },
+    "base=true,diagonal=true": {
+      "model": "bettertrainsignals:block/poste_copycat_diag"
+    },
+    "base=false,diagonal=true": {
+      "model": "bettertrainsignals:block/poste_sin_base_copycat_diag"
+    }
+  }
+}

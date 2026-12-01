@@ -1,48 +1,3243 @@
 {
   "variants": {
-    "facing=north,luces=2": {
+    "facing=north,luces=2,estilo=0,visera=0,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_2_cortas"
+    },
+    "facing=north,luces=2,estilo=0,visera=0,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_2_cortas_diag"
+    },
+    "facing=north,luces=2,estilo=0,visera=0,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_2_cortas_medio"
+    },
+    "facing=north,luces=2,estilo=0,visera=0,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_2_cortas_medio_diag"
+    },
+    "facing=north,luces=2,estilo=0,visera=1,medio=false,diagonal=false": {
       "model": "bettertrainsignals:block/semaforo_2"
     },
-    "facing=north,luces=3": {
+    "facing=north,luces=2,estilo=0,visera=1,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_2_diag"
+    },
+    "facing=north,luces=2,estilo=0,visera=1,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_2_medio"
+    },
+    "facing=north,luces=2,estilo=0,visera=1,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_2_medio_diag"
+    },
+    "facing=north,luces=2,estilo=0,visera=2,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_2_largas"
+    },
+    "facing=north,luces=2,estilo=0,visera=2,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_2_largas_diag"
+    },
+    "facing=north,luces=2,estilo=0,visera=2,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_2_largas_medio"
+    },
+    "facing=north,luces=2,estilo=0,visera=2,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_2_largas_medio_diag"
+    },
+    "facing=north,luces=2,estilo=1,visera=0,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_panel_2_cortas"
+    },
+    "facing=north,luces=2,estilo=1,visera=0,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_panel_2_cortas_diag"
+    },
+    "facing=north,luces=2,estilo=1,visera=0,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_panel_2_cortas_medio"
+    },
+    "facing=north,luces=2,estilo=1,visera=0,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_panel_2_cortas_medio_diag"
+    },
+    "facing=north,luces=2,estilo=1,visera=1,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_panel_2"
+    },
+    "facing=north,luces=2,estilo=1,visera=1,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_panel_2_diag"
+    },
+    "facing=north,luces=2,estilo=1,visera=1,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_panel_2_medio"
+    },
+    "facing=north,luces=2,estilo=1,visera=1,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_panel_2_medio_diag"
+    },
+    "facing=north,luces=2,estilo=1,visera=2,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_panel_2_largas"
+    },
+    "facing=north,luces=2,estilo=1,visera=2,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_panel_2_largas_diag"
+    },
+    "facing=north,luces=2,estilo=1,visera=2,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_panel_2_largas_medio"
+    },
+    "facing=north,luces=2,estilo=1,visera=2,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_panel_2_largas_medio_diag"
+    },
+    "facing=north,luces=2,estilo=2,visera=0,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_caja_2_cortas"
+    },
+    "facing=north,luces=2,estilo=2,visera=0,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_caja_2_cortas_diag"
+    },
+    "facing=north,luces=2,estilo=2,visera=0,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_caja_2_cortas_medio"
+    },
+    "facing=north,luces=2,estilo=2,visera=0,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_caja_2_cortas_medio_diag"
+    },
+    "facing=north,luces=2,estilo=2,visera=1,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_caja_2"
+    },
+    "facing=north,luces=2,estilo=2,visera=1,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_caja_2_diag"
+    },
+    "facing=north,luces=2,estilo=2,visera=1,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_caja_2_medio"
+    },
+    "facing=north,luces=2,estilo=2,visera=1,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_caja_2_medio_diag"
+    },
+    "facing=north,luces=2,estilo=2,visera=2,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_caja_2_largas"
+    },
+    "facing=north,luces=2,estilo=2,visera=2,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_caja_2_largas_diag"
+    },
+    "facing=north,luces=2,estilo=2,visera=2,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_caja_2_largas_medio"
+    },
+    "facing=north,luces=2,estilo=2,visera=2,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_caja_2_largas_medio_diag"
+    },
+    "facing=north,luces=2,estilo=3,visera=0,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_discos_2_cortas"
+    },
+    "facing=north,luces=2,estilo=3,visera=0,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_discos_2_cortas_diag"
+    },
+    "facing=north,luces=2,estilo=3,visera=0,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_discos_2_cortas_medio"
+    },
+    "facing=north,luces=2,estilo=3,visera=0,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_discos_2_cortas_medio_diag"
+    },
+    "facing=north,luces=2,estilo=3,visera=1,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_discos_2"
+    },
+    "facing=north,luces=2,estilo=3,visera=1,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_discos_2_diag"
+    },
+    "facing=north,luces=2,estilo=3,visera=1,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_discos_2_medio"
+    },
+    "facing=north,luces=2,estilo=3,visera=1,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_discos_2_medio_diag"
+    },
+    "facing=north,luces=2,estilo=3,visera=2,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_discos_2_largas"
+    },
+    "facing=north,luces=2,estilo=3,visera=2,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_discos_2_largas_diag"
+    },
+    "facing=north,luces=2,estilo=3,visera=2,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_discos_2_largas_medio"
+    },
+    "facing=north,luces=2,estilo=3,visera=2,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_discos_2_largas_medio_diag"
+    },
+    "facing=north,luces=2,estilo=4,visera=0,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_2_cortas"
+    },
+    "facing=north,luces=2,estilo=4,visera=0,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_2_cortas_diag"
+    },
+    "facing=north,luces=2,estilo=4,visera=0,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_2_cortas_medio"
+    },
+    "facing=north,luces=2,estilo=4,visera=0,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_2_cortas_medio_diag"
+    },
+    "facing=north,luces=2,estilo=4,visera=1,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_2"
+    },
+    "facing=north,luces=2,estilo=4,visera=1,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_2_diag"
+    },
+    "facing=north,luces=2,estilo=4,visera=1,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_2_medio"
+    },
+    "facing=north,luces=2,estilo=4,visera=1,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_2_medio_diag"
+    },
+    "facing=north,luces=2,estilo=4,visera=2,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_2_largas"
+    },
+    "facing=north,luces=2,estilo=4,visera=2,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_2_largas_diag"
+    },
+    "facing=north,luces=2,estilo=4,visera=2,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_2_largas_medio"
+    },
+    "facing=north,luces=2,estilo=4,visera=2,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_2_largas_medio_diag"
+    },
+    "facing=north,luces=2,estilo=5,visera=0,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_2_cortas"
+    },
+    "facing=north,luces=2,estilo=5,visera=0,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_2_cortas_diag"
+    },
+    "facing=north,luces=2,estilo=5,visera=0,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_2_cortas_medio"
+    },
+    "facing=north,luces=2,estilo=5,visera=0,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_2_cortas_medio_diag"
+    },
+    "facing=north,luces=2,estilo=5,visera=1,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_2"
+    },
+    "facing=north,luces=2,estilo=5,visera=1,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_2_diag"
+    },
+    "facing=north,luces=2,estilo=5,visera=1,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_2_medio"
+    },
+    "facing=north,luces=2,estilo=5,visera=1,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_2_medio_diag"
+    },
+    "facing=north,luces=2,estilo=5,visera=2,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_2_largas"
+    },
+    "facing=north,luces=2,estilo=5,visera=2,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_2_largas_diag"
+    },
+    "facing=north,luces=2,estilo=5,visera=2,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_2_largas_medio"
+    },
+    "facing=north,luces=2,estilo=5,visera=2,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_2_largas_medio_diag"
+    },
+    "facing=north,luces=3,estilo=0,visera=0,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_3_cortas"
+    },
+    "facing=north,luces=3,estilo=0,visera=0,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_3_cortas_diag"
+    },
+    "facing=north,luces=3,estilo=0,visera=0,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_3_cortas_medio"
+    },
+    "facing=north,luces=3,estilo=0,visera=0,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_3_cortas_medio_diag"
+    },
+    "facing=north,luces=3,estilo=0,visera=1,medio=false,diagonal=false": {
       "model": "bettertrainsignals:block/semaforo_3"
     },
-    "facing=north,luces=4": {
+    "facing=north,luces=3,estilo=0,visera=1,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_3_diag"
+    },
+    "facing=north,luces=3,estilo=0,visera=1,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_3_medio"
+    },
+    "facing=north,luces=3,estilo=0,visera=1,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_3_medio_diag"
+    },
+    "facing=north,luces=3,estilo=0,visera=2,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_3_largas"
+    },
+    "facing=north,luces=3,estilo=0,visera=2,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_3_largas_diag"
+    },
+    "facing=north,luces=3,estilo=0,visera=2,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_3_largas_medio"
+    },
+    "facing=north,luces=3,estilo=0,visera=2,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_3_largas_medio_diag"
+    },
+    "facing=north,luces=3,estilo=1,visera=0,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_panel_3_cortas"
+    },
+    "facing=north,luces=3,estilo=1,visera=0,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_panel_3_cortas_diag"
+    },
+    "facing=north,luces=3,estilo=1,visera=0,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_panel_3_cortas_medio"
+    },
+    "facing=north,luces=3,estilo=1,visera=0,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_panel_3_cortas_medio_diag"
+    },
+    "facing=north,luces=3,estilo=1,visera=1,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_panel_3"
+    },
+    "facing=north,luces=3,estilo=1,visera=1,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_panel_3_diag"
+    },
+    "facing=north,luces=3,estilo=1,visera=1,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_panel_3_medio"
+    },
+    "facing=north,luces=3,estilo=1,visera=1,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_panel_3_medio_diag"
+    },
+    "facing=north,luces=3,estilo=1,visera=2,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_panel_3_largas"
+    },
+    "facing=north,luces=3,estilo=1,visera=2,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_panel_3_largas_diag"
+    },
+    "facing=north,luces=3,estilo=1,visera=2,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_panel_3_largas_medio"
+    },
+    "facing=north,luces=3,estilo=1,visera=2,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_panel_3_largas_medio_diag"
+    },
+    "facing=north,luces=3,estilo=2,visera=0,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_caja_3_cortas"
+    },
+    "facing=north,luces=3,estilo=2,visera=0,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_caja_3_cortas_diag"
+    },
+    "facing=north,luces=3,estilo=2,visera=0,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_caja_3_cortas_medio"
+    },
+    "facing=north,luces=3,estilo=2,visera=0,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_caja_3_cortas_medio_diag"
+    },
+    "facing=north,luces=3,estilo=2,visera=1,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_caja_3"
+    },
+    "facing=north,luces=3,estilo=2,visera=1,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_caja_3_diag"
+    },
+    "facing=north,luces=3,estilo=2,visera=1,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_caja_3_medio"
+    },
+    "facing=north,luces=3,estilo=2,visera=1,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_caja_3_medio_diag"
+    },
+    "facing=north,luces=3,estilo=2,visera=2,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_caja_3_largas"
+    },
+    "facing=north,luces=3,estilo=2,visera=2,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_caja_3_largas_diag"
+    },
+    "facing=north,luces=3,estilo=2,visera=2,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_caja_3_largas_medio"
+    },
+    "facing=north,luces=3,estilo=2,visera=2,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_caja_3_largas_medio_diag"
+    },
+    "facing=north,luces=3,estilo=3,visera=0,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_discos_3_cortas"
+    },
+    "facing=north,luces=3,estilo=3,visera=0,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_discos_3_cortas_diag"
+    },
+    "facing=north,luces=3,estilo=3,visera=0,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_discos_3_cortas_medio"
+    },
+    "facing=north,luces=3,estilo=3,visera=0,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_discos_3_cortas_medio_diag"
+    },
+    "facing=north,luces=3,estilo=3,visera=1,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_discos_3"
+    },
+    "facing=north,luces=3,estilo=3,visera=1,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_discos_3_diag"
+    },
+    "facing=north,luces=3,estilo=3,visera=1,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_discos_3_medio"
+    },
+    "facing=north,luces=3,estilo=3,visera=1,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_discos_3_medio_diag"
+    },
+    "facing=north,luces=3,estilo=3,visera=2,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_discos_3_largas"
+    },
+    "facing=north,luces=3,estilo=3,visera=2,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_discos_3_largas_diag"
+    },
+    "facing=north,luces=3,estilo=3,visera=2,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_discos_3_largas_medio"
+    },
+    "facing=north,luces=3,estilo=3,visera=2,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_discos_3_largas_medio_diag"
+    },
+    "facing=north,luces=3,estilo=4,visera=0,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_3_cortas"
+    },
+    "facing=north,luces=3,estilo=4,visera=0,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_3_cortas_diag"
+    },
+    "facing=north,luces=3,estilo=4,visera=0,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_3_cortas_medio"
+    },
+    "facing=north,luces=3,estilo=4,visera=0,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_3_cortas_medio_diag"
+    },
+    "facing=north,luces=3,estilo=4,visera=1,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_3"
+    },
+    "facing=north,luces=3,estilo=4,visera=1,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_3_diag"
+    },
+    "facing=north,luces=3,estilo=4,visera=1,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_3_medio"
+    },
+    "facing=north,luces=3,estilo=4,visera=1,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_3_medio_diag"
+    },
+    "facing=north,luces=3,estilo=4,visera=2,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_3_largas"
+    },
+    "facing=north,luces=3,estilo=4,visera=2,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_3_largas_diag"
+    },
+    "facing=north,luces=3,estilo=4,visera=2,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_3_largas_medio"
+    },
+    "facing=north,luces=3,estilo=4,visera=2,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_3_largas_medio_diag"
+    },
+    "facing=north,luces=3,estilo=5,visera=0,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_3_cortas"
+    },
+    "facing=north,luces=3,estilo=5,visera=0,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_3_cortas_diag"
+    },
+    "facing=north,luces=3,estilo=5,visera=0,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_3_cortas_medio"
+    },
+    "facing=north,luces=3,estilo=5,visera=0,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_3_cortas_medio_diag"
+    },
+    "facing=north,luces=3,estilo=5,visera=1,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_3"
+    },
+    "facing=north,luces=3,estilo=5,visera=1,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_3_diag"
+    },
+    "facing=north,luces=3,estilo=5,visera=1,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_3_medio"
+    },
+    "facing=north,luces=3,estilo=5,visera=1,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_3_medio_diag"
+    },
+    "facing=north,luces=3,estilo=5,visera=2,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_3_largas"
+    },
+    "facing=north,luces=3,estilo=5,visera=2,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_3_largas_diag"
+    },
+    "facing=north,luces=3,estilo=5,visera=2,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_3_largas_medio"
+    },
+    "facing=north,luces=3,estilo=5,visera=2,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_3_largas_medio_diag"
+    },
+    "facing=north,luces=4,estilo=0,visera=0,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_4_cortas"
+    },
+    "facing=north,luces=4,estilo=0,visera=0,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_4_cortas_diag"
+    },
+    "facing=north,luces=4,estilo=0,visera=0,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_4_cortas_medio"
+    },
+    "facing=north,luces=4,estilo=0,visera=0,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_4_cortas_medio_diag"
+    },
+    "facing=north,luces=4,estilo=0,visera=1,medio=false,diagonal=false": {
       "model": "bettertrainsignals:block/semaforo_4"
     },
-    "facing=east,luces=2": {
+    "facing=north,luces=4,estilo=0,visera=1,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_4_diag"
+    },
+    "facing=north,luces=4,estilo=0,visera=1,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_4_medio"
+    },
+    "facing=north,luces=4,estilo=0,visera=1,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_4_medio_diag"
+    },
+    "facing=north,luces=4,estilo=0,visera=2,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_4_largas"
+    },
+    "facing=north,luces=4,estilo=0,visera=2,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_4_largas_diag"
+    },
+    "facing=north,luces=4,estilo=0,visera=2,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_4_largas_medio"
+    },
+    "facing=north,luces=4,estilo=0,visera=2,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_4_largas_medio_diag"
+    },
+    "facing=north,luces=4,estilo=1,visera=0,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_panel_4_cortas"
+    },
+    "facing=north,luces=4,estilo=1,visera=0,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_panel_4_cortas_diag"
+    },
+    "facing=north,luces=4,estilo=1,visera=0,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_panel_4_cortas_medio"
+    },
+    "facing=north,luces=4,estilo=1,visera=0,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_panel_4_cortas_medio_diag"
+    },
+    "facing=north,luces=4,estilo=1,visera=1,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_panel_4"
+    },
+    "facing=north,luces=4,estilo=1,visera=1,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_panel_4_diag"
+    },
+    "facing=north,luces=4,estilo=1,visera=1,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_panel_4_medio"
+    },
+    "facing=north,luces=4,estilo=1,visera=1,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_panel_4_medio_diag"
+    },
+    "facing=north,luces=4,estilo=1,visera=2,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_panel_4_largas"
+    },
+    "facing=north,luces=4,estilo=1,visera=2,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_panel_4_largas_diag"
+    },
+    "facing=north,luces=4,estilo=1,visera=2,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_panel_4_largas_medio"
+    },
+    "facing=north,luces=4,estilo=1,visera=2,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_panel_4_largas_medio_diag"
+    },
+    "facing=north,luces=4,estilo=2,visera=0,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_caja_4_cortas"
+    },
+    "facing=north,luces=4,estilo=2,visera=0,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_caja_4_cortas_diag"
+    },
+    "facing=north,luces=4,estilo=2,visera=0,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_caja_4_cortas_medio"
+    },
+    "facing=north,luces=4,estilo=2,visera=0,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_caja_4_cortas_medio_diag"
+    },
+    "facing=north,luces=4,estilo=2,visera=1,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_caja_4"
+    },
+    "facing=north,luces=4,estilo=2,visera=1,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_caja_4_diag"
+    },
+    "facing=north,luces=4,estilo=2,visera=1,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_caja_4_medio"
+    },
+    "facing=north,luces=4,estilo=2,visera=1,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_caja_4_medio_diag"
+    },
+    "facing=north,luces=4,estilo=2,visera=2,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_caja_4_largas"
+    },
+    "facing=north,luces=4,estilo=2,visera=2,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_caja_4_largas_diag"
+    },
+    "facing=north,luces=4,estilo=2,visera=2,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_caja_4_largas_medio"
+    },
+    "facing=north,luces=4,estilo=2,visera=2,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_caja_4_largas_medio_diag"
+    },
+    "facing=north,luces=4,estilo=3,visera=0,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_discos_4_cortas"
+    },
+    "facing=north,luces=4,estilo=3,visera=0,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_discos_4_cortas_diag"
+    },
+    "facing=north,luces=4,estilo=3,visera=0,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_discos_4_cortas_medio"
+    },
+    "facing=north,luces=4,estilo=3,visera=0,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_discos_4_cortas_medio_diag"
+    },
+    "facing=north,luces=4,estilo=3,visera=1,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_discos_4"
+    },
+    "facing=north,luces=4,estilo=3,visera=1,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_discos_4_diag"
+    },
+    "facing=north,luces=4,estilo=3,visera=1,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_discos_4_medio"
+    },
+    "facing=north,luces=4,estilo=3,visera=1,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_discos_4_medio_diag"
+    },
+    "facing=north,luces=4,estilo=3,visera=2,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_discos_4_largas"
+    },
+    "facing=north,luces=4,estilo=3,visera=2,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_discos_4_largas_diag"
+    },
+    "facing=north,luces=4,estilo=3,visera=2,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_discos_4_largas_medio"
+    },
+    "facing=north,luces=4,estilo=3,visera=2,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_discos_4_largas_medio_diag"
+    },
+    "facing=north,luces=4,estilo=4,visera=0,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_4_cortas"
+    },
+    "facing=north,luces=4,estilo=4,visera=0,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_4_cortas_diag"
+    },
+    "facing=north,luces=4,estilo=4,visera=0,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_4_cortas_medio"
+    },
+    "facing=north,luces=4,estilo=4,visera=0,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_4_cortas_medio_diag"
+    },
+    "facing=north,luces=4,estilo=4,visera=1,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_4"
+    },
+    "facing=north,luces=4,estilo=4,visera=1,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_4_diag"
+    },
+    "facing=north,luces=4,estilo=4,visera=1,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_4_medio"
+    },
+    "facing=north,luces=4,estilo=4,visera=1,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_4_medio_diag"
+    },
+    "facing=north,luces=4,estilo=4,visera=2,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_4_largas"
+    },
+    "facing=north,luces=4,estilo=4,visera=2,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_4_largas_diag"
+    },
+    "facing=north,luces=4,estilo=4,visera=2,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_4_largas_medio"
+    },
+    "facing=north,luces=4,estilo=4,visera=2,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_4_largas_medio_diag"
+    },
+    "facing=north,luces=4,estilo=5,visera=0,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_4_cortas"
+    },
+    "facing=north,luces=4,estilo=5,visera=0,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_4_cortas_diag"
+    },
+    "facing=north,luces=4,estilo=5,visera=0,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_4_cortas_medio"
+    },
+    "facing=north,luces=4,estilo=5,visera=0,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_4_cortas_medio_diag"
+    },
+    "facing=north,luces=4,estilo=5,visera=1,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_4"
+    },
+    "facing=north,luces=4,estilo=5,visera=1,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_4_diag"
+    },
+    "facing=north,luces=4,estilo=5,visera=1,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_4_medio"
+    },
+    "facing=north,luces=4,estilo=5,visera=1,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_4_medio_diag"
+    },
+    "facing=north,luces=4,estilo=5,visera=2,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_4_largas"
+    },
+    "facing=north,luces=4,estilo=5,visera=2,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_4_largas_diag"
+    },
+    "facing=north,luces=4,estilo=5,visera=2,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_4_largas_medio"
+    },
+    "facing=north,luces=4,estilo=5,visera=2,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_4_largas_medio_diag"
+    },
+    "facing=east,luces=2,estilo=0,visera=0,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_2_cortas",
+      "y": 90
+    },
+    "facing=east,luces=2,estilo=0,visera=0,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_2_cortas_diag",
+      "y": 90
+    },
+    "facing=east,luces=2,estilo=0,visera=0,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_2_cortas_medio",
+      "y": 90
+    },
+    "facing=east,luces=2,estilo=0,visera=0,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_2_cortas_medio_diag",
+      "y": 90
+    },
+    "facing=east,luces=2,estilo=0,visera=1,medio=false,diagonal=false": {
       "model": "bettertrainsignals:block/semaforo_2",
       "y": 90
     },
-    "facing=east,luces=3": {
+    "facing=east,luces=2,estilo=0,visera=1,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_2_diag",
+      "y": 90
+    },
+    "facing=east,luces=2,estilo=0,visera=1,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_2_medio",
+      "y": 90
+    },
+    "facing=east,luces=2,estilo=0,visera=1,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_2_medio_diag",
+      "y": 90
+    },
+    "facing=east,luces=2,estilo=0,visera=2,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_2_largas",
+      "y": 90
+    },
+    "facing=east,luces=2,estilo=0,visera=2,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_2_largas_diag",
+      "y": 90
+    },
+    "facing=east,luces=2,estilo=0,visera=2,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_2_largas_medio",
+      "y": 90
+    },
+    "facing=east,luces=2,estilo=0,visera=2,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_2_largas_medio_diag",
+      "y": 90
+    },
+    "facing=east,luces=2,estilo=1,visera=0,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_panel_2_cortas",
+      "y": 90
+    },
+    "facing=east,luces=2,estilo=1,visera=0,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_panel_2_cortas_diag",
+      "y": 90
+    },
+    "facing=east,luces=2,estilo=1,visera=0,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_panel_2_cortas_medio",
+      "y": 90
+    },
+    "facing=east,luces=2,estilo=1,visera=0,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_panel_2_cortas_medio_diag",
+      "y": 90
+    },
+    "facing=east,luces=2,estilo=1,visera=1,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_panel_2",
+      "y": 90
+    },
+    "facing=east,luces=2,estilo=1,visera=1,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_panel_2_diag",
+      "y": 90
+    },
+    "facing=east,luces=2,estilo=1,visera=1,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_panel_2_medio",
+      "y": 90
+    },
+    "facing=east,luces=2,estilo=1,visera=1,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_panel_2_medio_diag",
+      "y": 90
+    },
+    "facing=east,luces=2,estilo=1,visera=2,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_panel_2_largas",
+      "y": 90
+    },
+    "facing=east,luces=2,estilo=1,visera=2,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_panel_2_largas_diag",
+      "y": 90
+    },
+    "facing=east,luces=2,estilo=1,visera=2,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_panel_2_largas_medio",
+      "y": 90
+    },
+    "facing=east,luces=2,estilo=1,visera=2,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_panel_2_largas_medio_diag",
+      "y": 90
+    },
+    "facing=east,luces=2,estilo=2,visera=0,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_caja_2_cortas",
+      "y": 90
+    },
+    "facing=east,luces=2,estilo=2,visera=0,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_caja_2_cortas_diag",
+      "y": 90
+    },
+    "facing=east,luces=2,estilo=2,visera=0,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_caja_2_cortas_medio",
+      "y": 90
+    },
+    "facing=east,luces=2,estilo=2,visera=0,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_caja_2_cortas_medio_diag",
+      "y": 90
+    },
+    "facing=east,luces=2,estilo=2,visera=1,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_caja_2",
+      "y": 90
+    },
+    "facing=east,luces=2,estilo=2,visera=1,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_caja_2_diag",
+      "y": 90
+    },
+    "facing=east,luces=2,estilo=2,visera=1,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_caja_2_medio",
+      "y": 90
+    },
+    "facing=east,luces=2,estilo=2,visera=1,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_caja_2_medio_diag",
+      "y": 90
+    },
+    "facing=east,luces=2,estilo=2,visera=2,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_caja_2_largas",
+      "y": 90
+    },
+    "facing=east,luces=2,estilo=2,visera=2,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_caja_2_largas_diag",
+      "y": 90
+    },
+    "facing=east,luces=2,estilo=2,visera=2,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_caja_2_largas_medio",
+      "y": 90
+    },
+    "facing=east,luces=2,estilo=2,visera=2,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_caja_2_largas_medio_diag",
+      "y": 90
+    },
+    "facing=east,luces=2,estilo=3,visera=0,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_discos_2_cortas",
+      "y": 90
+    },
+    "facing=east,luces=2,estilo=3,visera=0,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_discos_2_cortas_diag",
+      "y": 90
+    },
+    "facing=east,luces=2,estilo=3,visera=0,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_discos_2_cortas_medio",
+      "y": 90
+    },
+    "facing=east,luces=2,estilo=3,visera=0,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_discos_2_cortas_medio_diag",
+      "y": 90
+    },
+    "facing=east,luces=2,estilo=3,visera=1,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_discos_2",
+      "y": 90
+    },
+    "facing=east,luces=2,estilo=3,visera=1,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_discos_2_diag",
+      "y": 90
+    },
+    "facing=east,luces=2,estilo=3,visera=1,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_discos_2_medio",
+      "y": 90
+    },
+    "facing=east,luces=2,estilo=3,visera=1,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_discos_2_medio_diag",
+      "y": 90
+    },
+    "facing=east,luces=2,estilo=3,visera=2,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_discos_2_largas",
+      "y": 90
+    },
+    "facing=east,luces=2,estilo=3,visera=2,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_discos_2_largas_diag",
+      "y": 90
+    },
+    "facing=east,luces=2,estilo=3,visera=2,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_discos_2_largas_medio",
+      "y": 90
+    },
+    "facing=east,luces=2,estilo=3,visera=2,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_discos_2_largas_medio_diag",
+      "y": 90
+    },
+    "facing=east,luces=2,estilo=4,visera=0,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_2_cortas",
+      "y": 90
+    },
+    "facing=east,luces=2,estilo=4,visera=0,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_2_cortas_diag",
+      "y": 90
+    },
+    "facing=east,luces=2,estilo=4,visera=0,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_2_cortas_medio",
+      "y": 90
+    },
+    "facing=east,luces=2,estilo=4,visera=0,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_2_cortas_medio_diag",
+      "y": 90
+    },
+    "facing=east,luces=2,estilo=4,visera=1,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_2",
+      "y": 90
+    },
+    "facing=east,luces=2,estilo=4,visera=1,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_2_diag",
+      "y": 90
+    },
+    "facing=east,luces=2,estilo=4,visera=1,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_2_medio",
+      "y": 90
+    },
+    "facing=east,luces=2,estilo=4,visera=1,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_2_medio_diag",
+      "y": 90
+    },
+    "facing=east,luces=2,estilo=4,visera=2,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_2_largas",
+      "y": 90
+    },
+    "facing=east,luces=2,estilo=4,visera=2,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_2_largas_diag",
+      "y": 90
+    },
+    "facing=east,luces=2,estilo=4,visera=2,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_2_largas_medio",
+      "y": 90
+    },
+    "facing=east,luces=2,estilo=4,visera=2,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_2_largas_medio_diag",
+      "y": 90
+    },
+    "facing=east,luces=2,estilo=5,visera=0,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_2_cortas",
+      "y": 90
+    },
+    "facing=east,luces=2,estilo=5,visera=0,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_2_cortas_diag",
+      "y": 90
+    },
+    "facing=east,luces=2,estilo=5,visera=0,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_2_cortas_medio",
+      "y": 90
+    },
+    "facing=east,luces=2,estilo=5,visera=0,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_2_cortas_medio_diag",
+      "y": 90
+    },
+    "facing=east,luces=2,estilo=5,visera=1,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_2",
+      "y": 90
+    },
+    "facing=east,luces=2,estilo=5,visera=1,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_2_diag",
+      "y": 90
+    },
+    "facing=east,luces=2,estilo=5,visera=1,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_2_medio",
+      "y": 90
+    },
+    "facing=east,luces=2,estilo=5,visera=1,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_2_medio_diag",
+      "y": 90
+    },
+    "facing=east,luces=2,estilo=5,visera=2,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_2_largas",
+      "y": 90
+    },
+    "facing=east,luces=2,estilo=5,visera=2,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_2_largas_diag",
+      "y": 90
+    },
+    "facing=east,luces=2,estilo=5,visera=2,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_2_largas_medio",
+      "y": 90
+    },
+    "facing=east,luces=2,estilo=5,visera=2,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_2_largas_medio_diag",
+      "y": 90
+    },
+    "facing=east,luces=3,estilo=0,visera=0,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_3_cortas",
+      "y": 90
+    },
+    "facing=east,luces=3,estilo=0,visera=0,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_3_cortas_diag",
+      "y": 90
+    },
+    "facing=east,luces=3,estilo=0,visera=0,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_3_cortas_medio",
+      "y": 90
+    },
+    "facing=east,luces=3,estilo=0,visera=0,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_3_cortas_medio_diag",
+      "y": 90
+    },
+    "facing=east,luces=3,estilo=0,visera=1,medio=false,diagonal=false": {
       "model": "bettertrainsignals:block/semaforo_3",
       "y": 90
     },
-    "facing=east,luces=4": {
+    "facing=east,luces=3,estilo=0,visera=1,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_3_diag",
+      "y": 90
+    },
+    "facing=east,luces=3,estilo=0,visera=1,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_3_medio",
+      "y": 90
+    },
+    "facing=east,luces=3,estilo=0,visera=1,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_3_medio_diag",
+      "y": 90
+    },
+    "facing=east,luces=3,estilo=0,visera=2,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_3_largas",
+      "y": 90
+    },
+    "facing=east,luces=3,estilo=0,visera=2,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_3_largas_diag",
+      "y": 90
+    },
+    "facing=east,luces=3,estilo=0,visera=2,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_3_largas_medio",
+      "y": 90
+    },
+    "facing=east,luces=3,estilo=0,visera=2,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_3_largas_medio_diag",
+      "y": 90
+    },
+    "facing=east,luces=3,estilo=1,visera=0,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_panel_3_cortas",
+      "y": 90
+    },
+    "facing=east,luces=3,estilo=1,visera=0,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_panel_3_cortas_diag",
+      "y": 90
+    },
+    "facing=east,luces=3,estilo=1,visera=0,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_panel_3_cortas_medio",
+      "y": 90
+    },
+    "facing=east,luces=3,estilo=1,visera=0,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_panel_3_cortas_medio_diag",
+      "y": 90
+    },
+    "facing=east,luces=3,estilo=1,visera=1,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_panel_3",
+      "y": 90
+    },
+    "facing=east,luces=3,estilo=1,visera=1,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_panel_3_diag",
+      "y": 90
+    },
+    "facing=east,luces=3,estilo=1,visera=1,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_panel_3_medio",
+      "y": 90
+    },
+    "facing=east,luces=3,estilo=1,visera=1,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_panel_3_medio_diag",
+      "y": 90
+    },
+    "facing=east,luces=3,estilo=1,visera=2,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_panel_3_largas",
+      "y": 90
+    },
+    "facing=east,luces=3,estilo=1,visera=2,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_panel_3_largas_diag",
+      "y": 90
+    },
+    "facing=east,luces=3,estilo=1,visera=2,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_panel_3_largas_medio",
+      "y": 90
+    },
+    "facing=east,luces=3,estilo=1,visera=2,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_panel_3_largas_medio_diag",
+      "y": 90
+    },
+    "facing=east,luces=3,estilo=2,visera=0,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_caja_3_cortas",
+      "y": 90
+    },
+    "facing=east,luces=3,estilo=2,visera=0,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_caja_3_cortas_diag",
+      "y": 90
+    },
+    "facing=east,luces=3,estilo=2,visera=0,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_caja_3_cortas_medio",
+      "y": 90
+    },
+    "facing=east,luces=3,estilo=2,visera=0,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_caja_3_cortas_medio_diag",
+      "y": 90
+    },
+    "facing=east,luces=3,estilo=2,visera=1,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_caja_3",
+      "y": 90
+    },
+    "facing=east,luces=3,estilo=2,visera=1,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_caja_3_diag",
+      "y": 90
+    },
+    "facing=east,luces=3,estilo=2,visera=1,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_caja_3_medio",
+      "y": 90
+    },
+    "facing=east,luces=3,estilo=2,visera=1,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_caja_3_medio_diag",
+      "y": 90
+    },
+    "facing=east,luces=3,estilo=2,visera=2,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_caja_3_largas",
+      "y": 90
+    },
+    "facing=east,luces=3,estilo=2,visera=2,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_caja_3_largas_diag",
+      "y": 90
+    },
+    "facing=east,luces=3,estilo=2,visera=2,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_caja_3_largas_medio",
+      "y": 90
+    },
+    "facing=east,luces=3,estilo=2,visera=2,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_caja_3_largas_medio_diag",
+      "y": 90
+    },
+    "facing=east,luces=3,estilo=3,visera=0,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_discos_3_cortas",
+      "y": 90
+    },
+    "facing=east,luces=3,estilo=3,visera=0,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_discos_3_cortas_diag",
+      "y": 90
+    },
+    "facing=east,luces=3,estilo=3,visera=0,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_discos_3_cortas_medio",
+      "y": 90
+    },
+    "facing=east,luces=3,estilo=3,visera=0,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_discos_3_cortas_medio_diag",
+      "y": 90
+    },
+    "facing=east,luces=3,estilo=3,visera=1,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_discos_3",
+      "y": 90
+    },
+    "facing=east,luces=3,estilo=3,visera=1,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_discos_3_diag",
+      "y": 90
+    },
+    "facing=east,luces=3,estilo=3,visera=1,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_discos_3_medio",
+      "y": 90
+    },
+    "facing=east,luces=3,estilo=3,visera=1,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_discos_3_medio_diag",
+      "y": 90
+    },
+    "facing=east,luces=3,estilo=3,visera=2,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_discos_3_largas",
+      "y": 90
+    },
+    "facing=east,luces=3,estilo=3,visera=2,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_discos_3_largas_diag",
+      "y": 90
+    },
+    "facing=east,luces=3,estilo=3,visera=2,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_discos_3_largas_medio",
+      "y": 90
+    },
+    "facing=east,luces=3,estilo=3,visera=2,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_discos_3_largas_medio_diag",
+      "y": 90
+    },
+    "facing=east,luces=3,estilo=4,visera=0,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_3_cortas",
+      "y": 90
+    },
+    "facing=east,luces=3,estilo=4,visera=0,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_3_cortas_diag",
+      "y": 90
+    },
+    "facing=east,luces=3,estilo=4,visera=0,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_3_cortas_medio",
+      "y": 90
+    },
+    "facing=east,luces=3,estilo=4,visera=0,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_3_cortas_medio_diag",
+      "y": 90
+    },
+    "facing=east,luces=3,estilo=4,visera=1,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_3",
+      "y": 90
+    },
+    "facing=east,luces=3,estilo=4,visera=1,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_3_diag",
+      "y": 90
+    },
+    "facing=east,luces=3,estilo=4,visera=1,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_3_medio",
+      "y": 90
+    },
+    "facing=east,luces=3,estilo=4,visera=1,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_3_medio_diag",
+      "y": 90
+    },
+    "facing=east,luces=3,estilo=4,visera=2,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_3_largas",
+      "y": 90
+    },
+    "facing=east,luces=3,estilo=4,visera=2,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_3_largas_diag",
+      "y": 90
+    },
+    "facing=east,luces=3,estilo=4,visera=2,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_3_largas_medio",
+      "y": 90
+    },
+    "facing=east,luces=3,estilo=4,visera=2,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_3_largas_medio_diag",
+      "y": 90
+    },
+    "facing=east,luces=3,estilo=5,visera=0,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_3_cortas",
+      "y": 90
+    },
+    "facing=east,luces=3,estilo=5,visera=0,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_3_cortas_diag",
+      "y": 90
+    },
+    "facing=east,luces=3,estilo=5,visera=0,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_3_cortas_medio",
+      "y": 90
+    },
+    "facing=east,luces=3,estilo=5,visera=0,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_3_cortas_medio_diag",
+      "y": 90
+    },
+    "facing=east,luces=3,estilo=5,visera=1,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_3",
+      "y": 90
+    },
+    "facing=east,luces=3,estilo=5,visera=1,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_3_diag",
+      "y": 90
+    },
+    "facing=east,luces=3,estilo=5,visera=1,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_3_medio",
+      "y": 90
+    },
+    "facing=east,luces=3,estilo=5,visera=1,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_3_medio_diag",
+      "y": 90
+    },
+    "facing=east,luces=3,estilo=5,visera=2,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_3_largas",
+      "y": 90
+    },
+    "facing=east,luces=3,estilo=5,visera=2,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_3_largas_diag",
+      "y": 90
+    },
+    "facing=east,luces=3,estilo=5,visera=2,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_3_largas_medio",
+      "y": 90
+    },
+    "facing=east,luces=3,estilo=5,visera=2,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_3_largas_medio_diag",
+      "y": 90
+    },
+    "facing=east,luces=4,estilo=0,visera=0,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_4_cortas",
+      "y": 90
+    },
+    "facing=east,luces=4,estilo=0,visera=0,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_4_cortas_diag",
+      "y": 90
+    },
+    "facing=east,luces=4,estilo=0,visera=0,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_4_cortas_medio",
+      "y": 90
+    },
+    "facing=east,luces=4,estilo=0,visera=0,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_4_cortas_medio_diag",
+      "y": 90
+    },
+    "facing=east,luces=4,estilo=0,visera=1,medio=false,diagonal=false": {
       "model": "bettertrainsignals:block/semaforo_4",
       "y": 90
     },
-    "facing=south,luces=2": {
+    "facing=east,luces=4,estilo=0,visera=1,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_4_diag",
+      "y": 90
+    },
+    "facing=east,luces=4,estilo=0,visera=1,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_4_medio",
+      "y": 90
+    },
+    "facing=east,luces=4,estilo=0,visera=1,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_4_medio_diag",
+      "y": 90
+    },
+    "facing=east,luces=4,estilo=0,visera=2,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_4_largas",
+      "y": 90
+    },
+    "facing=east,luces=4,estilo=0,visera=2,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_4_largas_diag",
+      "y": 90
+    },
+    "facing=east,luces=4,estilo=0,visera=2,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_4_largas_medio",
+      "y": 90
+    },
+    "facing=east,luces=4,estilo=0,visera=2,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_4_largas_medio_diag",
+      "y": 90
+    },
+    "facing=east,luces=4,estilo=1,visera=0,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_panel_4_cortas",
+      "y": 90
+    },
+    "facing=east,luces=4,estilo=1,visera=0,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_panel_4_cortas_diag",
+      "y": 90
+    },
+    "facing=east,luces=4,estilo=1,visera=0,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_panel_4_cortas_medio",
+      "y": 90
+    },
+    "facing=east,luces=4,estilo=1,visera=0,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_panel_4_cortas_medio_diag",
+      "y": 90
+    },
+    "facing=east,luces=4,estilo=1,visera=1,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_panel_4",
+      "y": 90
+    },
+    "facing=east,luces=4,estilo=1,visera=1,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_panel_4_diag",
+      "y": 90
+    },
+    "facing=east,luces=4,estilo=1,visera=1,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_panel_4_medio",
+      "y": 90
+    },
+    "facing=east,luces=4,estilo=1,visera=1,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_panel_4_medio_diag",
+      "y": 90
+    },
+    "facing=east,luces=4,estilo=1,visera=2,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_panel_4_largas",
+      "y": 90
+    },
+    "facing=east,luces=4,estilo=1,visera=2,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_panel_4_largas_diag",
+      "y": 90
+    },
+    "facing=east,luces=4,estilo=1,visera=2,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_panel_4_largas_medio",
+      "y": 90
+    },
+    "facing=east,luces=4,estilo=1,visera=2,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_panel_4_largas_medio_diag",
+      "y": 90
+    },
+    "facing=east,luces=4,estilo=2,visera=0,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_caja_4_cortas",
+      "y": 90
+    },
+    "facing=east,luces=4,estilo=2,visera=0,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_caja_4_cortas_diag",
+      "y": 90
+    },
+    "facing=east,luces=4,estilo=2,visera=0,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_caja_4_cortas_medio",
+      "y": 90
+    },
+    "facing=east,luces=4,estilo=2,visera=0,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_caja_4_cortas_medio_diag",
+      "y": 90
+    },
+    "facing=east,luces=4,estilo=2,visera=1,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_caja_4",
+      "y": 90
+    },
+    "facing=east,luces=4,estilo=2,visera=1,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_caja_4_diag",
+      "y": 90
+    },
+    "facing=east,luces=4,estilo=2,visera=1,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_caja_4_medio",
+      "y": 90
+    },
+    "facing=east,luces=4,estilo=2,visera=1,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_caja_4_medio_diag",
+      "y": 90
+    },
+    "facing=east,luces=4,estilo=2,visera=2,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_caja_4_largas",
+      "y": 90
+    },
+    "facing=east,luces=4,estilo=2,visera=2,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_caja_4_largas_diag",
+      "y": 90
+    },
+    "facing=east,luces=4,estilo=2,visera=2,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_caja_4_largas_medio",
+      "y": 90
+    },
+    "facing=east,luces=4,estilo=2,visera=2,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_caja_4_largas_medio_diag",
+      "y": 90
+    },
+    "facing=east,luces=4,estilo=3,visera=0,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_discos_4_cortas",
+      "y": 90
+    },
+    "facing=east,luces=4,estilo=3,visera=0,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_discos_4_cortas_diag",
+      "y": 90
+    },
+    "facing=east,luces=4,estilo=3,visera=0,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_discos_4_cortas_medio",
+      "y": 90
+    },
+    "facing=east,luces=4,estilo=3,visera=0,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_discos_4_cortas_medio_diag",
+      "y": 90
+    },
+    "facing=east,luces=4,estilo=3,visera=1,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_discos_4",
+      "y": 90
+    },
+    "facing=east,luces=4,estilo=3,visera=1,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_discos_4_diag",
+      "y": 90
+    },
+    "facing=east,luces=4,estilo=3,visera=1,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_discos_4_medio",
+      "y": 90
+    },
+    "facing=east,luces=4,estilo=3,visera=1,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_discos_4_medio_diag",
+      "y": 90
+    },
+    "facing=east,luces=4,estilo=3,visera=2,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_discos_4_largas",
+      "y": 90
+    },
+    "facing=east,luces=4,estilo=3,visera=2,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_discos_4_largas_diag",
+      "y": 90
+    },
+    "facing=east,luces=4,estilo=3,visera=2,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_discos_4_largas_medio",
+      "y": 90
+    },
+    "facing=east,luces=4,estilo=3,visera=2,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_discos_4_largas_medio_diag",
+      "y": 90
+    },
+    "facing=east,luces=4,estilo=4,visera=0,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_4_cortas",
+      "y": 90
+    },
+    "facing=east,luces=4,estilo=4,visera=0,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_4_cortas_diag",
+      "y": 90
+    },
+    "facing=east,luces=4,estilo=4,visera=0,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_4_cortas_medio",
+      "y": 90
+    },
+    "facing=east,luces=4,estilo=4,visera=0,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_4_cortas_medio_diag",
+      "y": 90
+    },
+    "facing=east,luces=4,estilo=4,visera=1,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_4",
+      "y": 90
+    },
+    "facing=east,luces=4,estilo=4,visera=1,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_4_diag",
+      "y": 90
+    },
+    "facing=east,luces=4,estilo=4,visera=1,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_4_medio",
+      "y": 90
+    },
+    "facing=east,luces=4,estilo=4,visera=1,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_4_medio_diag",
+      "y": 90
+    },
+    "facing=east,luces=4,estilo=4,visera=2,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_4_largas",
+      "y": 90
+    },
+    "facing=east,luces=4,estilo=4,visera=2,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_4_largas_diag",
+      "y": 90
+    },
+    "facing=east,luces=4,estilo=4,visera=2,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_4_largas_medio",
+      "y": 90
+    },
+    "facing=east,luces=4,estilo=4,visera=2,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_4_largas_medio_diag",
+      "y": 90
+    },
+    "facing=east,luces=4,estilo=5,visera=0,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_4_cortas",
+      "y": 90
+    },
+    "facing=east,luces=4,estilo=5,visera=0,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_4_cortas_diag",
+      "y": 90
+    },
+    "facing=east,luces=4,estilo=5,visera=0,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_4_cortas_medio",
+      "y": 90
+    },
+    "facing=east,luces=4,estilo=5,visera=0,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_4_cortas_medio_diag",
+      "y": 90
+    },
+    "facing=east,luces=4,estilo=5,visera=1,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_4",
+      "y": 90
+    },
+    "facing=east,luces=4,estilo=5,visera=1,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_4_diag",
+      "y": 90
+    },
+    "facing=east,luces=4,estilo=5,visera=1,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_4_medio",
+      "y": 90
+    },
+    "facing=east,luces=4,estilo=5,visera=1,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_4_medio_diag",
+      "y": 90
+    },
+    "facing=east,luces=4,estilo=5,visera=2,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_4_largas",
+      "y": 90
+    },
+    "facing=east,luces=4,estilo=5,visera=2,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_4_largas_diag",
+      "y": 90
+    },
+    "facing=east,luces=4,estilo=5,visera=2,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_4_largas_medio",
+      "y": 90
+    },
+    "facing=east,luces=4,estilo=5,visera=2,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_4_largas_medio_diag",
+      "y": 90
+    },
+    "facing=south,luces=2,estilo=0,visera=0,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_2_cortas",
+      "y": 180
+    },
+    "facing=south,luces=2,estilo=0,visera=0,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_2_cortas_diag",
+      "y": 180
+    },
+    "facing=south,luces=2,estilo=0,visera=0,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_2_cortas_medio",
+      "y": 180
+    },
+    "facing=south,luces=2,estilo=0,visera=0,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_2_cortas_medio_diag",
+      "y": 180
+    },
+    "facing=south,luces=2,estilo=0,visera=1,medio=false,diagonal=false": {
       "model": "bettertrainsignals:block/semaforo_2",
       "y": 180
     },
-    "facing=south,luces=3": {
+    "facing=south,luces=2,estilo=0,visera=1,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_2_diag",
+      "y": 180
+    },
+    "facing=south,luces=2,estilo=0,visera=1,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_2_medio",
+      "y": 180
+    },
+    "facing=south,luces=2,estilo=0,visera=1,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_2_medio_diag",
+      "y": 180
+    },
+    "facing=south,luces=2,estilo=0,visera=2,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_2_largas",
+      "y": 180
+    },
+    "facing=south,luces=2,estilo=0,visera=2,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_2_largas_diag",
+      "y": 180
+    },
+    "facing=south,luces=2,estilo=0,visera=2,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_2_largas_medio",
+      "y": 180
+    },
+    "facing=south,luces=2,estilo=0,visera=2,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_2_largas_medio_diag",
+      "y": 180
+    },
+    "facing=south,luces=2,estilo=1,visera=0,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_panel_2_cortas",
+      "y": 180
+    },
+    "facing=south,luces=2,estilo=1,visera=0,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_panel_2_cortas_diag",
+      "y": 180
+    },
+    "facing=south,luces=2,estilo=1,visera=0,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_panel_2_cortas_medio",
+      "y": 180
+    },
+    "facing=south,luces=2,estilo=1,visera=0,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_panel_2_cortas_medio_diag",
+      "y": 180
+    },
+    "facing=south,luces=2,estilo=1,visera=1,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_panel_2",
+      "y": 180
+    },
+    "facing=south,luces=2,estilo=1,visera=1,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_panel_2_diag",
+      "y": 180
+    },
+    "facing=south,luces=2,estilo=1,visera=1,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_panel_2_medio",
+      "y": 180
+    },
+    "facing=south,luces=2,estilo=1,visera=1,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_panel_2_medio_diag",
+      "y": 180
+    },
+    "facing=south,luces=2,estilo=1,visera=2,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_panel_2_largas",
+      "y": 180
+    },
+    "facing=south,luces=2,estilo=1,visera=2,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_panel_2_largas_diag",
+      "y": 180
+    },
+    "facing=south,luces=2,estilo=1,visera=2,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_panel_2_largas_medio",
+      "y": 180
+    },
+    "facing=south,luces=2,estilo=1,visera=2,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_panel_2_largas_medio_diag",
+      "y": 180
+    },
+    "facing=south,luces=2,estilo=2,visera=0,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_caja_2_cortas",
+      "y": 180
+    },
+    "facing=south,luces=2,estilo=2,visera=0,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_caja_2_cortas_diag",
+      "y": 180
+    },
+    "facing=south,luces=2,estilo=2,visera=0,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_caja_2_cortas_medio",
+      "y": 180
+    },
+    "facing=south,luces=2,estilo=2,visera=0,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_caja_2_cortas_medio_diag",
+      "y": 180
+    },
+    "facing=south,luces=2,estilo=2,visera=1,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_caja_2",
+      "y": 180
+    },
+    "facing=south,luces=2,estilo=2,visera=1,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_caja_2_diag",
+      "y": 180
+    },
+    "facing=south,luces=2,estilo=2,visera=1,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_caja_2_medio",
+      "y": 180
+    },
+    "facing=south,luces=2,estilo=2,visera=1,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_caja_2_medio_diag",
+      "y": 180
+    },
+    "facing=south,luces=2,estilo=2,visera=2,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_caja_2_largas",
+      "y": 180
+    },
+    "facing=south,luces=2,estilo=2,visera=2,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_caja_2_largas_diag",
+      "y": 180
+    },
+    "facing=south,luces=2,estilo=2,visera=2,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_caja_2_largas_medio",
+      "y": 180
+    },
+    "facing=south,luces=2,estilo=2,visera=2,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_caja_2_largas_medio_diag",
+      "y": 180
+    },
+    "facing=south,luces=2,estilo=3,visera=0,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_discos_2_cortas",
+      "y": 180
+    },
+    "facing=south,luces=2,estilo=3,visera=0,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_discos_2_cortas_diag",
+      "y": 180
+    },
+    "facing=south,luces=2,estilo=3,visera=0,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_discos_2_cortas_medio",
+      "y": 180
+    },
+    "facing=south,luces=2,estilo=3,visera=0,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_discos_2_cortas_medio_diag",
+      "y": 180
+    },
+    "facing=south,luces=2,estilo=3,visera=1,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_discos_2",
+      "y": 180
+    },
+    "facing=south,luces=2,estilo=3,visera=1,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_discos_2_diag",
+      "y": 180
+    },
+    "facing=south,luces=2,estilo=3,visera=1,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_discos_2_medio",
+      "y": 180
+    },
+    "facing=south,luces=2,estilo=3,visera=1,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_discos_2_medio_diag",
+      "y": 180
+    },
+    "facing=south,luces=2,estilo=3,visera=2,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_discos_2_largas",
+      "y": 180
+    },
+    "facing=south,luces=2,estilo=3,visera=2,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_discos_2_largas_diag",
+      "y": 180
+    },
+    "facing=south,luces=2,estilo=3,visera=2,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_discos_2_largas_medio",
+      "y": 180
+    },
+    "facing=south,luces=2,estilo=3,visera=2,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_discos_2_largas_medio_diag",
+      "y": 180
+    },
+    "facing=south,luces=2,estilo=4,visera=0,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_2_cortas",
+      "y": 180
+    },
+    "facing=south,luces=2,estilo=4,visera=0,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_2_cortas_diag",
+      "y": 180
+    },
+    "facing=south,luces=2,estilo=4,visera=0,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_2_cortas_medio",
+      "y": 180
+    },
+    "facing=south,luces=2,estilo=4,visera=0,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_2_cortas_medio_diag",
+      "y": 180
+    },
+    "facing=south,luces=2,estilo=4,visera=1,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_2",
+      "y": 180
+    },
+    "facing=south,luces=2,estilo=4,visera=1,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_2_diag",
+      "y": 180
+    },
+    "facing=south,luces=2,estilo=4,visera=1,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_2_medio",
+      "y": 180
+    },
+    "facing=south,luces=2,estilo=4,visera=1,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_2_medio_diag",
+      "y": 180
+    },
+    "facing=south,luces=2,estilo=4,visera=2,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_2_largas",
+      "y": 180
+    },
+    "facing=south,luces=2,estilo=4,visera=2,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_2_largas_diag",
+      "y": 180
+    },
+    "facing=south,luces=2,estilo=4,visera=2,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_2_largas_medio",
+      "y": 180
+    },
+    "facing=south,luces=2,estilo=4,visera=2,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_2_largas_medio_diag",
+      "y": 180
+    },
+    "facing=south,luces=2,estilo=5,visera=0,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_2_cortas",
+      "y": 180
+    },
+    "facing=south,luces=2,estilo=5,visera=0,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_2_cortas_diag",
+      "y": 180
+    },
+    "facing=south,luces=2,estilo=5,visera=0,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_2_cortas_medio",
+      "y": 180
+    },
+    "facing=south,luces=2,estilo=5,visera=0,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_2_cortas_medio_diag",
+      "y": 180
+    },
+    "facing=south,luces=2,estilo=5,visera=1,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_2",
+      "y": 180
+    },
+    "facing=south,luces=2,estilo=5,visera=1,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_2_diag",
+      "y": 180
+    },
+    "facing=south,luces=2,estilo=5,visera=1,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_2_medio",
+      "y": 180
+    },
+    "facing=south,luces=2,estilo=5,visera=1,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_2_medio_diag",
+      "y": 180
+    },
+    "facing=south,luces=2,estilo=5,visera=2,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_2_largas",
+      "y": 180
+    },
+    "facing=south,luces=2,estilo=5,visera=2,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_2_largas_diag",
+      "y": 180
+    },
+    "facing=south,luces=2,estilo=5,visera=2,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_2_largas_medio",
+      "y": 180
+    },
+    "facing=south,luces=2,estilo=5,visera=2,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_2_largas_medio_diag",
+      "y": 180
+    },
+    "facing=south,luces=3,estilo=0,visera=0,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_3_cortas",
+      "y": 180
+    },
+    "facing=south,luces=3,estilo=0,visera=0,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_3_cortas_diag",
+      "y": 180
+    },
+    "facing=south,luces=3,estilo=0,visera=0,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_3_cortas_medio",
+      "y": 180
+    },
+    "facing=south,luces=3,estilo=0,visera=0,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_3_cortas_medio_diag",
+      "y": 180
+    },
+    "facing=south,luces=3,estilo=0,visera=1,medio=false,diagonal=false": {
       "model": "bettertrainsignals:block/semaforo_3",
       "y": 180
     },
-    "facing=south,luces=4": {
+    "facing=south,luces=3,estilo=0,visera=1,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_3_diag",
+      "y": 180
+    },
+    "facing=south,luces=3,estilo=0,visera=1,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_3_medio",
+      "y": 180
+    },
+    "facing=south,luces=3,estilo=0,visera=1,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_3_medio_diag",
+      "y": 180
+    },
+    "facing=south,luces=3,estilo=0,visera=2,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_3_largas",
+      "y": 180
+    },
+    "facing=south,luces=3,estilo=0,visera=2,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_3_largas_diag",
+      "y": 180
+    },
+    "facing=south,luces=3,estilo=0,visera=2,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_3_largas_medio",
+      "y": 180
+    },
+    "facing=south,luces=3,estilo=0,visera=2,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_3_largas_medio_diag",
+      "y": 180
+    },
+    "facing=south,luces=3,estilo=1,visera=0,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_panel_3_cortas",
+      "y": 180
+    },
+    "facing=south,luces=3,estilo=1,visera=0,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_panel_3_cortas_diag",
+      "y": 180
+    },
+    "facing=south,luces=3,estilo=1,visera=0,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_panel_3_cortas_medio",
+      "y": 180
+    },
+    "facing=south,luces=3,estilo=1,visera=0,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_panel_3_cortas_medio_diag",
+      "y": 180
+    },
+    "facing=south,luces=3,estilo=1,visera=1,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_panel_3",
+      "y": 180
+    },
+    "facing=south,luces=3,estilo=1,visera=1,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_panel_3_diag",
+      "y": 180
+    },
+    "facing=south,luces=3,estilo=1,visera=1,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_panel_3_medio",
+      "y": 180
+    },
+    "facing=south,luces=3,estilo=1,visera=1,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_panel_3_medio_diag",
+      "y": 180
+    },
+    "facing=south,luces=3,estilo=1,visera=2,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_panel_3_largas",
+      "y": 180
+    },
+    "facing=south,luces=3,estilo=1,visera=2,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_panel_3_largas_diag",
+      "y": 180
+    },
+    "facing=south,luces=3,estilo=1,visera=2,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_panel_3_largas_medio",
+      "y": 180
+    },
+    "facing=south,luces=3,estilo=1,visera=2,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_panel_3_largas_medio_diag",
+      "y": 180
+    },
+    "facing=south,luces=3,estilo=2,visera=0,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_caja_3_cortas",
+      "y": 180
+    },
+    "facing=south,luces=3,estilo=2,visera=0,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_caja_3_cortas_diag",
+      "y": 180
+    },
+    "facing=south,luces=3,estilo=2,visera=0,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_caja_3_cortas_medio",
+      "y": 180
+    },
+    "facing=south,luces=3,estilo=2,visera=0,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_caja_3_cortas_medio_diag",
+      "y": 180
+    },
+    "facing=south,luces=3,estilo=2,visera=1,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_caja_3",
+      "y": 180
+    },
+    "facing=south,luces=3,estilo=2,visera=1,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_caja_3_diag",
+      "y": 180
+    },
+    "facing=south,luces=3,estilo=2,visera=1,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_caja_3_medio",
+      "y": 180
+    },
+    "facing=south,luces=3,estilo=2,visera=1,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_caja_3_medio_diag",
+      "y": 180
+    },
+    "facing=south,luces=3,estilo=2,visera=2,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_caja_3_largas",
+      "y": 180
+    },
+    "facing=south,luces=3,estilo=2,visera=2,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_caja_3_largas_diag",
+      "y": 180
+    },
+    "facing=south,luces=3,estilo=2,visera=2,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_caja_3_largas_medio",
+      "y": 180
+    },
+    "facing=south,luces=3,estilo=2,visera=2,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_caja_3_largas_medio_diag",
+      "y": 180
+    },
+    "facing=south,luces=3,estilo=3,visera=0,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_discos_3_cortas",
+      "y": 180
+    },
+    "facing=south,luces=3,estilo=3,visera=0,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_discos_3_cortas_diag",
+      "y": 180
+    },
+    "facing=south,luces=3,estilo=3,visera=0,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_discos_3_cortas_medio",
+      "y": 180
+    },
+    "facing=south,luces=3,estilo=3,visera=0,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_discos_3_cortas_medio_diag",
+      "y": 180
+    },
+    "facing=south,luces=3,estilo=3,visera=1,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_discos_3",
+      "y": 180
+    },
+    "facing=south,luces=3,estilo=3,visera=1,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_discos_3_diag",
+      "y": 180
+    },
+    "facing=south,luces=3,estilo=3,visera=1,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_discos_3_medio",
+      "y": 180
+    },
+    "facing=south,luces=3,estilo=3,visera=1,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_discos_3_medio_diag",
+      "y": 180
+    },
+    "facing=south,luces=3,estilo=3,visera=2,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_discos_3_largas",
+      "y": 180
+    },
+    "facing=south,luces=3,estilo=3,visera=2,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_discos_3_largas_diag",
+      "y": 180
+    },
+    "facing=south,luces=3,estilo=3,visera=2,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_discos_3_largas_medio",
+      "y": 180
+    },
+    "facing=south,luces=3,estilo=3,visera=2,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_discos_3_largas_medio_diag",
+      "y": 180
+    },
+    "facing=south,luces=3,estilo=4,visera=0,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_3_cortas",
+      "y": 180
+    },
+    "facing=south,luces=3,estilo=4,visera=0,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_3_cortas_diag",
+      "y": 180
+    },
+    "facing=south,luces=3,estilo=4,visera=0,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_3_cortas_medio",
+      "y": 180
+    },
+    "facing=south,luces=3,estilo=4,visera=0,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_3_cortas_medio_diag",
+      "y": 180
+    },
+    "facing=south,luces=3,estilo=4,visera=1,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_3",
+      "y": 180
+    },
+    "facing=south,luces=3,estilo=4,visera=1,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_3_diag",
+      "y": 180
+    },
+    "facing=south,luces=3,estilo=4,visera=1,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_3_medio",
+      "y": 180
+    },
+    "facing=south,luces=3,estilo=4,visera=1,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_3_medio_diag",
+      "y": 180
+    },
+    "facing=south,luces=3,estilo=4,visera=2,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_3_largas",
+      "y": 180
+    },
+    "facing=south,luces=3,estilo=4,visera=2,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_3_largas_diag",
+      "y": 180
+    },
+    "facing=south,luces=3,estilo=4,visera=2,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_3_largas_medio",
+      "y": 180
+    },
+    "facing=south,luces=3,estilo=4,visera=2,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_3_largas_medio_diag",
+      "y": 180
+    },
+    "facing=south,luces=3,estilo=5,visera=0,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_3_cortas",
+      "y": 180
+    },
+    "facing=south,luces=3,estilo=5,visera=0,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_3_cortas_diag",
+      "y": 180
+    },
+    "facing=south,luces=3,estilo=5,visera=0,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_3_cortas_medio",
+      "y": 180
+    },
+    "facing=south,luces=3,estilo=5,visera=0,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_3_cortas_medio_diag",
+      "y": 180
+    },
+    "facing=south,luces=3,estilo=5,visera=1,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_3",
+      "y": 180
+    },
+    "facing=south,luces=3,estilo=5,visera=1,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_3_diag",
+      "y": 180
+    },
+    "facing=south,luces=3,estilo=5,visera=1,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_3_medio",
+      "y": 180
+    },
+    "facing=south,luces=3,estilo=5,visera=1,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_3_medio_diag",
+      "y": 180
+    },
+    "facing=south,luces=3,estilo=5,visera=2,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_3_largas",
+      "y": 180
+    },
+    "facing=south,luces=3,estilo=5,visera=2,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_3_largas_diag",
+      "y": 180
+    },
+    "facing=south,luces=3,estilo=5,visera=2,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_3_largas_medio",
+      "y": 180
+    },
+    "facing=south,luces=3,estilo=5,visera=2,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_3_largas_medio_diag",
+      "y": 180
+    },
+    "facing=south,luces=4,estilo=0,visera=0,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_4_cortas",
+      "y": 180
+    },
+    "facing=south,luces=4,estilo=0,visera=0,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_4_cortas_diag",
+      "y": 180
+    },
+    "facing=south,luces=4,estilo=0,visera=0,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_4_cortas_medio",
+      "y": 180
+    },
+    "facing=south,luces=4,estilo=0,visera=0,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_4_cortas_medio_diag",
+      "y": 180
+    },
+    "facing=south,luces=4,estilo=0,visera=1,medio=false,diagonal=false": {
       "model": "bettertrainsignals:block/semaforo_4",
       "y": 180
     },
-    "facing=west,luces=2": {
+    "facing=south,luces=4,estilo=0,visera=1,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_4_diag",
+      "y": 180
+    },
+    "facing=south,luces=4,estilo=0,visera=1,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_4_medio",
+      "y": 180
+    },
+    "facing=south,luces=4,estilo=0,visera=1,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_4_medio_diag",
+      "y": 180
+    },
+    "facing=south,luces=4,estilo=0,visera=2,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_4_largas",
+      "y": 180
+    },
+    "facing=south,luces=4,estilo=0,visera=2,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_4_largas_diag",
+      "y": 180
+    },
+    "facing=south,luces=4,estilo=0,visera=2,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_4_largas_medio",
+      "y": 180
+    },
+    "facing=south,luces=4,estilo=0,visera=2,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_4_largas_medio_diag",
+      "y": 180
+    },
+    "facing=south,luces=4,estilo=1,visera=0,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_panel_4_cortas",
+      "y": 180
+    },
+    "facing=south,luces=4,estilo=1,visera=0,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_panel_4_cortas_diag",
+      "y": 180
+    },
+    "facing=south,luces=4,estilo=1,visera=0,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_panel_4_cortas_medio",
+      "y": 180
+    },
+    "facing=south,luces=4,estilo=1,visera=0,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_panel_4_cortas_medio_diag",
+      "y": 180
+    },
+    "facing=south,luces=4,estilo=1,visera=1,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_panel_4",
+      "y": 180
+    },
+    "facing=south,luces=4,estilo=1,visera=1,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_panel_4_diag",
+      "y": 180
+    },
+    "facing=south,luces=4,estilo=1,visera=1,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_panel_4_medio",
+      "y": 180
+    },
+    "facing=south,luces=4,estilo=1,visera=1,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_panel_4_medio_diag",
+      "y": 180
+    },
+    "facing=south,luces=4,estilo=1,visera=2,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_panel_4_largas",
+      "y": 180
+    },
+    "facing=south,luces=4,estilo=1,visera=2,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_panel_4_largas_diag",
+      "y": 180
+    },
+    "facing=south,luces=4,estilo=1,visera=2,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_panel_4_largas_medio",
+      "y": 180
+    },
+    "facing=south,luces=4,estilo=1,visera=2,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_panel_4_largas_medio_diag",
+      "y": 180
+    },
+    "facing=south,luces=4,estilo=2,visera=0,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_caja_4_cortas",
+      "y": 180
+    },
+    "facing=south,luces=4,estilo=2,visera=0,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_caja_4_cortas_diag",
+      "y": 180
+    },
+    "facing=south,luces=4,estilo=2,visera=0,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_caja_4_cortas_medio",
+      "y": 180
+    },
+    "facing=south,luces=4,estilo=2,visera=0,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_caja_4_cortas_medio_diag",
+      "y": 180
+    },
+    "facing=south,luces=4,estilo=2,visera=1,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_caja_4",
+      "y": 180
+    },
+    "facing=south,luces=4,estilo=2,visera=1,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_caja_4_diag",
+      "y": 180
+    },
+    "facing=south,luces=4,estilo=2,visera=1,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_caja_4_medio",
+      "y": 180
+    },
+    "facing=south,luces=4,estilo=2,visera=1,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_caja_4_medio_diag",
+      "y": 180
+    },
+    "facing=south,luces=4,estilo=2,visera=2,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_caja_4_largas",
+      "y": 180
+    },
+    "facing=south,luces=4,estilo=2,visera=2,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_caja_4_largas_diag",
+      "y": 180
+    },
+    "facing=south,luces=4,estilo=2,visera=2,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_caja_4_largas_medio",
+      "y": 180
+    },
+    "facing=south,luces=4,estilo=2,visera=2,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_caja_4_largas_medio_diag",
+      "y": 180
+    },
+    "facing=south,luces=4,estilo=3,visera=0,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_discos_4_cortas",
+      "y": 180
+    },
+    "facing=south,luces=4,estilo=3,visera=0,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_discos_4_cortas_diag",
+      "y": 180
+    },
+    "facing=south,luces=4,estilo=3,visera=0,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_discos_4_cortas_medio",
+      "y": 180
+    },
+    "facing=south,luces=4,estilo=3,visera=0,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_discos_4_cortas_medio_diag",
+      "y": 180
+    },
+    "facing=south,luces=4,estilo=3,visera=1,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_discos_4",
+      "y": 180
+    },
+    "facing=south,luces=4,estilo=3,visera=1,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_discos_4_diag",
+      "y": 180
+    },
+    "facing=south,luces=4,estilo=3,visera=1,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_discos_4_medio",
+      "y": 180
+    },
+    "facing=south,luces=4,estilo=3,visera=1,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_discos_4_medio_diag",
+      "y": 180
+    },
+    "facing=south,luces=4,estilo=3,visera=2,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_discos_4_largas",
+      "y": 180
+    },
+    "facing=south,luces=4,estilo=3,visera=2,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_discos_4_largas_diag",
+      "y": 180
+    },
+    "facing=south,luces=4,estilo=3,visera=2,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_discos_4_largas_medio",
+      "y": 180
+    },
+    "facing=south,luces=4,estilo=3,visera=2,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_discos_4_largas_medio_diag",
+      "y": 180
+    },
+    "facing=south,luces=4,estilo=4,visera=0,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_4_cortas",
+      "y": 180
+    },
+    "facing=south,luces=4,estilo=4,visera=0,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_4_cortas_diag",
+      "y": 180
+    },
+    "facing=south,luces=4,estilo=4,visera=0,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_4_cortas_medio",
+      "y": 180
+    },
+    "facing=south,luces=4,estilo=4,visera=0,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_4_cortas_medio_diag",
+      "y": 180
+    },
+    "facing=south,luces=4,estilo=4,visera=1,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_4",
+      "y": 180
+    },
+    "facing=south,luces=4,estilo=4,visera=1,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_4_diag",
+      "y": 180
+    },
+    "facing=south,luces=4,estilo=4,visera=1,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_4_medio",
+      "y": 180
+    },
+    "facing=south,luces=4,estilo=4,visera=1,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_4_medio_diag",
+      "y": 180
+    },
+    "facing=south,luces=4,estilo=4,visera=2,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_4_largas",
+      "y": 180
+    },
+    "facing=south,luces=4,estilo=4,visera=2,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_4_largas_diag",
+      "y": 180
+    },
+    "facing=south,luces=4,estilo=4,visera=2,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_4_largas_medio",
+      "y": 180
+    },
+    "facing=south,luces=4,estilo=4,visera=2,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_4_largas_medio_diag",
+      "y": 180
+    },
+    "facing=south,luces=4,estilo=5,visera=0,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_4_cortas",
+      "y": 180
+    },
+    "facing=south,luces=4,estilo=5,visera=0,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_4_cortas_diag",
+      "y": 180
+    },
+    "facing=south,luces=4,estilo=5,visera=0,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_4_cortas_medio",
+      "y": 180
+    },
+    "facing=south,luces=4,estilo=5,visera=0,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_4_cortas_medio_diag",
+      "y": 180
+    },
+    "facing=south,luces=4,estilo=5,visera=1,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_4",
+      "y": 180
+    },
+    "facing=south,luces=4,estilo=5,visera=1,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_4_diag",
+      "y": 180
+    },
+    "facing=south,luces=4,estilo=5,visera=1,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_4_medio",
+      "y": 180
+    },
+    "facing=south,luces=4,estilo=5,visera=1,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_4_medio_diag",
+      "y": 180
+    },
+    "facing=south,luces=4,estilo=5,visera=2,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_4_largas",
+      "y": 180
+    },
+    "facing=south,luces=4,estilo=5,visera=2,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_4_largas_diag",
+      "y": 180
+    },
+    "facing=south,luces=4,estilo=5,visera=2,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_4_largas_medio",
+      "y": 180
+    },
+    "facing=south,luces=4,estilo=5,visera=2,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_4_largas_medio_diag",
+      "y": 180
+    },
+    "facing=west,luces=2,estilo=0,visera=0,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_2_cortas",
+      "y": 270
+    },
+    "facing=west,luces=2,estilo=0,visera=0,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_2_cortas_diag",
+      "y": 270
+    },
+    "facing=west,luces=2,estilo=0,visera=0,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_2_cortas_medio",
+      "y": 270
+    },
+    "facing=west,luces=2,estilo=0,visera=0,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_2_cortas_medio_diag",
+      "y": 270
+    },
+    "facing=west,luces=2,estilo=0,visera=1,medio=false,diagonal=false": {
       "model": "bettertrainsignals:block/semaforo_2",
       "y": 270
     },
-    "facing=west,luces=3": {
+    "facing=west,luces=2,estilo=0,visera=1,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_2_diag",
+      "y": 270
+    },
+    "facing=west,luces=2,estilo=0,visera=1,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_2_medio",
+      "y": 270
+    },
+    "facing=west,luces=2,estilo=0,visera=1,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_2_medio_diag",
+      "y": 270
+    },
+    "facing=west,luces=2,estilo=0,visera=2,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_2_largas",
+      "y": 270
+    },
+    "facing=west,luces=2,estilo=0,visera=2,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_2_largas_diag",
+      "y": 270
+    },
+    "facing=west,luces=2,estilo=0,visera=2,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_2_largas_medio",
+      "y": 270
+    },
+    "facing=west,luces=2,estilo=0,visera=2,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_2_largas_medio_diag",
+      "y": 270
+    },
+    "facing=west,luces=2,estilo=1,visera=0,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_panel_2_cortas",
+      "y": 270
+    },
+    "facing=west,luces=2,estilo=1,visera=0,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_panel_2_cortas_diag",
+      "y": 270
+    },
+    "facing=west,luces=2,estilo=1,visera=0,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_panel_2_cortas_medio",
+      "y": 270
+    },
+    "facing=west,luces=2,estilo=1,visera=0,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_panel_2_cortas_medio_diag",
+      "y": 270
+    },
+    "facing=west,luces=2,estilo=1,visera=1,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_panel_2",
+      "y": 270
+    },
+    "facing=west,luces=2,estilo=1,visera=1,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_panel_2_diag",
+      "y": 270
+    },
+    "facing=west,luces=2,estilo=1,visera=1,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_panel_2_medio",
+      "y": 270
+    },
+    "facing=west,luces=2,estilo=1,visera=1,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_panel_2_medio_diag",
+      "y": 270
+    },
+    "facing=west,luces=2,estilo=1,visera=2,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_panel_2_largas",
+      "y": 270
+    },
+    "facing=west,luces=2,estilo=1,visera=2,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_panel_2_largas_diag",
+      "y": 270
+    },
+    "facing=west,luces=2,estilo=1,visera=2,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_panel_2_largas_medio",
+      "y": 270
+    },
+    "facing=west,luces=2,estilo=1,visera=2,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_panel_2_largas_medio_diag",
+      "y": 270
+    },
+    "facing=west,luces=2,estilo=2,visera=0,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_caja_2_cortas",
+      "y": 270
+    },
+    "facing=west,luces=2,estilo=2,visera=0,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_caja_2_cortas_diag",
+      "y": 270
+    },
+    "facing=west,luces=2,estilo=2,visera=0,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_caja_2_cortas_medio",
+      "y": 270
+    },
+    "facing=west,luces=2,estilo=2,visera=0,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_caja_2_cortas_medio_diag",
+      "y": 270
+    },
+    "facing=west,luces=2,estilo=2,visera=1,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_caja_2",
+      "y": 270
+    },
+    "facing=west,luces=2,estilo=2,visera=1,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_caja_2_diag",
+      "y": 270
+    },
+    "facing=west,luces=2,estilo=2,visera=1,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_caja_2_medio",
+      "y": 270
+    },
+    "facing=west,luces=2,estilo=2,visera=1,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_caja_2_medio_diag",
+      "y": 270
+    },
+    "facing=west,luces=2,estilo=2,visera=2,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_caja_2_largas",
+      "y": 270
+    },
+    "facing=west,luces=2,estilo=2,visera=2,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_caja_2_largas_diag",
+      "y": 270
+    },
+    "facing=west,luces=2,estilo=2,visera=2,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_caja_2_largas_medio",
+      "y": 270
+    },
+    "facing=west,luces=2,estilo=2,visera=2,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_caja_2_largas_medio_diag",
+      "y": 270
+    },
+    "facing=west,luces=2,estilo=3,visera=0,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_discos_2_cortas",
+      "y": 270
+    },
+    "facing=west,luces=2,estilo=3,visera=0,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_discos_2_cortas_diag",
+      "y": 270
+    },
+    "facing=west,luces=2,estilo=3,visera=0,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_discos_2_cortas_medio",
+      "y": 270
+    },
+    "facing=west,luces=2,estilo=3,visera=0,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_discos_2_cortas_medio_diag",
+      "y": 270
+    },
+    "facing=west,luces=2,estilo=3,visera=1,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_discos_2",
+      "y": 270
+    },
+    "facing=west,luces=2,estilo=3,visera=1,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_discos_2_diag",
+      "y": 270
+    },
+    "facing=west,luces=2,estilo=3,visera=1,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_discos_2_medio",
+      "y": 270
+    },
+    "facing=west,luces=2,estilo=3,visera=1,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_discos_2_medio_diag",
+      "y": 270
+    },
+    "facing=west,luces=2,estilo=3,visera=2,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_discos_2_largas",
+      "y": 270
+    },
+    "facing=west,luces=2,estilo=3,visera=2,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_discos_2_largas_diag",
+      "y": 270
+    },
+    "facing=west,luces=2,estilo=3,visera=2,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_discos_2_largas_medio",
+      "y": 270
+    },
+    "facing=west,luces=2,estilo=3,visera=2,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_discos_2_largas_medio_diag",
+      "y": 270
+    },
+    "facing=west,luces=2,estilo=4,visera=0,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_2_cortas",
+      "y": 270
+    },
+    "facing=west,luces=2,estilo=4,visera=0,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_2_cortas_diag",
+      "y": 270
+    },
+    "facing=west,luces=2,estilo=4,visera=0,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_2_cortas_medio",
+      "y": 270
+    },
+    "facing=west,luces=2,estilo=4,visera=0,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_2_cortas_medio_diag",
+      "y": 270
+    },
+    "facing=west,luces=2,estilo=4,visera=1,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_2",
+      "y": 270
+    },
+    "facing=west,luces=2,estilo=4,visera=1,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_2_diag",
+      "y": 270
+    },
+    "facing=west,luces=2,estilo=4,visera=1,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_2_medio",
+      "y": 270
+    },
+    "facing=west,luces=2,estilo=4,visera=1,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_2_medio_diag",
+      "y": 270
+    },
+    "facing=west,luces=2,estilo=4,visera=2,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_2_largas",
+      "y": 270
+    },
+    "facing=west,luces=2,estilo=4,visera=2,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_2_largas_diag",
+      "y": 270
+    },
+    "facing=west,luces=2,estilo=4,visera=2,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_2_largas_medio",
+      "y": 270
+    },
+    "facing=west,luces=2,estilo=4,visera=2,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_2_largas_medio_diag",
+      "y": 270
+    },
+    "facing=west,luces=2,estilo=5,visera=0,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_2_cortas",
+      "y": 270
+    },
+    "facing=west,luces=2,estilo=5,visera=0,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_2_cortas_diag",
+      "y": 270
+    },
+    "facing=west,luces=2,estilo=5,visera=0,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_2_cortas_medio",
+      "y": 270
+    },
+    "facing=west,luces=2,estilo=5,visera=0,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_2_cortas_medio_diag",
+      "y": 270
+    },
+    "facing=west,luces=2,estilo=5,visera=1,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_2",
+      "y": 270
+    },
+    "facing=west,luces=2,estilo=5,visera=1,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_2_diag",
+      "y": 270
+    },
+    "facing=west,luces=2,estilo=5,visera=1,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_2_medio",
+      "y": 270
+    },
+    "facing=west,luces=2,estilo=5,visera=1,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_2_medio_diag",
+      "y": 270
+    },
+    "facing=west,luces=2,estilo=5,visera=2,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_2_largas",
+      "y": 270
+    },
+    "facing=west,luces=2,estilo=5,visera=2,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_2_largas_diag",
+      "y": 270
+    },
+    "facing=west,luces=2,estilo=5,visera=2,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_2_largas_medio",
+      "y": 270
+    },
+    "facing=west,luces=2,estilo=5,visera=2,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_2_largas_medio_diag",
+      "y": 270
+    },
+    "facing=west,luces=3,estilo=0,visera=0,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_3_cortas",
+      "y": 270
+    },
+    "facing=west,luces=3,estilo=0,visera=0,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_3_cortas_diag",
+      "y": 270
+    },
+    "facing=west,luces=3,estilo=0,visera=0,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_3_cortas_medio",
+      "y": 270
+    },
+    "facing=west,luces=3,estilo=0,visera=0,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_3_cortas_medio_diag",
+      "y": 270
+    },
+    "facing=west,luces=3,estilo=0,visera=1,medio=false,diagonal=false": {
       "model": "bettertrainsignals:block/semaforo_3",
       "y": 270
     },
-    "facing=west,luces=4": {
+    "facing=west,luces=3,estilo=0,visera=1,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_3_diag",
+      "y": 270
+    },
+    "facing=west,luces=3,estilo=0,visera=1,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_3_medio",
+      "y": 270
+    },
+    "facing=west,luces=3,estilo=0,visera=1,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_3_medio_diag",
+      "y": 270
+    },
+    "facing=west,luces=3,estilo=0,visera=2,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_3_largas",
+      "y": 270
+    },
+    "facing=west,luces=3,estilo=0,visera=2,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_3_largas_diag",
+      "y": 270
+    },
+    "facing=west,luces=3,estilo=0,visera=2,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_3_largas_medio",
+      "y": 270
+    },
+    "facing=west,luces=3,estilo=0,visera=2,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_3_largas_medio_diag",
+      "y": 270
+    },
+    "facing=west,luces=3,estilo=1,visera=0,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_panel_3_cortas",
+      "y": 270
+    },
+    "facing=west,luces=3,estilo=1,visera=0,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_panel_3_cortas_diag",
+      "y": 270
+    },
+    "facing=west,luces=3,estilo=1,visera=0,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_panel_3_cortas_medio",
+      "y": 270
+    },
+    "facing=west,luces=3,estilo=1,visera=0,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_panel_3_cortas_medio_diag",
+      "y": 270
+    },
+    "facing=west,luces=3,estilo=1,visera=1,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_panel_3",
+      "y": 270
+    },
+    "facing=west,luces=3,estilo=1,visera=1,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_panel_3_diag",
+      "y": 270
+    },
+    "facing=west,luces=3,estilo=1,visera=1,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_panel_3_medio",
+      "y": 270
+    },
+    "facing=west,luces=3,estilo=1,visera=1,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_panel_3_medio_diag",
+      "y": 270
+    },
+    "facing=west,luces=3,estilo=1,visera=2,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_panel_3_largas",
+      "y": 270
+    },
+    "facing=west,luces=3,estilo=1,visera=2,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_panel_3_largas_diag",
+      "y": 270
+    },
+    "facing=west,luces=3,estilo=1,visera=2,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_panel_3_largas_medio",
+      "y": 270
+    },
+    "facing=west,luces=3,estilo=1,visera=2,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_panel_3_largas_medio_diag",
+      "y": 270
+    },
+    "facing=west,luces=3,estilo=2,visera=0,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_caja_3_cortas",
+      "y": 270
+    },
+    "facing=west,luces=3,estilo=2,visera=0,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_caja_3_cortas_diag",
+      "y": 270
+    },
+    "facing=west,luces=3,estilo=2,visera=0,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_caja_3_cortas_medio",
+      "y": 270
+    },
+    "facing=west,luces=3,estilo=2,visera=0,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_caja_3_cortas_medio_diag",
+      "y": 270
+    },
+    "facing=west,luces=3,estilo=2,visera=1,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_caja_3",
+      "y": 270
+    },
+    "facing=west,luces=3,estilo=2,visera=1,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_caja_3_diag",
+      "y": 270
+    },
+    "facing=west,luces=3,estilo=2,visera=1,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_caja_3_medio",
+      "y": 270
+    },
+    "facing=west,luces=3,estilo=2,visera=1,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_caja_3_medio_diag",
+      "y": 270
+    },
+    "facing=west,luces=3,estilo=2,visera=2,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_caja_3_largas",
+      "y": 270
+    },
+    "facing=west,luces=3,estilo=2,visera=2,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_caja_3_largas_diag",
+      "y": 270
+    },
+    "facing=west,luces=3,estilo=2,visera=2,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_caja_3_largas_medio",
+      "y": 270
+    },
+    "facing=west,luces=3,estilo=2,visera=2,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_caja_3_largas_medio_diag",
+      "y": 270
+    },
+    "facing=west,luces=3,estilo=3,visera=0,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_discos_3_cortas",
+      "y": 270
+    },
+    "facing=west,luces=3,estilo=3,visera=0,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_discos_3_cortas_diag",
+      "y": 270
+    },
+    "facing=west,luces=3,estilo=3,visera=0,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_discos_3_cortas_medio",
+      "y": 270
+    },
+    "facing=west,luces=3,estilo=3,visera=0,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_discos_3_cortas_medio_diag",
+      "y": 270
+    },
+    "facing=west,luces=3,estilo=3,visera=1,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_discos_3",
+      "y": 270
+    },
+    "facing=west,luces=3,estilo=3,visera=1,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_discos_3_diag",
+      "y": 270
+    },
+    "facing=west,luces=3,estilo=3,visera=1,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_discos_3_medio",
+      "y": 270
+    },
+    "facing=west,luces=3,estilo=3,visera=1,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_discos_3_medio_diag",
+      "y": 270
+    },
+    "facing=west,luces=3,estilo=3,visera=2,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_discos_3_largas",
+      "y": 270
+    },
+    "facing=west,luces=3,estilo=3,visera=2,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_discos_3_largas_diag",
+      "y": 270
+    },
+    "facing=west,luces=3,estilo=3,visera=2,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_discos_3_largas_medio",
+      "y": 270
+    },
+    "facing=west,luces=3,estilo=3,visera=2,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_discos_3_largas_medio_diag",
+      "y": 270
+    },
+    "facing=west,luces=3,estilo=4,visera=0,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_3_cortas",
+      "y": 270
+    },
+    "facing=west,luces=3,estilo=4,visera=0,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_3_cortas_diag",
+      "y": 270
+    },
+    "facing=west,luces=3,estilo=4,visera=0,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_3_cortas_medio",
+      "y": 270
+    },
+    "facing=west,luces=3,estilo=4,visera=0,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_3_cortas_medio_diag",
+      "y": 270
+    },
+    "facing=west,luces=3,estilo=4,visera=1,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_3",
+      "y": 270
+    },
+    "facing=west,luces=3,estilo=4,visera=1,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_3_diag",
+      "y": 270
+    },
+    "facing=west,luces=3,estilo=4,visera=1,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_3_medio",
+      "y": 270
+    },
+    "facing=west,luces=3,estilo=4,visera=1,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_3_medio_diag",
+      "y": 270
+    },
+    "facing=west,luces=3,estilo=4,visera=2,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_3_largas",
+      "y": 270
+    },
+    "facing=west,luces=3,estilo=4,visera=2,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_3_largas_diag",
+      "y": 270
+    },
+    "facing=west,luces=3,estilo=4,visera=2,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_3_largas_medio",
+      "y": 270
+    },
+    "facing=west,luces=3,estilo=4,visera=2,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_3_largas_medio_diag",
+      "y": 270
+    },
+    "facing=west,luces=3,estilo=5,visera=0,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_3_cortas",
+      "y": 270
+    },
+    "facing=west,luces=3,estilo=5,visera=0,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_3_cortas_diag",
+      "y": 270
+    },
+    "facing=west,luces=3,estilo=5,visera=0,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_3_cortas_medio",
+      "y": 270
+    },
+    "facing=west,luces=3,estilo=5,visera=0,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_3_cortas_medio_diag",
+      "y": 270
+    },
+    "facing=west,luces=3,estilo=5,visera=1,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_3",
+      "y": 270
+    },
+    "facing=west,luces=3,estilo=5,visera=1,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_3_diag",
+      "y": 270
+    },
+    "facing=west,luces=3,estilo=5,visera=1,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_3_medio",
+      "y": 270
+    },
+    "facing=west,luces=3,estilo=5,visera=1,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_3_medio_diag",
+      "y": 270
+    },
+    "facing=west,luces=3,estilo=5,visera=2,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_3_largas",
+      "y": 270
+    },
+    "facing=west,luces=3,estilo=5,visera=2,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_3_largas_diag",
+      "y": 270
+    },
+    "facing=west,luces=3,estilo=5,visera=2,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_3_largas_medio",
+      "y": 270
+    },
+    "facing=west,luces=3,estilo=5,visera=2,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_3_largas_medio_diag",
+      "y": 270
+    },
+    "facing=west,luces=4,estilo=0,visera=0,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_4_cortas",
+      "y": 270
+    },
+    "facing=west,luces=4,estilo=0,visera=0,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_4_cortas_diag",
+      "y": 270
+    },
+    "facing=west,luces=4,estilo=0,visera=0,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_4_cortas_medio",
+      "y": 270
+    },
+    "facing=west,luces=4,estilo=0,visera=0,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_4_cortas_medio_diag",
+      "y": 270
+    },
+    "facing=west,luces=4,estilo=0,visera=1,medio=false,diagonal=false": {
       "model": "bettertrainsignals:block/semaforo_4",
+      "y": 270
+    },
+    "facing=west,luces=4,estilo=0,visera=1,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_4_diag",
+      "y": 270
+    },
+    "facing=west,luces=4,estilo=0,visera=1,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_4_medio",
+      "y": 270
+    },
+    "facing=west,luces=4,estilo=0,visera=1,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_4_medio_diag",
+      "y": 270
+    },
+    "facing=west,luces=4,estilo=0,visera=2,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_4_largas",
+      "y": 270
+    },
+    "facing=west,luces=4,estilo=0,visera=2,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_4_largas_diag",
+      "y": 270
+    },
+    "facing=west,luces=4,estilo=0,visera=2,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_4_largas_medio",
+      "y": 270
+    },
+    "facing=west,luces=4,estilo=0,visera=2,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_4_largas_medio_diag",
+      "y": 270
+    },
+    "facing=west,luces=4,estilo=1,visera=0,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_panel_4_cortas",
+      "y": 270
+    },
+    "facing=west,luces=4,estilo=1,visera=0,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_panel_4_cortas_diag",
+      "y": 270
+    },
+    "facing=west,luces=4,estilo=1,visera=0,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_panel_4_cortas_medio",
+      "y": 270
+    },
+    "facing=west,luces=4,estilo=1,visera=0,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_panel_4_cortas_medio_diag",
+      "y": 270
+    },
+    "facing=west,luces=4,estilo=1,visera=1,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_panel_4",
+      "y": 270
+    },
+    "facing=west,luces=4,estilo=1,visera=1,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_panel_4_diag",
+      "y": 270
+    },
+    "facing=west,luces=4,estilo=1,visera=1,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_panel_4_medio",
+      "y": 270
+    },
+    "facing=west,luces=4,estilo=1,visera=1,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_panel_4_medio_diag",
+      "y": 270
+    },
+    "facing=west,luces=4,estilo=1,visera=2,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_panel_4_largas",
+      "y": 270
+    },
+    "facing=west,luces=4,estilo=1,visera=2,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_panel_4_largas_diag",
+      "y": 270
+    },
+    "facing=west,luces=4,estilo=1,visera=2,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_panel_4_largas_medio",
+      "y": 270
+    },
+    "facing=west,luces=4,estilo=1,visera=2,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_panel_4_largas_medio_diag",
+      "y": 270
+    },
+    "facing=west,luces=4,estilo=2,visera=0,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_caja_4_cortas",
+      "y": 270
+    },
+    "facing=west,luces=4,estilo=2,visera=0,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_caja_4_cortas_diag",
+      "y": 270
+    },
+    "facing=west,luces=4,estilo=2,visera=0,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_caja_4_cortas_medio",
+      "y": 270
+    },
+    "facing=west,luces=4,estilo=2,visera=0,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_caja_4_cortas_medio_diag",
+      "y": 270
+    },
+    "facing=west,luces=4,estilo=2,visera=1,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_caja_4",
+      "y": 270
+    },
+    "facing=west,luces=4,estilo=2,visera=1,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_caja_4_diag",
+      "y": 270
+    },
+    "facing=west,luces=4,estilo=2,visera=1,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_caja_4_medio",
+      "y": 270
+    },
+    "facing=west,luces=4,estilo=2,visera=1,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_caja_4_medio_diag",
+      "y": 270
+    },
+    "facing=west,luces=4,estilo=2,visera=2,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_caja_4_largas",
+      "y": 270
+    },
+    "facing=west,luces=4,estilo=2,visera=2,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_caja_4_largas_diag",
+      "y": 270
+    },
+    "facing=west,luces=4,estilo=2,visera=2,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_caja_4_largas_medio",
+      "y": 270
+    },
+    "facing=west,luces=4,estilo=2,visera=2,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_caja_4_largas_medio_diag",
+      "y": 270
+    },
+    "facing=west,luces=4,estilo=3,visera=0,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_discos_4_cortas",
+      "y": 270
+    },
+    "facing=west,luces=4,estilo=3,visera=0,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_discos_4_cortas_diag",
+      "y": 270
+    },
+    "facing=west,luces=4,estilo=3,visera=0,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_discos_4_cortas_medio",
+      "y": 270
+    },
+    "facing=west,luces=4,estilo=3,visera=0,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_discos_4_cortas_medio_diag",
+      "y": 270
+    },
+    "facing=west,luces=4,estilo=3,visera=1,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_discos_4",
+      "y": 270
+    },
+    "facing=west,luces=4,estilo=3,visera=1,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_discos_4_diag",
+      "y": 270
+    },
+    "facing=west,luces=4,estilo=3,visera=1,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_discos_4_medio",
+      "y": 270
+    },
+    "facing=west,luces=4,estilo=3,visera=1,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_discos_4_medio_diag",
+      "y": 270
+    },
+    "facing=west,luces=4,estilo=3,visera=2,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_discos_4_largas",
+      "y": 270
+    },
+    "facing=west,luces=4,estilo=3,visera=2,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_discos_4_largas_diag",
+      "y": 270
+    },
+    "facing=west,luces=4,estilo=3,visera=2,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_discos_4_largas_medio",
+      "y": 270
+    },
+    "facing=west,luces=4,estilo=3,visera=2,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_discos_4_largas_medio_diag",
+      "y": 270
+    },
+    "facing=west,luces=4,estilo=4,visera=0,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_4_cortas",
+      "y": 270
+    },
+    "facing=west,luces=4,estilo=4,visera=0,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_4_cortas_diag",
+      "y": 270
+    },
+    "facing=west,luces=4,estilo=4,visera=0,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_4_cortas_medio",
+      "y": 270
+    },
+    "facing=west,luces=4,estilo=4,visera=0,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_4_cortas_medio_diag",
+      "y": 270
+    },
+    "facing=west,luces=4,estilo=4,visera=1,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_4",
+      "y": 270
+    },
+    "facing=west,luces=4,estilo=4,visera=1,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_4_diag",
+      "y": 270
+    },
+    "facing=west,luces=4,estilo=4,visera=1,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_4_medio",
+      "y": 270
+    },
+    "facing=west,luces=4,estilo=4,visera=1,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_4_medio_diag",
+      "y": 270
+    },
+    "facing=west,luces=4,estilo=4,visera=2,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_4_largas",
+      "y": 270
+    },
+    "facing=west,luces=4,estilo=4,visera=2,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_4_largas_diag",
+      "y": 270
+    },
+    "facing=west,luces=4,estilo=4,visera=2,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_4_largas_medio",
+      "y": 270
+    },
+    "facing=west,luces=4,estilo=4,visera=2,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_estrecho_4_largas_medio_diag",
+      "y": 270
+    },
+    "facing=west,luces=4,estilo=5,visera=0,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_4_cortas",
+      "y": 270
+    },
+    "facing=west,luces=4,estilo=5,visera=0,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_4_cortas_diag",
+      "y": 270
+    },
+    "facing=west,luces=4,estilo=5,visera=0,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_4_cortas_medio",
+      "y": 270
+    },
+    "facing=west,luces=4,estilo=5,visera=0,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_4_cortas_medio_diag",
+      "y": 270
+    },
+    "facing=west,luces=4,estilo=5,visera=1,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_4",
+      "y": 270
+    },
+    "facing=west,luces=4,estilo=5,visera=1,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_4_diag",
+      "y": 270
+    },
+    "facing=west,luces=4,estilo=5,visera=1,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_4_medio",
+      "y": 270
+    },
+    "facing=west,luces=4,estilo=5,visera=1,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_4_medio_diag",
+      "y": 270
+    },
+    "facing=west,luces=4,estilo=5,visera=2,medio=false,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_4_largas",
+      "y": 270
+    },
+    "facing=west,luces=4,estilo=5,visera=2,medio=false,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_4_largas_diag",
+      "y": 270
+    },
+    "facing=west,luces=4,estilo=5,visera=2,medio=true,diagonal=false": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_4_largas_medio",
+      "y": 270
+    },
+    "facing=west,luces=4,estilo=5,visera=2,medio=true,diagonal=true": {
+      "model": "bettertrainsignals:block/semaforo_alta_velocidad_4_largas_medio_diag",
       "y": 270
     }
   }

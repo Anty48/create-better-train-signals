@@ -1,0 +1,64 @@
+{
+  "variants": {
+    "base=true,facing=north,diagonal=false": {
+      "model": "bettertrainsignals:block/poste_placa"
+    },
+    "base=true,facing=north,diagonal=true": {
+      "model": "bettertrainsignals:block/poste_placa_diag"
+    },
+    "base=false,facing=north,diagonal=false": {
+      "model": "bettertrainsignals:block/poste_placa_sin_base"
+    },
+    "base=false,facing=north,diagonal=true": {
+      "model": "bettertrainsignals:block/poste_placa_sin_base_diag"
+    },
+    "base=true,facing=east,diagonal=false": {
+      "model": "bettertrainsignals:block/poste_placa",
+      "y": 90
+    },
+    "base=true,facing=east,diagonal=true": {
+      "model": "bettertrainsignals:block/poste_placa_diag",
+      "y": 90
+    },
+    "base=false,facing=east,diagonal=false": {
+      "model": "bettertrainsignals:block/poste_placa_sin_base",
+      "y": 90
+    },
+    "base=false,facing=east,diagonal=true": {
+      "model": "bettertrainsignals:block/poste_placa_sin_base_diag",
+      "y": 90
+    },
+    "base=true,facing=south,diagonal=false": {
+      "model": "bettertrainsignals:block/poste_placa",
+      "y": 180
+    },
+    "base=true,facing=south,diagonal=true": {
+      "model": "bettertrainsignals:block/poste_placa_diag",
+      "y": 180
+    },
+    "base=false,facing=south,diagonal=false": {
+      "model": "bettertrainsignals:block/poste_placa_sin_base",
+      "y": 180
+    },
+    "base=false,facing=south,diagonal=true": {
+      "model": "bettertrainsignals:block/poste_placa_sin_base_diag",
+      "y": 180
+    },
+    "base=true,facing=west,diagonal=false": {
+      "model": "bettertrainsignals:block/poste_placa",
+      "y": 270
+    },
+    "base=true,facing=west,diagonal=true": {
+      "model": "bettertrainsignals:block/poste_placa_diag",
+      "y": 270
+    },
+    "base=false,facing=west,diagonal=false": {
+      "model": "bettertrainsignals:block/poste_placa_sin_base",
+      "y": 270
+    },
+    "base=false,facing=west,diagonal=true": {
+      "model": "bettertrainsignals:block/poste_placa_sin_base_diag",
+      "y": 270
+    }
+  }
+}

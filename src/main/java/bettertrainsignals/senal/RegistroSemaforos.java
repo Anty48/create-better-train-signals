@@ -22,7 +22,8 @@ import net.minecraft.world.level.saveddata.SavedData;
 /**
  * Todos los semaforos del mundo (solo servidor): nombre, posicion y frontera de Create de cada uno.
  * Sirve para numerar los nombres por defecto (Signal #n), para el buscador de la ventana y para saber
- * si un semaforo enlazado esta en via ocupada aunque su chunk no este cargado.
+ * si un semaforo enlazado esta en via ocupada aunque su chunk no este cargado. Tambien guarda un resumen de cada
+ * uno (orientacion, luces, estado, a quien anuncia) para el mapa de senales, que tambien ve los descargados.
  */
 public class RegistroSemaforos extends SavedData {
     private static final String ID = "bettertrainsignals_semaforos";
@@ -32,6 +33,7 @@ public class RegistroSemaforos extends SavedData {
 
     private int siguienteNumero = 1;
     private final Map<String, Entrada> entradas = new HashMap<>();
+    private final Map<String, CompoundTag> resumenes = new HashMap<>();
 
     public static RegistroSemaforos de(MinecraftServer server) {
         return server.overworld().getDataStorage().computeIfAbsent(
@@ -54,8 +56,20 @@ public class RegistroSemaforos extends SavedData {
     }
 
     public void quitar(ResourceKey<Level> dimension, BlockPos pos) {
+        resumenes.remove(clave(dimension, pos));
         if (entradas.remove(clave(dimension, pos)) != null)
             setDirty();
+    }
+
+    /** Resumen para el mapa (ver SemaforoBlockEntity#resumen). */
+    public void ponerResumen(ResourceKey<Level> dimension, BlockPos pos, CompoundTag resumen) {
+        CompoundTag antes = resumenes.put(clave(dimension, pos), resumen);
+        if (!resumen.equals(antes))
+            setDirty();
+    }
+
+    public CompoundTag resumen(ResourceKey<Level> dimension, BlockPos pos) {
+        return resumenes.get(clave(dimension, pos));
     }
 
     public Entrada get(ResourceKey<Level> dimension, BlockPos pos) {
@@ -82,6 +96,9 @@ public class RegistroSemaforos extends SavedData {
             if (e.frontera() != null)
                 t.putUUID("Frontera", e.frontera());
             t.putBoolean("Lado", e.lado());
+            CompoundTag resumen = resumenes.get(clave(e.dimension(), e.pos()));
+            if (resumen != null)
+                t.put("Resumen", resumen);
             lista.add(t);
         }
         tag.put("Semaforos", lista);
@@ -99,6 +116,8 @@ public class RegistroSemaforos extends SavedData {
             Entrada e = new Entrada(ResourceKey.create(Registries.DIMENSION, dim), ConfigSemaforo.leerPos(c.getCompound("Pos")),
                     c.getString("Nombre"), c.hasUUID("Frontera") ? c.getUUID("Frontera") : null, c.getBoolean("Lado"));
             r.entradas.put(clave(e.dimension(), e.pos()), e);
+            if (c.contains("Resumen", Tag.TAG_COMPOUND))
+                r.resumenes.put(clave(e.dimension(), e.pos()), c.getCompound("Resumen"));
         }
         return r;
     }

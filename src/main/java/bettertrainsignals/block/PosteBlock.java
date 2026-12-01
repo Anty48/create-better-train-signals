@@ -25,12 +25,12 @@ public class PosteBlock extends Block {
 
     public PosteBlock(Properties properties) {
         super(properties);
-        registerDefaultState(stateDefinition.any().setValue(BASE, true));
+        registerDefaultState(stateDefinition.any().setValue(BASE, true).setValue(Diagonal.DIAGONAL, false));
     }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(BASE);
+        builder.add(BASE, Diagonal.DIAGONAL); // en diagonal: girado 45 grados (segun la mirada al colocarlo)
     }
 
     private static boolean llevaBase(BlockState debajo) {
@@ -39,7 +39,8 @@ public class PosteBlock extends Block {
 
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
-        return defaultBlockState().setValue(BASE, llevaBase(context.getLevel().getBlockState(context.getClickedPos().below())));
+        return defaultBlockState().setValue(BASE, llevaBase(context.getLevel().getBlockState(context.getClickedPos().below())))
+                .setValue(Diagonal.DIAGONAL, Diagonal.mirada(context));
     }
 
     @Override

@@ -3,6 +3,13 @@
   "values": [
     "bettertrainsignals:semaforo_basico",
     "bettertrainsignals:poste_semaforo",
-    "bettertrainsignals:semaforo_cima"
+    "bettertrainsignals:semaforo_cima",
+    "bettertrainsignals:semaforo_bajo",
+    "bettertrainsignals:medio_poste_semaforo",
+    "bettertrainsignals:poste_semaforo_copycat",
+    "bettertrainsignals:medio_poste_semaforo_copycat",
+    "bettertrainsignals:semaforo_basico_copycat",
+    "bettertrainsignals:poste_placa_semaforo",
+    "bettertrainsignals:poste_placa_semaforo_copycat"
   ]
 }
