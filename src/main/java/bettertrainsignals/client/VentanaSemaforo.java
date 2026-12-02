@@ -28,7 +28,6 @@ import bettertrainsignals.senal.Indicacion;
 import net.createmod.catnip.gui.AbstractSimiScreen;
 import net.createmod.catnip.gui.ScreenOpener;
 import net.createmod.ponder.enums.PonderKeybinds;
-import net.createmod.ponder.foundation.ui.PonderUI;
 import net.minecraft.ChatFormatting;
 import net.minecraft.Util;
 import net.minecraft.client.Minecraft;
@@ -323,7 +322,7 @@ public class VentanaSemaforo extends AbstractSimiScreen {
             progresoPonder += 0.08f;
             if (progresoPonder >= 1) {
                 progresoPonder = 0;
-                ScreenOpener.transitionTo(PonderUI.of(preguntaBajoRaton));
+                ScreenOpener.transitionTo(bettertrainsignals.ponder.PantallaPonder.de(preguntaBajoRaton));
             }
         } else {
             progresoPonder = Math.max(0, progresoPonder - 0.15f);

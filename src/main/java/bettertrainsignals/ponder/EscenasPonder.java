@@ -34,8 +34,9 @@ public final class EscenasPonder {
     public static void anuncioParada(SceneBuilder builder, SceneBuildingUtil util) {
         CreateSceneBuilder scene = new CreateSceneBuilder(builder);
         scene.title("anuncio_parada", "Announcing a stop");
-        scene.configureBasePlate(0, 5, 15);
-        scene.scaleSceneView(0.65f);
+        scene.configureBasePlate(-4, 5, 15); // cuadrado de 15 centrado en la via (x = 3)
+        scene.removeShadow(); // la sombra es del cuadrado entero, no de la estructura (7 de ancho)
+        scene.scaleSceneView(0.6f);
         scene.showBasePlate();
         scene.idle(10);
 
@@ -123,8 +124,9 @@ public final class EscenasPonder {
 
     /** Base comun de las escenas de dos semaforos: placa, via y los dos semaforos. */
     private static void dosSemaforos(CreateSceneBuilder scene, SceneBuildingUtil util) {
-        scene.configureBasePlate(0, 5, 15);
-        scene.scaleSceneView(0.65f);
+        scene.configureBasePlate(-4, 5, 15); // cuadrado de 15 centrado en la via (x = 3)
+        scene.removeShadow(); // la sombra es del cuadrado entero, no de la estructura (7 de ancho)
+        scene.scaleSceneView(0.6f);
         scene.showBasePlate();
         scene.idle(10);
         scene.world().showSection(util.select().fromTo(3, 1, 5, 3, 1, 19), Direction.DOWN);
@@ -217,8 +219,9 @@ public final class EscenasPonder {
     public static void desvioLibre(SceneBuilder builder, SceneBuildingUtil util) {
         CreateSceneBuilder scene = new CreateSceneBuilder(builder);
         scene.title("desvio_libre", "Occupied, branch free");
-        scene.configureBasePlate(0, 5, 15);
-        scene.scaleSceneView(0.65f);
+        scene.configureBasePlate(-4, 5, 15); // cuadrado de 15 centrado en la via (x = 3)
+        scene.removeShadow(); // la sombra es del cuadrado entero, no de la estructura (7 de ancho)
+        scene.scaleSceneView(0.6f);
         scene.showBasePlate();
         scene.idle(10);
         scene.world().showSection(util.select().fromTo(3, 1, 5, 6, 1, 19), Direction.DOWN);
@@ -259,8 +262,9 @@ public final class EscenasPonder {
     public static void redstone(SceneBuilder builder, SceneBuildingUtil util) {
         CreateSceneBuilder scene = new CreateSceneBuilder(builder);
         scene.title("redstone", "Redstone lights");
-        scene.configureBasePlate(0, 5, 15);
-        scene.scaleSceneView(0.65f);
+        scene.configureBasePlate(-4, 5, 15); // cuadrado de 15 centrado en la via (x = 3)
+        scene.removeShadow(); // la sombra es del cuadrado entero, no de la estructura (7 de ancho)
+        scene.scaleSceneView(0.6f);
         scene.showBasePlate();
         scene.idle(10);
         scene.world().showSection(util.select().fromTo(3, 1, 5, 3, 1, 19), Direction.DOWN);
@@ -333,8 +337,9 @@ public final class EscenasPonder {
     public static void anuncioPrecaucion(SceneBuilder builder, SceneBuildingUtil util) {
         CreateSceneBuilder scene = new CreateSceneBuilder(builder);
         scene.title("anuncio_precaucion", "Caution announcement");
-        scene.configureBasePlate(0, 5, 15);
-        scene.scaleSceneView(0.65f);
+        scene.configureBasePlate(-4, 5, 15); // cuadrado de 15 centrado en la via (x = 3)
+        scene.removeShadow(); // la sombra es del cuadrado entero, no de la estructura (7 de ancho)
+        scene.scaleSceneView(0.6f);
         scene.showBasePlate();
         scene.idle(10);
         scene.world().showSection(util.select().fromTo(3, 1, 5, 3, 1, 19), Direction.DOWN);

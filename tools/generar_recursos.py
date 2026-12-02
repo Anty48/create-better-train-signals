@@ -69,11 +69,28 @@ def escribir(ruta, datos):
         f.write("\n")
 
 
+def brazos_mastil(elementos):
+    """La pieza en cruz del mastil del modelo del usuario (7.01,0.01,6.01 -> 8.99,h,10.01) va con desfases de
+    0.01 px: se metia en la tapa gris del foco de abajo y quedaba a 0.01 px del mastil de encima (Z-fighting bajo
+    la cabeza). Se cambia por dos brazos (delante z 6..7 y detras z 9..10) hasta donde llega el mastil estrecho."""
+    alto = next((e["to"][1] for e in elementos if e.get("name") == "pole" and e["from"] == [6, 0, 7]), None)
+    out = []
+    for e in elementos:
+        if alto and e.get("from") == [7.01, 0.01, 6.01] and e["to"][0] == 8.99 and e["to"][2] == 10.01:
+            tex = next(iter(e["faces"].values()))["texture"]
+            out += [caja((7, 0, 6), (9, alto, 7), tex, nombre="pole"), caja((7, 0, 9), (9, alto, 10), tex, nombre="pole")]
+        else:
+            out.append(e)
+    return out
+
+
 def escribir_con_medio(ruta, modelo):
     """Escribe el modelo y su variante "_medio" (medio bloque mas abajo, para encima de un medio poste).
     Sin oclusion ambiental: puesto en el suelo, Minecraft oscurecia la parte de abajo de la placa (como si tuviera
     sombra) por estar cerca del bloque de debajo. Los modelos de Create de este tipo tambien la quitan."""
     modelo["ambientocclusion"] = False
+    if "elements" in modelo:
+        modelo["elements"] = brazos_mastil(modelo["elements"])
     escribir(ruta, modelo)
     medio = copy.deepcopy(modelo)
     medio["loader"] = "forge:elements"
@@ -477,7 +494,9 @@ def cuerpo_alto(estilo, focos):
                    caja((5, abajo, 6), (5.5, arriba, 9), "#cuerpo", nombre="cilindro"),
                    caja((10.5, abajo, 6), (11, arriba, 9), "#cuerpo", nombre="cilindro"),
                    caja((6.5, arriba, 6), (9.5, arriba + 0.75, 9), "#cuerpo", nombre="tapa"),
-                   caja((6.5, abajo - 0.75, 6), (9.5, abajo, 9), "#cuerpo", nombre="tapa")]
+                   # la de abajo, 0.1 px mas estrecha que el poste por delante y por detras: con 4 focos baja hasta el
+                   # poste de debajo y sus caras de delante y detras caian en el mismo plano que las suyas (Z-fighting)
+                   caja((6.5, abajo - 0.75, 6.1), (9.5, abajo, 8.9), "#cuerpo", nombre="tapa")]
         y0, y1 = abajo + 1.5, arriba - 1.5
         # cada hoja: placa negra pegada al cilindro y un filo blanco por fuera, arriba y abajo (sin solaparse)
         for x0, x1, fuera in ((2, 5, (1.5, 2)), (11, 14, (14, 14.5))):
