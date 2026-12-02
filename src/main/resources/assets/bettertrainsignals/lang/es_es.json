@@ -88,6 +88,8 @@
   "bettertrainsignals.mapa.parpadea": "parpadea",
   "bettertrainsignals.mapa.nada": "nada delante",
   "bettertrainsignals.mapa.senal_create": "una señal de Create",
+  "bettertrainsignals.mapa.senal_create_nombre": "Señal de Create",
+  "bettertrainsignals.mapa.es_de_create": "Es una señal normal de Create: solo tiene las dos funciones básicas (vía libre y vía ocupada) y no se puede bloquear.",
   "bettertrainsignals.mapa.anunciada_por": "Lo anuncian",
   "bettertrainsignals.mapa.nadie": "ningún semáforo",
   "bettertrainsignals.ponder.parpadeo.header": "Luces que parpadean",

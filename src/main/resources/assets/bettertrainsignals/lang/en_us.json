@@ -88,6 +88,8 @@
   "bettertrainsignals.mapa.parpadea": "flashing",
   "bettertrainsignals.mapa.nada": "nothing ahead",
   "bettertrainsignals.mapa.senal_create": "a Create signal",
+  "bettertrainsignals.mapa.senal_create_nombre": "Create Signal",
+  "bettertrainsignals.mapa.es_de_create": "This is a normal Create signal: it only has the two basic functions (clear and occupied track) and it cannot be locked.",
   "bettertrainsignals.mapa.anunciada_por": "Announced by",
   "bettertrainsignals.mapa.nadie": "no signal",
   "bettertrainsignals.ponder.parpadeo.header": "Flashing lights",

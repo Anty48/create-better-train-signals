@@ -10,6 +10,7 @@ import java.util.List;
 
 import bettertrainsignals.block.SemaforoBlockEntity;
 import bettertrainsignals.senal.RegistroSemaforos;
+import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.server.level.ServerPlayer;
@@ -49,7 +50,55 @@ public record DatosMapa(List<CompoundTag> semaforos, CompoundTag extra, boolean 
             t.putString("Nombre", e.nombre());
             lista.add(t);
         }
+        senalesCreate(level, lista);
         PacketDistributor.sendToPlayer(jugador, new DatosMapa(lista, extra(level), abrir));
+    }
+
+    /**
+     * Las senales normales de Create (las que no son de este mod), sacadas del grafo: estan aunque su chunk no este
+     * cargado. Llevan Create = true, su estado, su punto de via, la seccion que protegen y hacia donde van los trenes
+     * que las ven (DX, DZ). Un lado "true" de la frontera protege la seccion del lado del segundo nodo de su arista:
+     * los trenes que la ven van del primer nodo al segundo.
+     */
+    private static void senalesCreate(net.minecraft.server.level.ServerLevel level, List<CompoundTag> lista) {
+        java.util.Set<Long> nuestras = new java.util.HashSet<>();
+        for (CompoundTag t : lista)
+            nuestras.add(t.getLong("Pos"));
+        for (var grafo : com.simibubi.create.Create.RAILWAYS.trackNetworks.values())
+            for (var frontera : grafo.getPoints(com.simibubi.create.content.trains.graph.EdgePointType.SIGNAL)) {
+                if (frontera.edgeLocation == null || !level.dimension().equals(frontera.edgeLocation.getFirst().getDimension()))
+                    continue;
+                var n1 = grafo.locateNode(frontera.edgeLocation.getFirst());
+                var n2 = grafo.locateNode(frontera.edgeLocation.getSecond());
+                var arista = n1 == null || n2 == null ? null : grafo.getConnectionsFrom(n1).get(n2);
+                if (arista == null || arista.getLength() <= 0)
+                    continue;
+                double t0 = Math.max(0, Math.min(1, frontera.getLocationOn(arista) / arista.getLength()));
+                var p = arista.getPosition(grafo, t0);
+                var q = arista.getPosition(grafo, Math.min(1, t0 + 0.01));
+                var o = arista.getPosition(grafo, Math.max(0, t0 - 0.01));
+                for (boolean lado : new boolean[] {true, false})
+                    for (BlockPos pos : frontera.blockEntities.get(lado).keySet()) {
+                        if (!nuestras.add(pos.asLong()))
+                            continue; // de este mod (o ya puesta por el otro lado)
+                        CompoundTag t = new CompoundTag();
+                        t.putLong("Pos", pos.asLong());
+                        t.putString("Nombre", "");
+                        t.putBoolean("Create", true);
+                        var estado = frontera.getStateFor(pos);
+                        t.putString("Estado", estado == null ? "" : estado.name());
+                        t.putLong("Via", BlockPos.containing(p).asLong());
+                        t.putDouble("VX", p.x);
+                        t.putDouble("VZ", p.z);
+                        double s = lado ? 1 : -1;
+                        t.putDouble("DX", (q.x - o.x) * s);
+                        t.putDouble("DZ", (q.z - o.z) * s);
+                        java.util.UUID grupo = frontera.groups.get(lado);
+                        if (grupo != null)
+                            t.putUUID("Grupo", grupo);
+                        lista.add(t);
+                    }
+            }
     }
 
     /** Estaciones (nombre y posicion) y trenes (nombre y, de cada vagon, su punto delantero y trasero). */
