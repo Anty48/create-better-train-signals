@@ -88,6 +88,8 @@
   "bettertrainsignals.mapa.parpadea": "parpelleja",
   "bettertrainsignals.mapa.nada": "res al davant",
   "bettertrainsignals.mapa.senal_create": "un senyal de Create",
+  "bettertrainsignals.mapa.senal_create_nombre": "Senyal de Create",
+  "bettertrainsignals.mapa.es_de_create": "És un senyal normal de Create: només té les dues funcions bàsiques (via lliure i via ocupada) i no es pot bloquejar.",
   "bettertrainsignals.mapa.anunciada_por": "L'anuncien",
   "bettertrainsignals.mapa.nadie": "cap senyal",
   "bettertrainsignals.ponder.parpadeo.header": "Llums que parpellegen",
