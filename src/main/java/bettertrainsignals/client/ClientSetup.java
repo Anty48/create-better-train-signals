@@ -109,8 +109,10 @@ public final class ClientSetup {
                 : net.minecraft.client.Minecraft.getInstance().getBlockColors().getColor(material, level, pos, tinte);
     }
 
+    /** En 1.21 el color de un item es ARGB: sin el alfa (0xFF) las caras tintadas salen transparentes. */
     private static void alRegistrarColoresItem(RegisterColorHandlersEvent.Item event) {
-        event.register((stack, tinte) -> tinte == 0 ? ConfigSemaforo.COLOR_CUERPO : tinte == 1 ? ConfigSemaforo.COLOR_BORDE : -1,
+        event.register((stack, tinte) -> tinte == 0 ? 0xFF000000 | ConfigSemaforo.COLOR_CUERPO
+                        : tinte == 1 ? 0xFF000000 | ConfigSemaforo.COLOR_BORDE : -1,
                 ModBlocks.SEMAFORO_ITEM.get(), ModBlocks.SEMAFORO_BAJO_ITEM.get(), ModBlocks.SEMAFORO_COPIA_ITEM.get());
     }
 

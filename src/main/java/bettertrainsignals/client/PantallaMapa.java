@@ -231,9 +231,17 @@ public class PantallaMapa extends Screen {
 
     // ------------------------------------------------------------------------------------------ dibujo
 
+    /**
+     * En 1.21 Screen.render() vuelve a llamar a renderBackground (desenfoque) y lo aplicaria ENCIMA de lo ya
+     * dibujado: todo saldria borroso. El fondo se pinta una vez al principio de render().
+     */
+    @Override
+    public void renderBackground(GuiGraphics g, int mx, int my, float pt) {
+    }
+
     @Override
     public void render(GuiGraphics g, int mx, int my, float pt) {
-        renderBackground(g, mx, my, pt);
+        super.renderBackground(g, mx, my, pt); // desenfoque una sola vez, antes de dibujar nada
         int x0 = mapaX0(), y0 = mapaY0(), w = mapaAncho(), h = mapaAlto();
         g.fill(x0 - 1, y0 - 1, x0 + w + 1, y0 + h + 1, MARCO);
         g.enableScissor(x0, y0, x0 + w, y0 + h);

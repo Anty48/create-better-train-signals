@@ -163,8 +163,8 @@ public class ModeloCopia extends BakedModelWrapper<BakedModel> {
         for (int i = 0; i < 4; i++) {
             int o = i * paso;
             float u = Math.max(0, Math.min(1, uv[i][0] - baseU)), w = Math.max(0, Math.min(1, uv[i][1] - baseV));
-            v[o + 4] = Float.floatToRawIntBits(nueva.getU(u * 16));
-            v[o + 5] = Float.floatToRawIntBits(nueva.getV(w * 16));
+            v[o + 4] = Float.floatToRawIntBits(nueva.getU(u)); // en 1.21 getU/getV van de 0 a 1 (en 1.20 era 0..16)
+            v[o + 5] = Float.floatToRawIntBits(nueva.getV(w));
         }
         return new BakedQuad(v, tinte, q.getDirection(), nueva, q.isShade(), q.hasAmbientOcclusion());
     }

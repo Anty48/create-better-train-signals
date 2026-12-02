@@ -33,9 +33,17 @@ public class PantallaPlaca extends Screen {
         return false;
     }
 
+    /**
+     * En 1.21 Screen.render() vuelve a llamar a renderBackground (desenfoque) y lo aplicaria ENCIMA de lo ya
+     * dibujado: todo saldria borroso. El fondo se pinta una vez al principio de render().
+     */
+    @Override
+    public void renderBackground(GuiGraphics g, int mx, int my, float pt) {
+    }
+
     @Override
     public void render(GuiGraphics g, int mx, int my, float pt) {
-        renderBackground(g, mx, my, pt);
+        super.renderBackground(g, mx, my, pt); // desenfoque una sola vez, antes de dibujar nada
         // placa: misma proporcion que la del modelo (9.6 x 7 px), en grande
         int h = 100, w = Math.round(h * PlacaRenderer.ANCHO / PlacaRenderer.ALTO), x = (width - w) / 2, y = (height - h) / 2;
         g.fill(x - 3, y - 3, x + w + 3, y + h + 3, 0xFF5A5F66);
