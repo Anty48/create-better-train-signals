@@ -9,17 +9,21 @@ import net.createmod.ponder.api.registration.PonderSceneRegistrationHelper;
 import net.minecraft.resources.ResourceLocation;
 
 /**
- * Escenas de Ponder del mod. Solo se abren desde los "?" de la ventana del semaforo (mantener W): cada una va
- * colgada de un id propio que no es de ningun item, asi el item del semaforo no muestra "manten W".
+ * Escenas de Ponder del mod. Solo se abren desde los "?" de la ventana del semaforo (mantener W), cada una sola
+ * (ver {@link PantallaPonder}). Todas cuelgan del bloque de la cima: es un bloque de verdad (Ponder saca de el el
+ * icono de la ventana; con un id inventado, en 1.21 revienta) pero no tiene item, asi que ningun item muestra
+ * "manten W".
  */
 public class PonderSemaforos implements PonderPlugin {
-    /** Ids con los que se abre cada escena (PonderUI.of). La del anuncio de parada va en el bloque de la cima. */
-    public static final ResourceLocation ANUNCIO_PARADA = id("semaforo_cima");
-    public static final ResourceLocation ANUNCIO_PRECAUCION = id("ponder_anuncio_precaucion");
-    public static final ResourceLocation DESVIO_LIBRE = id("ponder_desvio_libre");
-    public static final ResourceLocation REDSTONE = id("ponder_redstone");
-    public static final ResourceLocation PARPADEO = id("ponder_parpadeo");
-    public static final ResourceLocation RETARDO = id("ponder_retardo");
+    /** Componente del que cuelgan todas las escenas: el bloque de la cima (sin item). */
+    public static final ResourceLocation COMPONENTE = id("semaforo_cima");
+    /** Cada escena, por su id (el de scene.title en EscenasPonder). */
+    public static final ResourceLocation ANUNCIO_PARADA = id("anuncio_parada");
+    public static final ResourceLocation ANUNCIO_PRECAUCION = id("anuncio_precaucion");
+    public static final ResourceLocation DESVIO_LIBRE = id("desvio_libre");
+    public static final ResourceLocation REDSTONE = id("redstone");
+    public static final ResourceLocation PARPADEO = id("parpadeo");
+    public static final ResourceLocation RETARDO = id("retardo");
 
     private static ResourceLocation id(String ruta) {
         return ResourceLocation.fromNamespaceAndPath(BetterTrainSignals.MOD_ID, ruta);
@@ -43,12 +47,13 @@ public class PonderSemaforos implements PonderPlugin {
 
     @Override
     public void registerScenes(PonderSceneRegistrationHelper<ResourceLocation> helper) {
-        helper.forComponents(ANUNCIO_PARADA).addStoryBoard("anuncio_parada", EscenasPonder::anuncioParada);
-        helper.forComponents(ANUNCIO_PRECAUCION).addStoryBoard("tres_semaforos", EscenasPonder::anuncioPrecaucion);
-        helper.forComponents(DESVIO_LIBRE).addStoryBoard("desvio", EscenasPonder::desvioLibre);
-        helper.forComponents(REDSTONE).addStoryBoard("anuncio_parada", EscenasPonder::redstone);
-        helper.forComponents(PARPADEO).addStoryBoard("anuncio_parada", EscenasPonder::parpadeo);
-        helper.forComponents(RETARDO).addStoryBoard("anuncio_parada", EscenasPonder::retardo);
+        helper.forComponents(COMPONENTE)
+                .addStoryBoard("anuncio_parada", EscenasPonder::anuncioParada)
+                .addStoryBoard("tres_semaforos", EscenasPonder::anuncioPrecaucion)
+                .addStoryBoard("desvio", EscenasPonder::desvioLibre)
+                .addStoryBoard("anuncio_parada", EscenasPonder::redstone)
+                .addStoryBoard("anuncio_parada", EscenasPonder::parpadeo)
+                .addStoryBoard("anuncio_parada", EscenasPonder::retardo);
     }
 
     @Override
