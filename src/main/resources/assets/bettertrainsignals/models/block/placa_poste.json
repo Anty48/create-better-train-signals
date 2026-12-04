@@ -1,0 +1,77 @@
+{
+	"textures": {
+		"placa": "minecraft:block/black_concrete",
+		"particle": "minecraft:block/black_concrete"
+	},
+	"elements": [
+		{
+			"from": [
+				4,
+				8,
+				4.5
+			],
+			"to": [
+				12,
+				15,
+				6
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						4,
+						1,
+						12,
+						8
+					],
+					"texture": "#placa"
+				},
+				"south": {
+					"uv": [
+						4,
+						1,
+						12,
+						8
+					],
+					"texture": "#placa"
+				},
+				"east": {
+					"uv": [
+						10,
+						1,
+						11.5,
+						8
+					],
+					"texture": "#placa"
+				},
+				"west": {
+					"uv": [
+						4.5,
+						1,
+						6,
+						8
+					],
+					"texture": "#placa"
+				},
+				"up": {
+					"uv": [
+						4,
+						4.5,
+						12,
+						6
+					],
+					"texture": "#placa"
+				},
+				"down": {
+					"uv": [
+						4,
+						10,
+						12,
+						11.5
+					],
+					"texture": "#placa"
+				}
+			},
+			"name": "placa"
+		}
+	]
+}

@@ -20,7 +20,7 @@ public class PostePlacaCopiaBlock extends PostePlacaBlock {
     @Override
     protected InteractionResult usar(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand,
                                      BlockHitResult hit) {
-        if (enLaPlaca(state, pos, hit)) // en la placa: siempre el editor
+        if (enLaPlaca(state, level, pos, hit)) // en la placa: siempre el editor
             return abrirEditor(level, pos);
         InteractionResult copia = Copia.usar(level, pos, player, hand, hit); // en el poste: material o llave
         if (copia != InteractionResult.PASS || player.getItemInHand(hand).is(AllItems.WRENCH.get()))

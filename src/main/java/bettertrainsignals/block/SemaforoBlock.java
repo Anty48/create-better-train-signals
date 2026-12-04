@@ -174,6 +174,24 @@ public class SemaforoBlock extends SignalBlock {
         return new float[] {0, -Estilos.ALTO.get(Estilos.valido(estilo)).paso() * i};
     }
 
+    /** Cuanto se adelanta la cuarta luz aparte (px de Blockbench, hacia donde mira el semaforo). */
+    public static final float ADELANTO_CUARTA = 4;
+
+    /** Semaforo alto de 4 luces con la cuarta aparte: el modelo es el de 3 y la cuarta la pinta el renderer. */
+    public boolean cuartaAparte(ConfigSemaforo c) {
+        return lucesFijas(c.estilo) == 0 && c.cuartaAparte && c.luces.size() == 4;
+    }
+
+    /**
+     * Donde va la cuarta luz aparte {x, y, z}, en px de Blockbench respecto a la primera luz (como
+     * {@link #desplazamientoLuz}): por debajo de la cabeza de 3 luces, con su placa (de 10 px) a 1.5 px de ella,
+     * mas lo que la haya subido o bajado el jugador, y adelantada.
+     */
+    public float[] posicionCuartaAparte(int estilo, int altura) {
+        float paso = Estilos.ALTO.get(Estilos.valido(estilo)).paso();
+        return new float[] {0, -(2 * paso + 11.5f) + altura, -ADELANTO_CUARTA};
+    }
+
     /** Clave (en el jugador) de la configuracion guardada como predeterminada para este tipo de senal. */
     public String claveDefecto() {
         return "semaforo_defecto";
@@ -182,8 +200,9 @@ public class SemaforoBlock extends SignalBlock {
     // ------------------------------------------------------------------ redstone
 
     /**
-     * Con alguna luz en Redstone, el semaforo lleva la redstone el mismo (SemaforoBlockEntity#tick): enciende esas
-     * luces y, segun su efecto, no hace nada mas, fuerza via libre o fuerza via ocupada (el rojo de Create).
+     * Con alguna funcion Redstone, el semaforo lleva la redstone el mismo (SemaforoBlockEntity#tick): enciende (o
+     * apaga) esas luces y, segun su efecto, no hace nada mas, fuerza via libre o fuerza via ocupada (el rojo de Create).
+     * La senal le puede llegar por cable o por una frecuencia de Redstone Link de Create.
      */
     public static boolean usaRedstone(Level level, BlockPos pos) {
         return level.getBlockEntity(pos) instanceof SemaforoBlockEntity be
@@ -217,7 +236,10 @@ public class SemaforoBlock extends SignalBlock {
         if (level.getBlockEntity(pos) instanceof SemaforoBlockEntity b && b.isBloqueado())
             rojo = true; // bloqueo de emergencia
         else if (level.getBlockEntity(pos) instanceof SemaforoBlockEntity be && be.config.tiene(Indicacion.REDSTONE))
-            rojo = be.config.redstoneCon(ConfigSemaforo.EFECTO_OCUPADA) && be.recibeRedstone();
+            // con funciones de redstone de cable, la redstone de alrededor solo cuenta a traves de ellas; si todas
+            // son de frecuencia, la de alrededor sigue poniendolo en rojo como en Create
+            rojo = be.redstoneActiva(ConfigSemaforo.EFECTO_OCUPADA)
+                    || !be.config.redstoneDeCable() && level.hasNeighborSignal(pos);
         else
             rojo = level.hasNeighborSignal(pos);
         if (estado.getValue(POWERED) != rojo)

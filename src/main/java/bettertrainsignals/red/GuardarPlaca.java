@@ -11,8 +11,8 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.server.level.ServerPlayer;
 
-/** Cliente -> servidor: el texto nuevo de un poste con placa (como mucho 6 simbolos). */
-public record GuardarPlaca(BlockPos pos, String texto) implements CustomPacketPayload {
+/** Cliente -> servidor: el texto nuevo de un poste con placa (como mucho 6 simbolos) y la altura de la placa. */
+public record GuardarPlaca(BlockPos pos, String texto, int altura) implements CustomPacketPayload {
     public static final Type<GuardarPlaca> TYPE = new Type<>(
             net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(bettertrainsignals.BetterTrainSignals.MOD_ID, "guardar_placa"));
     public static final StreamCodec<net.minecraft.network.FriendlyByteBuf, GuardarPlaca> STREAM_CODEC =
@@ -27,10 +27,11 @@ public record GuardarPlaca(BlockPos pos, String texto) implements CustomPacketPa
     public static void encode(GuardarPlaca m, FriendlyByteBuf buf) {
         buf.writeBlockPos(m.pos);
         buf.writeUtf(m.texto, 64);
+        buf.writeVarInt(m.altura);
     }
 
     public static GuardarPlaca decode(FriendlyByteBuf buf) {
-        return new GuardarPlaca(buf.readBlockPos(), buf.readUtf(64));
+        return new GuardarPlaca(buf.readBlockPos(), buf.readUtf(64), buf.readVarInt());
     }
 
     public void handle(IPayloadContext ctx) {
@@ -42,6 +43,6 @@ public record GuardarPlaca(BlockPos pos, String texto) implements CustomPacketPa
         if (jugador == null || !jugador.level().isLoaded(m.pos) || jugador.distanceToSqr(m.pos.getCenter()) > 16 * 16)
             return;
         if (jugador.level().getBlockEntity(m.pos) instanceof PlacaBlockEntity be)
-            be.setTexto(m.texto);
+            be.setTexto(m.texto, m.altura);
     }
 }

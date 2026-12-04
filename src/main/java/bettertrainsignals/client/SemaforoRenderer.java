@@ -55,6 +55,14 @@ public class SemaforoRenderer implements BlockEntityRenderer<SemaforoBlockEntity
     public static final ModelResourceLocation NUCLEO_APAGADO = modelo("foco_nucleo_apagado");
     public static final ModelResourceLocation CRISTAL_APAGADO = modelo("foco_cristal_apagado");
 
+    /** Placa de la cuarta luz aparte, segun las viseras (0 cortas, 1 normales, 2 largas). */
+    private static final String[] CUARTA = {"_cortas", "", "_largas"};
+
+    /** Con el estilo estandar, la placa con las texturas de la suya; con los demas, las de los estilos. */
+    public static ModelResourceLocation modeloCuarta(int estilo, int visera) {
+        return modelo("cuarta_luz" + (estilo == 0 ? "_estandar" : "") + CUARTA[Math.max(0, Math.min(2, visera))]);
+    }
+
     /** Opacidad del cristal encendido (deja ver el nucleo, mas blanco, por detras). */
     private static final float ALFA_CRISTAL = 0.55f;
     /** Intensidad del brillo que se suma sobre el cristal (por cada capa del cristal). */
@@ -94,7 +102,9 @@ public class SemaforoRenderer implements BlockEntityRenderer<SemaforoBlockEntity
         BakedModel nucleo = modelos.getModel(NUCLEO), cristal = modelos.getModel(CRISTAL);
         BakedModel nucleoApagado = modelos.getModel(NUCLEO_APAGADO), cristalApagado = modelos.getModel(CRISTAL_APAGADO);
         List<ConfigSemaforo.Luz> luces = be.config.luces;
-        int n = Math.min(luces.size(), estado.getValue(SemaforoBlock.LUCES));
+        boolean aparte = semaforo.cuartaAparte(be.config); // el modelo es el de 3: la cuarta va aqui, con su placa
+        int n = Math.min(luces.size(), estado.getValue(SemaforoBlock.LUCES) + (aparte ? 1 : 0));
+        int visera = estado.hasProperty(SemaforoBlock.VISERA) ? estado.getValue(SemaforoBlock.VISERA) : 1;
 
         ms.pushPose();
         ms.translate(0.5, estado.getValue(SemaforoBlock.MEDIO) ? -0.5 : 0, 0.5);
@@ -110,8 +120,13 @@ public class SemaforoRenderer implements BlockEntityRenderer<SemaforoBlockEntity
         for (int i = 0; i < n; i++) {
             ConfigSemaforo.Luz luz = luces.get(i);
             ms.pushPose();
-            float[] d = semaforo.desplazamientoLuz(estado.getValue(SemaforoBlock.ESTILO), i); // bombillas: en la primera luz
-            ms.translate(d[0] / 16, d[1] / 16, 0);
+            int estilo = estado.getValue(SemaforoBlock.ESTILO);
+            boolean suelta = aparte && i == 3;
+            float[] d = suelta ? semaforo.posicionCuartaAparte(estilo, be.config.cuartaAltura) : semaforo.desplazamientoLuz(estilo, i); // bombillas: en la primera luz
+            ms.translate(d[0] / 16, d[1] / 16, suelta ? d[2] / 16 : 0);
+            if (suelta)
+                pintarTintado(ms, buffer.getBuffer(RenderType.entityCutout(InventoryMenu.BLOCK_ATLAS)),
+                        modelos.getModel(modeloCuarta(estilo, visera)), be.config.colorCuerpo, be.config.colorBorde, light);
             if (be.encendida(i) && (!luz.parpadea() || faseEncendida)) {
                 float r = (luz.color() >> 16 & 0xFF) / 255f, g = (luz.color() >> 8 & 0xFF) / 255f, b = (luz.color() & 0xFF) / 255f;
                 pintar(ms, buffer.getBuffer(RenderType.beaconBeam(InventoryMenu.BLOCK_ATLAS, false)), nucleo,
@@ -136,6 +151,19 @@ public class SemaforoRenderer implements BlockEntityRenderer<SemaforoBlockEntity
                 vc.putBulkData(pose, q, r, g, b, a, luz, OverlayTexture.NO_OVERLAY);
         for (BakedQuad q : modelo.getQuads(null, null, AZAR))
             vc.putBulkData(pose, q, r, g, b, a, luz, OverlayTexture.NO_OVERLAY);
+    }
+
+    /** Un modelo suelto (sin estado) con el tinte 0 del color del cuerpo y el 1 del borde, como el bloque. */
+    static void pintarTintado(PoseStack ms, VertexConsumer vc, BakedModel modelo, int tinte, int tinte2, int luz) {
+        PoseStack.Pose pose = ms.last();
+        List<BakedQuad> quads = new java.util.ArrayList<>(modelo.getQuads(null, null, AZAR));
+        for (Direction d : Direction.values())
+            quads.addAll(modelo.getQuads(null, d, AZAR));
+        for (BakedQuad q : quads) {
+            int c = !q.isTinted() || q.getTintIndex() > 1 ? 0xFFFFFF : q.getTintIndex() == 0 ? tinte : tinte2;
+            vc.putBulkData(pose, q, (c >> 16 & 0xFF) / 255f, (c >> 8 & 0xFF) / 255f, (c & 0xFF) / 255f, 1, luz,
+                    OverlayTexture.NO_OVERLAY, false);
+        }
     }
 
     /** Un modelo de bloque con su estado y sus datos (texturas copiadas), sin tinte (vista previa de la ventana). */

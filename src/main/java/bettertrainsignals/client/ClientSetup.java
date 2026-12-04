@@ -41,6 +41,10 @@ public final class ClientSetup {
         event.register(SemaforoRenderer.CRISTAL);
         event.register(SemaforoRenderer.NUCLEO_APAGADO);
         event.register(SemaforoRenderer.CRISTAL_APAGADO);
+        event.register(PlacaRenderer.PLACA);
+        for (int visera = 0; visera < 3; visera++)
+            for (int estilo = 0; estilo < 2; estilo++)
+                event.register(SemaforoRenderer.modeloCuarta(estilo, visera));
         for (ResourceLocation metal : Baliza.METALES)
             event.register(SemaforoRenderer.modeloBaliza(Baliza.Tipo.PEQUENA, metal));
         for (ResourceLocation material : Baliza.MATERIALES)

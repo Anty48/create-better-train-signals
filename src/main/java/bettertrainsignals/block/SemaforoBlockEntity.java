@@ -1,7 +1,14 @@
 package bettertrainsignals.block;
 
+import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.UUID;
+
+import com.simibubi.create.content.redstone.link.IRedstoneLinkable;
+import com.simibubi.create.content.redstone.link.RedstoneLinkNetworkHandler.Frequency;
+import net.createmod.catnip.data.Couple;
+import net.minecraft.world.item.ItemStack;
 
 import com.simibubi.create.content.trains.graph.TrackGraph;
 import com.simibubi.create.content.trains.signal.SignalBlockEntity;
@@ -42,6 +49,8 @@ public class SemaforoBlockEntity extends SignalBlockEntity {
     private int edadSiguientes;
     /** Ultimo tick (del contador) en que a cada luz le tocaba estar encendida, para el retardo de apagado. */
     private final int[] ultimaVez = new int[ConfigSemaforo.MAX_LUCES];
+    /** La funcion que encendio cada luz la ultima vez (para saber si lo que se mantiene es restrictivo). */
+    private final Indicacion[] ultimoMotivo = new Indicacion[ConfigSemaforo.MAX_LUCES];
 
     public SemaforoBlockEntity(BlockPos pos, BlockState state) {
         this(ModBlocks.SEMAFORO_BE.get(), pos, state);
@@ -58,8 +67,11 @@ public class SemaforoBlockEntity extends SignalBlockEntity {
 
     /** True si ahora mismo tiene encendida alguna luz de anuncio de parada (para el anuncio de precaucion). */
     public boolean mostrandoAnuncioParada() {
-        return (encendidas & config.mascara(Indicacion.ANUNCIO_PARADA)) != 0;
+        return anuncioParada;
     }
+
+    /** Alguna luz va encendida ahora por su funcion de anuncio de parada (servidor). */
+    private boolean anuncioParada;
 
     public boolean encendida(int luz) {
         return (encendidas >> luz & 1) != 0;
@@ -123,7 +135,8 @@ public class SemaforoBlockEntity extends SignalBlockEntity {
                 t.putUUID("Grupo", grupo);
         }
         net.minecraft.nbt.ListTag luces = new net.minecraft.nbt.ListTag();
-        for (ConfigSemaforo.Luz l : config.luces) {
+        for (int i = 0; i < config.luces.size(); i++) {
+            ConfigSemaforo.Luz l = config.luces.get(i);
             CompoundTag c = new CompoundTag();
             c.putInt("Color", l.color());
             c.putString("Ind", l.indicacion().name());
@@ -131,16 +144,23 @@ public class SemaforoBlockEntity extends SignalBlockEntity {
                 c.putBoolean("Parp", true);
             if (l.retardo() > 0)
                 c.putInt("Ret", l.retardo());
-            if (l.indicacion().usaEnlace()) {
-                BlockPos objetivo = l.enlace();
-                if (objetivo == null) {
-                    actualizarAutomatico(false);
-                    objetivo = automatico == null ? null : automatico.pos();
-                    c.putBoolean("Auto", true);
+            net.minecraft.nbt.ListTag funciones = new net.minecraft.nbt.ListTag();
+            for (int k = 0; k < l.funciones().size(); k++) {
+                ConfigSemaforo.Funcion f = l.funciones().get(k);
+                CompoundTag ft = new CompoundTag();
+                ft.putString("Ind", f.indicacion().name());
+                if (f.indicacion().usaEnlace()) {
+                    BlockPos objetivo = f.enlace();
+                    if (objetivo == null) {
+                        objetivo = autoDe(i, k);
+                        ft.putBoolean("Auto", true);
+                    }
+                    if (objetivo != null)
+                        ft.putLong("Obj", objetivo.asLong());
                 }
-                if (objetivo != null)
-                    c.putLong("Obj", objetivo.asLong());
+                funciones.add(ft);
             }
+            c.put("Funcs", funciones);
             luces.add(c);
         }
         t.put("Luces", luces);
@@ -162,80 +182,272 @@ public class SemaforoBlockEntity extends SignalBlockEntity {
             registro.ponerResumen(level.dimension(), worldPosition, resumen());
     }
 
-    /** Luces que tocan segun el estado de la senal, mas las que se mantienen por su retardo. */
+    /**
+     * Luces que tocan, mas las que se mantienen por su retardo. En cada luz manda la primera de sus funciones (por
+     * orden de prioridad) que tiene algo que decir: las de la via cuando la via esta en ese estado, las de redstone
+     * cuando les llega senal y "siempre apagada" siempre. Si la que manda apaga, la luz queda apagada.
+     */
     private int calcularEncendidas() {
         if (bloqueado) { // bloqueo de emergencia: rojo de Create y solo las luces de via ocupada
             SemaforoBlock.revisarRedstone(level, worldPosition);
+            anuncioParada = false;
             return config.mascara(Indicacion.VIA_OCUPADA);
         }
-        int toca = segunEstado();
+        boolean[][] cumple = segunEstado();
         if (config.tiene(Indicacion.REDSTONE)) {
-            SemaforoBlock.revisarRedstone(level, worldPosition); // rojo de Create si una luz fuerza via ocupada
-            // la luz de redstone se enciende encima de lo que haya (con "fuerza via libre", aunque este en rojo:
-            // como el rebase autorizado, la luz blanca dice que se le deja pasar)
-            if (recibeRedstone())
-                toca |= config.mascara(Indicacion.REDSTONE);
+            actualizarReceptores();
+            SemaforoBlock.revisarRedstone(level, worldPosition); // rojo de Create si alguna fuerza via ocupada
+            // la redstone se enciende encima de lo que haya (con "fuerza via libre", aunque este en rojo: como el
+            // rebase autorizado, la luz blanca dice que se le deja pasar)
+            boolean cable = recibeRedstone();
+            for (int i = 0; i < config.luces.size(); i++) {
+                List<ConfigSemaforo.Funcion> fs = config.luces.get(i).funciones();
+                for (int k = 0; k < fs.size(); k++)
+                    if (fs.get(k).indicacion() == Indicacion.REDSTONE)
+                        cumple[i][k] = fs.get(k).frecuencia() ? frecuenciaActiva(fs.get(k)) : cable;
+            }
+        } else {
+            quitarReceptores();
         }
 
-        // retardo: la luz sigue encendida unos segundos despues de que deje de tocarle
-        int mantenidas = 0;
-        boolean restrictivaMantenida = false;
+        int toca = 0, apagadas = 0;
+        Indicacion[] motivo = new Indicacion[config.luces.size()];
+        for (int i = 0; i < config.luces.size(); i++) {
+            ConfigSemaforo.Luz l = config.luces.get(i);
+            for (int k = 0; k < l.funciones().size(); k++)
+                if (l.funciones().get(k).indicacion() == Indicacion.SIEMPRE_APAGADA)
+                    cumple[i][k] = true;
+            int manda = l.decide(cumple[i]);
+            if (manda < 0)
+                continue;
+            if (l.funciones().get(manda).apaga()) {
+                apagadas |= 1 << i;
+            } else {
+                toca |= 1 << i;
+                motivo[i] = l.funciones().get(manda).indicacion();
+            }
+        }
+
+        // retardo: la luz sigue encendida unos segundos despues de que deje de tocarle (si no la apaga una funcion)
+        int mantenidas = 0, libre = 0, libreMantenida = 0;
+        boolean restrictivaMantenida = false, hayRestrictiva = false;
         for (int i = 0; i < config.luces.size(); i++) {
             ConfigSemaforo.Luz l = config.luces.get(i);
             if ((toca >> i & 1) != 0) {
                 ultimaVez[i] = contador;
-            } else if (l.retardo() > 0 && contador - ultimaVez[i] < l.retardo() * 20) {
+                ultimoMotivo[i] = motivo[i];
+                if (motivo[i] == Indicacion.VIA_LIBRE)
+                    libre |= 1 << i;
+                hayRestrictiva |= motivo[i].restrictiva();
+            } else if ((apagadas >> i & 1) == 0 && l.retardo() > 0 && contador - ultimaVez[i] < l.retardo() * 20) {
                 mantenidas |= 1 << i;
-                restrictivaMantenida |= l.indicacion().restrictiva();
+                Indicacion antes = ultimoMotivo[i];
+                restrictivaMantenida |= antes != null && antes.restrictiva();
+                if (antes == Indicacion.VIA_LIBRE)
+                    libreMantenida |= 1 << i;
             }
         }
-        int libre = config.mascara(Indicacion.VIA_LIBRE);
         // lo restrictivo manda: una via libre mantenida no se pinta junto a una luz restrictiva, y una restrictiva
         // mantenida apaga la via libre (solo se ve: los trenes siguen haciendo caso a la senal de Create)
-        boolean hayRestrictiva = false;
-        for (int i = 0; i < config.luces.size(); i++)
-            hayRestrictiva |= (toca >> i & 1) != 0 && config.luces.get(i).indicacion().restrictiva();
         if (hayRestrictiva)
-            mantenidas &= ~libre;
+            mantenidas &= ~libreMantenida;
         int resultado = toca | mantenidas;
         if (restrictivaMantenida)
             resultado &= ~libre;
+        anuncioParada = false;
+        for (int i = 0; i < config.luces.size(); i++)
+            anuncioParada |= (resultado >> i & 1) != 0
+                    && ((toca >> i & 1) != 0 ? motivo[i] : ultimoMotivo[i]) == Indicacion.ANUNCIO_PARADA;
         return resultado;
     }
 
-    /** Luces segun el estado de la senal de Create y de los semaforos enlazados. */
-    private int segunEstado() {
-        return switch (getState()) {
+    /** Por cada luz y funcion, si la via esta en el estado de esa funcion (las demas, false). */
+    private boolean[][] segunEstado() {
+        boolean[][] c = new boolean[config.luces.size()][];
+        for (int i = 0; i < c.length; i++)
+            c[i] = new boolean[config.luces.get(i).funciones().size()];
+        switch (getState()) {
             case RED -> {
                 // la seccion esta ocupada, pero quiza solo por una rama de un desvio que hay dentro de ella
-                int desvio = config.mascara(Indicacion.OCUPADA_DESVIO_LIBRE);
-                yield desvio != 0 && desvioPorRamas() ? desvio : config.mascara(Indicacion.VIA_OCUPADA);
+                marcar(c, config.tiene(Indicacion.OCUPADA_DESVIO_LIBRE) && desvioPorRamas()
+                        ? Indicacion.OCUPADA_DESVIO_LIBRE : Indicacion.VIA_OCUPADA);
             }
             case YELLOW -> {
-                // amarillo de Create (senal de cruce con unas salidas ocupadas y otras libres)
-                int desvio = config.mascara(Indicacion.OCUPADA_DESVIO_LIBRE);
-                if (desvio != 0)
-                    yield desvio;
-                // sin esa luz, como antes: se anuncia parada (o via libre si tampoco hay anuncio)
-                int anuncio = config.mascara(Indicacion.ANUNCIO_PARADA);
-                yield anuncio != 0 ? anuncio : config.mascara(Indicacion.VIA_LIBRE);
+                // amarillo de Create (senal de cruce con unas salidas ocupadas y otras libres); sin esa funcion,
+                // como antes: se anuncia parada (o via libre si tampoco hay anuncio)
+                marcar(c, config.tiene(Indicacion.OCUPADA_DESVIO_LIBRE) ? Indicacion.OCUPADA_DESVIO_LIBRE
+                        : config.tiene(Indicacion.ANUNCIO_PARADA) ? Indicacion.ANUNCIO_PARADA : Indicacion.VIA_LIBRE);
             }
             case GREEN -> {
-                int desvio = config.mascara(Indicacion.OCUPADA_DESVIO_LIBRE);
-                if (desvio != 0 && desvioLibre())
-                    yield desvio;
-                int parada = 0, precaucion = 0;
-                for (int i = 0; i < config.luces.size(); i++) {
-                    ConfigSemaforo.Luz l = config.luces.get(i);
-                    if (l.indicacion() == Indicacion.ANUNCIO_PARADA && anunciadoEnRojo(l.enlace()))
-                        parada |= 1 << i;
-                    else if (l.indicacion() == Indicacion.ANUNCIO_PRECAUCION && anunciadoEnAnuncio(l.enlace()))
-                        precaucion |= 1 << i;
+                if (config.tiene(Indicacion.OCUPADA_DESVIO_LIBRE) && desvioLibre()) {
+                    marcar(c, Indicacion.OCUPADA_DESVIO_LIBRE);
+                    break;
                 }
-                yield parada != 0 ? parada : precaucion != 0 ? precaucion : config.mascara(Indicacion.VIA_LIBRE);
+                // anuncios: cada funcion mira a su semaforo; la parada pesa mas que la precaucion
+                boolean alguna = false;
+                for (Indicacion tipo : new Indicacion[] {Indicacion.ANUNCIO_PARADA, Indicacion.ANUNCIO_PRECAUCION}) {
+                    for (int i = 0; i < c.length; i++) {
+                        List<ConfigSemaforo.Funcion> fs = config.luces.get(i).funciones();
+                        for (int k = 0; k < fs.size(); k++) {
+                            ConfigSemaforo.Funcion f = fs.get(k);
+                            if (f.indicacion() != tipo)
+                                continue;
+                            BlockPos objetivo = f.enlace() != null ? f.enlace() : autoDe(i, k);
+                            if (tipo == Indicacion.ANUNCIO_PARADA ? anunciadoEnRojo(objetivo) : anunciadoEnAnuncio(objetivo)) {
+                                c[i][k] = true;
+                                alguna = true;
+                            }
+                        }
+                    }
+                    if (alguna)
+                        break;
+                }
+                if (!alguna)
+                    marcar(c, Indicacion.VIA_LIBRE);
             }
-            default -> 0;
-        };
+            default -> {
+            }
+        }
+        return c;
+    }
+
+    private void marcar(boolean[][] c, Indicacion ind) {
+        for (int i = 0; i < c.length; i++) {
+            List<ConfigSemaforo.Funcion> fs = config.luces.get(i).funciones();
+            for (int k = 0; k < fs.size(); k++)
+                if (fs.get(k).indicacion() == ind)
+                    c[i][k] = true;
+        }
+    }
+
+    // ------------------------------------------------------------------ frecuencias de Redstone Link (Create)
+
+    /**
+     * Un oyente de la red de Redstone Link de Create por cada frecuencia que usan las funciones. Se escucha la
+     * pareja en los dos ordenes (A-B y B-A) para que no importe en que hueco del enlace se puso cada objeto.
+     */
+    private final Map<Couple<Frequency>, Receptor> receptores = new HashMap<>();
+
+    private final class Receptor implements IRedstoneLinkable {
+        final Couple<Frequency> clave;
+        int fuerza;
+        boolean vivo = true;
+
+        Receptor(Couple<Frequency> clave) {
+            this.clave = clave;
+        }
+
+        @Override
+        public int getTransmittedStrength() {
+            return 0;
+        }
+
+        @Override
+        public void setReceivedStrength(int f) {
+            fuerza = f;
+        }
+
+        @Override
+        public boolean isListening() {
+            return true;
+        }
+
+        @Override
+        public boolean isAlive() {
+            return vivo && !isRemoved();
+        }
+
+        @Override
+        public Couple<Frequency> getNetworkKey() {
+            return clave;
+        }
+
+        @Override
+        public BlockPos getLocation() {
+            return worldPosition;
+        }
+    }
+
+    private static Frequency frecuencia(net.minecraft.resources.ResourceLocation item) {
+        return item == null ? Frequency.EMPTY
+                : Frequency.of(new ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(item)));
+    }
+
+    private static List<Couple<Frequency>> claves(ConfigSemaforo.Funcion f) {
+        Frequency a = frecuencia(f.frec1()), b = frecuencia(f.frec2());
+        return a.equals(b) ? List.of(Couple.create(a, b)) : List.of(Couple.create(a, b), Couple.create(b, a));
+    }
+
+    /** Apunta en la red de Create las frecuencias que se usan ahora y quita las que ya no. */
+    private void actualizarReceptores() {
+        java.util.Set<Couple<Frequency>> usadas = new java.util.HashSet<>();
+        for (ConfigSemaforo.Luz l : config.luces)
+            for (ConfigSemaforo.Funcion f : l.funciones())
+                if (f.indicacion() == Indicacion.REDSTONE && f.frecuencia())
+                    usadas.addAll(claves(f));
+        var red = com.simibubi.create.Create.REDSTONE_LINK_NETWORK_HANDLER;
+        receptores.entrySet().removeIf(e -> {
+            if (usadas.contains(e.getKey()))
+                return false;
+            e.getValue().vivo = false;
+            red.removeFromNetwork(level, e.getValue());
+            return true;
+        });
+        for (Couple<Frequency> c : usadas)
+            if (!receptores.containsKey(c)) {
+                Receptor r = new Receptor(c);
+                receptores.put(c, r);
+                red.addToNetwork(level, r); // al entrar, Create le pasa ya la fuerza actual
+            }
+    }
+
+    private void quitarReceptores() {
+        if (receptores.isEmpty() || level == null)
+            return;
+        for (Receptor r : receptores.values()) {
+            r.vivo = false;
+            com.simibubi.create.Create.REDSTONE_LINK_NETWORK_HANDLER.removeFromNetwork(level, r);
+        }
+        receptores.clear();
+    }
+
+    /** Llega senal por la frecuencia de esa funcion (en cualquiera de los dos ordenes). */
+    private boolean frecuenciaActiva(ConfigSemaforo.Funcion f) {
+        for (Couple<Frequency> c : claves(f)) {
+            Receptor r = receptores.get(c);
+            if (r != null && r.fuerza > 0)
+                return true;
+        }
+        return false;
+    }
+
+    /** Alguna funcion de redstone con ese efecto recibe senal (de cable o por su frecuencia). */
+    public boolean redstoneActiva(int efecto) {
+        boolean cable = false, cableMirado = false;
+        for (ConfigSemaforo.Luz l : config.luces)
+            for (ConfigSemaforo.Funcion f : l.funciones()) {
+                if (f.indicacion() != Indicacion.REDSTONE || f.efecto() != efecto)
+                    continue;
+                if (f.frecuencia()) {
+                    if (frecuenciaActiva(f))
+                        return true;
+                } else {
+                    if (!cableMirado) {
+                        cable = recibeRedstone();
+                        cableMirado = true;
+                    }
+                    if (cable)
+                        return true;
+                }
+            }
+        return false;
+    }
+
+    /** Al quitar el bloque o descargarse el chunk: fuera de la red de Redstone Link. */
+    @Override
+    public void invalidate() {
+        quitarReceptores();
+        super.invalidate();
     }
 
     /** Le llega redstone al semaforo o a su poste. */
@@ -347,27 +559,81 @@ public class SemaforoBlockEntity extends SignalBlockEntity {
         return false;
     }
 
-    /** True si el semaforo anunciado (el enlazado, o el automatico si es null) esta en anuncio de parada. */
-    private boolean anunciadoEnAnuncio(BlockPos enlace) {
-        BlockPos objetivo = enlace;
-        if (objetivo == null) {
-            actualizarAutomatico(false);
-            objetivo = automatico == null ? null : automatico.pos();
-        }
+    /** True si el semaforo anunciado esta en anuncio de parada. */
+    private boolean anunciadoEnAnuncio(BlockPos objetivo) {
         return objetivo != null && level.isLoaded(objetivo)
                 && level.getBlockEntity(objetivo) instanceof SemaforoBlockEntity otro && otro.mostrandoAnuncioParada();
     }
 
-    /** True si el semaforo anunciado (el enlazado, o el automatico si es null) esta en via ocupada. */
-    private boolean anunciadoEnRojo(BlockPos enlace) {
-        if (enlace != null) {
-            RegistroSemaforos.Entrada otro = RegistroSemaforos.de(level.getServer()).get(level.dimension(), enlace);
-            if (otro == null || otro.frontera() == null)
-                return false;
-            return LecturaVia.enRojo(LecturaVia.buscarGrafo(otro.frontera()), otro.frontera(), otro.lado());
+    /** True si la senal anunciada (semaforo o senal de Create) esta en via ocupada. */
+    private boolean anunciadoEnRojo(BlockPos objetivo) {
+        LecturaVia.Objetivo o = fronteraDe(objetivo);
+        return o != null && LecturaVia.enRojo(LecturaVia.buscarGrafo(o.frontera()), o.frontera(), o.lado());
+    }
+
+    /** Fronteras de Create de las senales que ya se han visto (por si luego estan descargadas). */
+    private final Map<BlockPos, LecturaVia.Objetivo> conocidas = new HashMap<>();
+
+    /** Frontera y lado de la senal (de este mod o de Create) que tiene la cabeza en esa posicion, o null. */
+    private LecturaVia.Objetivo fronteraDe(BlockPos p) {
+        if (p == null)
+            return null;
+        if (level.isLoaded(p) && level.getBlockEntity(p) instanceof com.simibubi.create.content.trains.signal.SignalBlockEntity sbe) {
+            SignalBoundary fr = sbe.getSignal();
+            Boolean lado = fr == null ? null : LecturaVia.ladoDe(fr, p);
+            if (lado != null) {
+                LecturaVia.Objetivo o = new LecturaVia.Objetivo(fr.id, lado, p);
+                conocidas.put(p, o);
+                return o;
+            }
         }
-        actualizarAutomatico(false);
-        return automatico != null && LecturaVia.enRojo(grafo, automatico.frontera(), automatico.lado());
+        RegistroSemaforos.Entrada e = RegistroSemaforos.de(level.getServer()).get(level.dimension(), p);
+        if (e != null && e.frontera() != null)
+            return new LecturaVia.Objetivo(e.frontera(), e.lado(), p);
+        return conocidas.get(p);
+    }
+
+    /**
+     * Senal anunciada por la funcion k de la luz i en automatico. Se busca la mas cercana solo la primera vez
+     * (al escoger "Auto"); despues se queda fija aunque aparezca otra mas cerca (una senal nueva en la recta no
+     * cambia nada), hasta que esa senal se rompe: entonces se busca otra vez.
+     */
+    private BlockPos autoDe(int i, int k) {
+        ConfigSemaforo.Funcion f = config.luces.get(i).funciones().get(k);
+        BlockPos fijo = f.autoFijo();
+        if (fijo != null && sigueAhi(fijo))
+            return fijo;
+        actualizarAutomatico(fijo != null); // si se ha roto, se busca ya (sin esperar al siguiente recalculo)
+        BlockPos nuevo = automatico == null ? null : automatico.pos();
+        if (automatico != null)
+            conocidas.put(nuevo, automatico);
+        // se apunta; si no hay ninguna, se olvida la rota (si no, se forzaria la busqueda en cada tick) y se sigue
+        // buscando cada PERIODO_SIGUIENTES ticks
+        if (nuevo != null || fijo != null) {
+            List<ConfigSemaforo.Funcion> fs = new java.util.ArrayList<>(config.luces.get(i).funciones());
+            fs.set(k, f.conAutoFijo(nuevo));
+            ConfigSemaforo.Luz l = config.luces.get(i);
+            config.luces.set(i, new ConfigSemaforo.Luz(l.color(), fs, l.parpadea(), l.retardo()));
+            setChanged();
+        }
+        return nuevo;
+    }
+
+    /** La senal sigue en esa posicion (si esta descargada, se da por buena). */
+    private boolean sigueAhi(BlockPos p) {
+        return !level.isLoaded(p) || level.getBlockEntity(p) instanceof com.simibubi.create.content.trains.signal.SignalBlockEntity;
+    }
+
+    /** Fija ya el automatico de todas las funciones de anuncio (antes de abrir la ventana, para que lo muestre). */
+    public void resolverAutos() {
+        if (!(level instanceof ServerLevel))
+            return;
+        for (int i = 0; i < config.luces.size(); i++)
+            for (int k = 0; k < config.luces.get(i).funciones().size(); k++) {
+                ConfigSemaforo.Funcion f = config.luces.get(i).funciones().get(k);
+                if (f.indicacion().usaEnlace() && f.enlace() == null)
+                    autoDe(i, k);
+            }
     }
 
     /** Recalcula (cada {@link #PERIODO_SIGUIENTES} ticks, o ya si {@code ahora}) el semaforo siguiente mas cercano. */
@@ -403,7 +669,7 @@ public class SemaforoBlockEntity extends SignalBlockEntity {
         if (!limpio.isEmpty())
             nombre = limpio.length() > 32 ? limpio.substring(0, 32) : limpio;
         config.cargar(nuevaConfig);
-        config.luces.replaceAll(l -> worldPosition.equals(l.enlace()) ? l.conEnlace(null) : l);
+        config.luces.replaceAll(l -> l.quitarEnlaceA(worldPosition));
         if (getBlockState().getBlock() instanceof SemaforoBlock semaforo && semaforo.lucesFijas(config.estilo) > 0)
             config.ajustarNumero(semaforo.lucesFijas(config.estilo));
         if (level != null)
@@ -422,7 +688,7 @@ public class SemaforoBlockEntity extends SignalBlockEntity {
         BlockState nuevo = estado;
         if (estado.hasProperty(SemaforoBlock.LUCES) && estado.getBlock() instanceof SemaforoBlock semaforo
                 && semaforo.lucesFijas(config.estilo) == 0)
-            nuevo = nuevo.setValue(SemaforoBlock.LUCES, config.luces.size());
+            nuevo = nuevo.setValue(SemaforoBlock.LUCES, semaforo.cuartaAparte(config) ? 3 : config.luces.size());
         if (estado.hasProperty(SemaforoBlock.ESTILO))
             nuevo = nuevo.setValue(SemaforoBlock.ESTILO, config.estilo);
         if (estado.hasProperty(SemaforoBlock.VISERA))

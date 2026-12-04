@@ -36,14 +36,14 @@ import net.minecraft.world.phys.Vec3;
 /**
  * Tableta del centro de control: como el panel de un CTC (Sants, Clot), sin fondo: las vias de Create a escala en
  * finas y de color por tramo (las secciones entre senales, como al llevar una senal en la mano), las estaciones,
- * los trenes, los semaforos y el jugador (cara de Steve). Los nombres de trenes y estaciones, al pasar el raton. Cada semaforo es un punto del
+ * los trenes, los semaforos y el jugador (la cara de su skin). Los nombres de trenes y estaciones, al pasar el raton. Cada semaforo es un punto del
  * color de su luz encendida y tiene su flecha sobre la via, hacia donde van los trenes que ve. Al pulsarlo se ve a
  * la derecha que hace cada luz y con quien esta enlazado (lineas con flechitas que avanzan, explicadas en la
  * leyenda), y en creativo con permisos un boton deja en el chat el /tp para ponerse delante de sus luces.
  * Solo sirve para mirar: no cambia nada.
  */
 public class PantallaMapa extends Screen {
-    /** El jugador sale como la cara de Steve (con la capa del sombrero). */
+    /** Si la skin del jugador aun no esta, la cara de Steve (con la capa del sombrero). */
     private static final ResourceLocation STEVE = ResourceLocation.fromNamespaceAndPath("minecraft", "textures/entity/player/wide/steve.png");
     private static final int PANEL = 150, MARGEN = 6, CABECERA = 18;
     /** Aviso en rojo al pulsar el teletransporte sin poder usarlo (y hasta cuando se ve). */
@@ -58,7 +58,21 @@ public class PantallaMapa extends Screen {
     private static final int FONDO = 0xFF0E1116, MARCO = 0xFFE4B763, VIA = 0xFFD8DCE2, VIA_SOMBRA = 0xFF3A4048;
     private static final int TREN = 0xFFFF4040, ESTACION = 0xFF2E6FD8, ENTRANTE = 0xFF8FA3B8, PUNTO_VIA = 0xFFFFFFFF;
 
-    record LuzMapa(int color, Indicacion indicacion, boolean parpadea, int retardo, BlockPos objetivo, boolean auto) {}
+    /** Una funcion de una luz: que es y, si es de anuncio, a quien anuncia (ya resuelto el automatico). */
+    record FuncMapa(Indicacion indicacion, BlockPos objetivo, boolean auto) {}
+
+    record LuzMapa(int color, List<FuncMapa> funciones, boolean parpadea, int retardo) {
+        LuzMapa(int color, Indicacion indicacion) {
+            this(color, List.of(new FuncMapa(indicacion, null, false)), false, 0);
+        }
+
+        boolean anuncia(BlockPos pos) {
+            for (FuncMapa f : funciones)
+                if (pos.equals(f.objetivo()))
+                    return true;
+            return false;
+        }
+    }
 
     record Senal(BlockPos pos, String nombre, Direction facing, boolean baja, String estado, int encendidas,
                  List<LuzMapa> luces, BlockPos via, double vx, double vz, java.util.UUID grupo, boolean bloqueado, boolean tieneRojo,
@@ -129,17 +143,26 @@ public class PantallaMapa extends Screen {
             List<LuzMapa> luces = new ArrayList<>();
             for (Tag x : t.getList("Luces", Tag.TAG_COMPOUND)) {
                 CompoundTag c = (CompoundTag) x;
-                luces.add(new LuzMapa(c.getInt("Color"), Indicacion.porNombre(c.getString("Ind"), Indicacion.SIEMPRE_APAGADA),
-                        c.getBoolean("Parp"), c.getInt("Ret"), c.contains("Obj") ? BlockPos.of(c.getLong("Obj")) : null,
-                        c.getBoolean("Auto")));
+                List<FuncMapa> funciones = new ArrayList<>();
+                // "Funcs": una por funcion; los resumenes de antes llevan una sola suelta en la luz
+                List<CompoundTag> fuentes = new ArrayList<>();
+                if (c.contains("Funcs", Tag.TAG_LIST))
+                    for (Tag f : c.getList("Funcs", Tag.TAG_COMPOUND))
+                        fuentes.add((CompoundTag) f);
+                else
+                    fuentes.add(c);
+                for (CompoundTag f : fuentes)
+                    funciones.add(new FuncMapa(Indicacion.porNombre(f.getString("Ind"), Indicacion.SIEMPRE_APAGADA),
+                            f.contains("Obj") ? BlockPos.of(f.getLong("Obj")) : null, f.getBoolean("Auto")));
+                luces.add(new LuzMapa(c.getInt("Color"), funciones, c.getBoolean("Parp"), c.getInt("Ret")));
             }
             boolean create = t.getBoolean("Create");
             Direction facing = Direction.byName(t.getString("Facing"));
             int encendidas = t.getInt("Encendidas");
             int dirX = 0, dirZ = 0; // hacia donde van los trenes que la ven (la flecha de la via)
             if (create) { // de Create: las dos funciones basicas, y la direccion viene de la via
-                luces.add(new LuzMapa(0x2BD45A, Indicacion.VIA_LIBRE, false, 0, null, false));
-                luces.add(new LuzMapa(0xE53A30, Indicacion.VIA_OCUPADA, false, 0, null, false));
+                luces.add(new LuzMapa(0x2BD45A, Indicacion.VIA_LIBRE));
+                luces.add(new LuzMapa(0xE53A30, Indicacion.VIA_OCUPADA));
                 String est = t.getString("Estado");
                 encendidas = "GREEN".equals(est) ? 1 : "RED".equals(est) ? 2 : 0;
                 double dx = t.getDouble("DX"), dz = t.getDouble("DZ"), l = Math.hypot(dx, dz);
@@ -531,11 +554,15 @@ public class PantallaMapa extends Screen {
         cara(g, Math.round(sx(jugador.getX())) - 5, Math.round(sy(jugador.getZ())) - 5, 10);
     }
 
-    /** Cara de Steve con el sombrero, de {@code tam} px. */
+    /** Cara del jugador (la de su skin; Steve si aun no se ha cargado) con el sombrero, de {@code tam} px. */
     private static void cara(GuiGraphics g, int x, int y, int tam) {
+        var jugador = Minecraft.getInstance().player;
+        ResourceLocation skin = jugador != null ? jugador.getSkin().texture() : STEVE;
         g.fill(x - 1, y - 1, x + tam + 1, y + tam + 1, 0xFF000000);
-        g.blit(STEVE, x, y, tam, tam, 8, 8, 8, 8, 64, 64);
-        g.blit(STEVE, x, y, tam, tam, 40, 8, 8, 8, 64, 64);
+        com.mojang.blaze3d.systems.RenderSystem.enableBlend();
+        g.blit(skin, x, y, tam, tam, 8, 8, 8, 8, 64, 64);
+        g.blit(skin, x, y, tam, tam, 40, 8, 8, 8, 64, 64);
+        com.mojang.blaze3d.systems.RenderSystem.disableBlend();
     }
 
     private static double distanciaASegmento(double px, double py, float ax, float ay, float bx, float by) {
@@ -553,12 +580,12 @@ public class PantallaMapa extends Screen {
         if (s.via() != null)
             discontinua(g, x, y, sx(s.vx()), sy(s.vz()), PUNTO_VIA);
         for (Senal otra : senales.values())
-            for (LuzMapa l : otra.luces())
-                if (s.pos().equals(l.objetivo()) && otra != s)
-                    flechas(g, sx(otra.pos().getX() + 0.5), sy(otra.pos().getZ() + 0.5), x, y, ENTRANTE);
+            if (otra != s && otra.luces().stream().anyMatch(l -> l.anuncia(s.pos())))
+                flechas(g, sx(otra.pos().getX() + 0.5), sy(otra.pos().getZ() + 0.5), x, y, ENTRANTE);
         for (LuzMapa l : s.luces())
-            if (l.objetivo() != null)
-                flechas(g, x, y, sx(l.objetivo().getX() + 0.5), sy(l.objetivo().getZ() + 0.5), 0xFF000000 | l.color());
+            for (FuncMapa f : l.funciones())
+                if (f.objetivo() != null)
+                    flechas(g, x, y, sx(f.objetivo().getX() + 0.5), sy(f.objetivo().getZ() + 0.5), 0xFF000000 | l.color());
     }
 
     private void dibujarSenal(GuiGraphics g, Senal s, boolean resaltada) {
@@ -702,18 +729,22 @@ public class PantallaMapa extends Screen {
             boolean encendida = (s.encendidas() >> i & 1) != 0;
             g.fill(x, y, x + 9, y + 9, encendida ? 0xFFFFFFFF : 0xFF000000);
             g.fill(x + 1, y + 1, x + 8, y + 8, 0xFF000000 | (encendida ? l.color() : oscurecer(l.color())));
-            StringBuilder texto = new StringBuilder(l.indicacion().nombre().getString());
+            StringBuilder texto = new StringBuilder();
+            for (FuncMapa f : l.funciones()) // por orden de prioridad
+                texto.append(texto.isEmpty() ? "" : " > ").append(f.indicacion().nombre().getString());
             if (l.parpadea())
                 texto.append(" · ").append(Component.translatable("bettertrainsignals.mapa.parpadea").getString());
             if (l.retardo() > 0)
                 texto.append(" · +").append(l.retardo()).append(" s");
             y = escribir(g, texto.toString(), x + 13, y, PANEL - 20, encendida ? 0xFFFFFF : 0x9A9A9A);
-            if (l.indicacion().usaEnlace()) {
-                Senal destino = l.objetivo() == null ? null : senales.get(l.objetivo());
-                String nombre = l.objetivo() == null ? Component.translatable("bettertrainsignals.mapa.nada").getString()
+            for (FuncMapa f : l.funciones()) {
+                if (!f.indicacion().usaEnlace())
+                    continue;
+                Senal destino = f.objetivo() == null ? null : senales.get(f.objetivo());
+                String nombre = f.objetivo() == null ? Component.translatable("bettertrainsignals.mapa.nada").getString()
                         : destino != null ? destino.nombre()
                         : Component.translatable("bettertrainsignals.mapa.senal_create").getString();
-                String linea = "→ " + nombre + (l.auto() ? " (auto)" : "");
+                String linea = "→ " + nombre + (f.auto() ? " (auto)" : "");
                 boolean sobre = destino != null && mx >= x + 13 && mx < x0 + PANEL && my >= y && my < y + 10;
                 g.drawString(font, linea, x + 13, y, sobre ? 0xFFFFFF : 0x8FC3FF, false);
                 if (destino != null)
@@ -728,7 +759,7 @@ public class PantallaMapa extends Screen {
         y += 11;
         boolean alguno = false;
         for (Senal otra : senales.values()) {
-            if (otra == s || otra.luces().stream().noneMatch(l -> s.pos().equals(l.objetivo())))
+            if (otra == s || otra.luces().stream().noneMatch(l -> l.anuncia(s.pos())))
                 continue;
             alguno = true;
             boolean sobre = mx >= x && mx < x0 + PANEL && my >= y && my < y + 10;

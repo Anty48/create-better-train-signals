@@ -2,6 +2,10 @@ pluginManagement {
     repositories {
         mavenLocal()
         gradlePluginPortal()
+        maven {
+            name = 'FirstDark (modpublisher)'
+            url = 'https://maven.firstdark.dev/releases'
+        }
         maven { url = 'https://maven.neoforged.net/releases' }
     }
 }
