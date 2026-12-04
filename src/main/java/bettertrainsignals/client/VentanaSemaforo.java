@@ -64,18 +64,32 @@ public class VentanaSemaforo extends AbstractSimiScreen {
     private static final ResourceLocation FONDO = new ResourceLocation(BetterTrainSignals.MOD_ID, "textures/gui/semaforo.png");
 
     // medidas de la textura (tools/generar_recursos.py)
-    private static final int ANCHO = 256, ALTO = 200, CUERPO_Y = 20, PIE_Y = 170;
+    private static final int ANCHO = 320, ALTO = 220, CUERPO_Y = 20, PIE_Y = 190;
+    /** Medidas de la textura del fondo (la ventana ocupa su esquina de arriba a la izquierda). */
+    private static final int TEX_ANCHO = 512, TEX_ALTO = 256;
 
     // silueta: 4 px de pantalla por px del modelo
     private static final int ESCALA = 4;
     private static final int SIL_X = 42, SIL_Y = 30;
     private static final int RADIO_LUZ = 7;
+    /** Placa de la cuarta luz aparte: 5 px del modelo de radio. */
+    private static final int RADIO_CUARTA = 5 * ESCALA;
 
     // filas de la derecha
     private static final int FILA_X = 84, BOTON = 20, OPCIONES_X = FILA_X + 21;
-    private static final int DESPL_X = FILA_X + 44, DESPL_ANCHO = 104, DESPL_ALTO = 22;
-    /** Senal baja: las filas van seguidas (no a la altura de cada luz) cada tanto. */
-    private static final int FILA_BAJA_Y = 30, FILA_BAJA_PASO = DESPL_ALTO + 6;
+    /** Flechas de prioridad y, a su derecha, el desplegable de cada funcion. */
+    private static final int PRIO_X = FILA_X + 42, DESPL_X = FILA_X + 52, DESPL_ANCHO = 120, DESPL_ALTO = 22;
+    /** A la derecha del desplegable: interrogante (o aviso), quitar la funcion y anadir otra. */
+    private static final int PREG_X = DESPL_X + DESPL_ANCHO + 2, QUITAR_X = PREG_X + 14, ANADIR_X = QUITAR_X + 14;
+    /** Recuadro difuminado de cada luz: de TARJETA_X a TARJETA_FIN. */
+    private static final int TARJETA_X = FILA_X - 3, TARJETA_FIN = ANADIR_X + 14, SEP_TARJETAS = 8;
+    /** Las filas que cuelgan de una funcion (enlace o efecto) van un poco metidas. */
+    private static final int COLGANTE_X = DESPL_X + 8, COLGANTE_ANCHO = DESPL_ANCHO - 8;
+    /** Senal baja: las tarjetas van seguidas (no a la altura de cada luz). */
+    private static final int FILA_BAJA_Y = 30;
+    private static final int MAXF = ConfigSemaforo.MAX_FUNCIONES;
+    /** Selector de objetos de la frecuencia. */
+    private static final int OBJ_COLUMNAS = 8, OBJ_FILAS = 4;
     private static final int OPCIONES_ANCHO = 176, OPCIONES_ALTO = 48;
     /** Separacion entre una fila y la siguiente (o el selector de semaforo que cuelga de ella). */
     private static final int HUECO = DESPL_ALTO + 4;
@@ -93,11 +107,13 @@ public class VentanaSemaforo extends AbstractSimiScreen {
     private static final int GUARD_Y = 26, GUARD_FILA = 22, GUARD_FILAS = 6;
     private int desplazGuardadas;
     // pestana de estilo
-    private static final int EST_X = 8, EST_Y = 32, EST_ANCHO = 112, EST_PASO = 19, MATERIAL_Y = 118;
-    private static final int PREV_X = 128, PREV_Y = 26, PREV_ANCHO = 120, PREV_ALTO = 78,
-            LUZ_Y = 32 + bettertrainsignals.senal.Estilos.CUANTOS * 19 + 1; // = viserasY()
-    private static final int VISTA_X = 8, VISTA_Y = 26, VISTA_ANCHO = 104, VISTA_ALTO = 104, LATERAL_Y = 146;
-    private static final int OPC_X = 120, OPC_ANCHO = 128, OPC_ALTO = 18, TIPO_Y = 36, MAT_Y = 110, MAT_COLUMNAS = 7;
+    /** Izquierda: todos los ajustes, uno por fila (EST_FILAS: y de cada fila); derecha: la vista previa. */
+    private static final int EST_X = 8, EST_ANCHO = 140;
+    private static final int[] EST_FILAS = {35, 57, 90, 113, 135, 157};
+    private static final int F_MODELO = 0, F_VISERAS = 1, F_COLORES = 2, F_DA_LUZ = 3, F_CUARTA = 4, F_CUARTA_ALTURA = 5;
+    private static final int PREV_X = 156, PREV_Y = 26, PREV_ANCHO = 156, PREV_ALTO = 160;
+    private static final int VISTA_X = 8, VISTA_Y = 26, VISTA_ANCHO = 140, VISTA_ALTO = 124, LATERAL_Y = 165;
+    private static final int OPC_X = 156, OPC_ANCHO = 156, OPC_ALTO = 18, TIPO_Y = 36, MAT_Y = 110, MAT_COLUMNAS = 8;
 
     // colores
     private static final int TEXTO_CABECERA = 0x592424;
@@ -107,34 +123,92 @@ public class VentanaSemaforo extends AbstractSimiScreen {
     private static final int PLACA = 0xFF1E1F24, PLACA_BORDE = 0xFF9C9C9C, VISERA = 0xFF121316;
     private static final int POSTE = 0xFF55595E, POSTE_SOMBRA = 0xFF3E4145;
     private static final int HORMIGON = 0xFF9A9A92, HORMIGON_SOMBRA = 0xFF7C7C75, SOPORTE = 0xFF6E7378;
-    private static final int ROJO_AVISO = 0xFFC0302A;
+    private static final int ROJO_AVISO = 0xFFC0302A, AMARILLO_AVISO = 0xFFE0A030;
+    /** Bordes de los dos huecos de la frecuencia, como en Create. */
+    private static final int HUECO_ROJO = 0xFFB0403A, HUECO_AZUL = 0xFF4A6FC0;
 
-    private static final class Luz {
-        int color;
+    /** Una funcion de una luz, editable. */
+    private static final class Func {
         Indicacion indicacion;
         /** Semaforo que anuncia si es de anuncio; null = el automatico. */
         BlockPos enlace;
-        boolean parpadea;
-        int retardo;
-        /** Efecto de la redstone (solo en las luces en Redstone): ConfigSemaforo.EFECTO_*. */
+        /** Solo en las de Redstone: ConfigSemaforo.EFECTO_*, de cable o de frecuencia y los dos objetos. */
         int efecto;
+        boolean frecuencia;
+        ResourceLocation frec1, frec2;
+        /** En automatico: la senal que encontro el servidor al escogerlo (null = aun no, se buscara). */
+        BlockPos autoFijo;
 
-        Luz(int color, Indicacion indicacion, BlockPos enlace, boolean parpadea, int retardo) {
-            this.color = color;
+        Func(Indicacion indicacion) {
             this.indicacion = indicacion;
-            this.enlace = enlace;
-            this.parpadea = parpadea;
-            this.retardo = retardo;
-            this.efecto = ConfigSemaforo.EFECTO_NADA;
+        }
+
+        Func(ConfigSemaforo.Funcion f) {
+            indicacion = f.indicacion();
+            enlace = f.enlace();
+            efecto = f.efecto();
+            frecuencia = f.frecuencia();
+            frec1 = f.frec1();
+            frec2 = f.frec2();
+            autoFijo = f.autoFijo();
         }
 
         boolean anuncio() {
             return indicacion.usaEnlace();
         }
 
+        boolean redstone() {
+            return indicacion == Indicacion.REDSTONE;
+        }
+
         /** Lleva una fila colgando debajo: el semaforo anunciado o, en las de Redstone, el efecto. */
         boolean colgante() {
-            return anuncio() || indicacion == Indicacion.REDSTONE;
+            return anuncio() || redstone();
+        }
+
+        ResourceLocation frec(int hueco) {
+            return hueco == 0 ? frec1 : frec2;
+        }
+
+        ConfigSemaforo.Funcion aConfig() {
+            if (anuncio())
+                return new ConfigSemaforo.Funcion(indicacion, enlace).conAutoFijo(enlace == null ? autoFijo : null);
+            if (!redstone())
+                return new ConfigSemaforo.Funcion(indicacion, null);
+            return new ConfigSemaforo.Funcion(indicacion, null, efecto, frecuencia, frecuencia ? frec1 : null,
+                    frecuencia ? frec2 : null, null);
+        }
+    }
+
+    private static final class Luz {
+        int color;
+        boolean parpadea;
+        int retardo;
+        /** De mas a menos prioridad. */
+        final List<Func> funcs = new ArrayList<>();
+
+        Luz(int color, Indicacion indicacion) {
+            this.color = color;
+            funcs.add(new Func(indicacion));
+        }
+
+        Luz(ConfigSemaforo.Luz l) {
+            color = l.color();
+            parpadea = l.parpadea();
+            retardo = l.retardo();
+            for (ConfigSemaforo.Funcion f : l.funciones())
+                funcs.add(new Func(f));
+        }
+
+        ConfigSemaforo.Luz aConfig() {
+            List<ConfigSemaforo.Funcion> fs = new ArrayList<>();
+            for (Func f : funcs)
+                fs.add(f.aConfig());
+            return new ConfigSemaforo.Luz(color, fs, parpadea, retardo);
+        }
+
+        boolean siempreApagada() {
+            return funcs.size() == 1 && funcs.get(0).indicacion == Indicacion.SIEMPRE_APAGADA;
         }
     }
 
@@ -156,6 +230,10 @@ public class VentanaSemaforo extends AbstractSimiScreen {
     private int colorCuerpo, colorBorde;
     private int visera;
     private boolean daLuz;
+    private boolean cuartaAparte;
+    private int cuartaAltura;
+    /** Desplegable de modelos (pestana de estilo) abierto. */
+    private boolean menuEstilo;
     /** El selector de color abierto es el del cuerpo (no el de una luz). */
     private static final int SELECTOR_CUERPO = 99, SELECTOR_BORDE = 98;
     private ResourceLocation metal;
@@ -170,15 +248,23 @@ public class VentanaSemaforo extends AbstractSimiScreen {
     private EditBox campoRenombrar;
     private int ticksGuardado;
 
-    // que ventanita hay abierta (solo una a la vez)
+    // que ventanita hay abierta (solo una a la vez). Las de una funcion guardan su codigo: luz * MAXF + funcion
     private int menuIndicacion = -1;
     private int menuPaleta = -1;
     private int menuEnlace = -1;
     private int menuOpciones = -1;
-    /** Desplegable del efecto de la redstone abierto (indice de la luz) o -1. */
+    /** Desplegable del efecto de la redstone abierto (codigo de la funcion) o -1. */
     private int menuEfecto = -1;
-    /** Exclamacion bajo el raton (indice de la luz) o -1. */
+    /** Selector de objetos para la frecuencia (codigo de la funcion) o -1, y en que hueco (0 o 1). */
+    private int menuObjetos = -1, huecoObjetos;
+    private EditBox buscadorObjetos;
+    private int desplazObjetos;
+    /** Exclamacion roja bajo el raton (codigo de la funcion) o -1. */
     private int avisoBajoRaton = -1;
+    /** Triangulo amarillo (combinacion sin sentido) bajo el raton (indice de la luz) o -1. */
+    private int avisoLuzBajoRaton = -1;
+    /** Luz resaltada (raton sobre su bombilla o su tarjeta). */
+    private int resaltadaActual = -1;
     /** Desplazamiento (px) de la columna de la derecha cuando no cabe. */
     private int desplazFilas;
     private EditBox buscador;
@@ -214,11 +300,8 @@ public class VentanaSemaforo extends AbstractSimiScreen {
     /** Pone en la ventana lo de una configuracion (al abrir, o al usar una guardada). */
     private void cargarConfig(ConfigSemaforo config) {
         luces.clear();
-        for (ConfigSemaforo.Luz l : config.luces) {
-            Luz luz = new Luz(l.color(), l.indicacion(), l.enlace(), l.parpadea(), l.retardo());
-            luz.efecto = l.efecto();
-            luces.add(luz);
-        }
+        for (ConfigSemaforo.Luz l : config.luces)
+            luces.add(new Luz(l));
         baliza = config.baliza;
         material = config.material;
         lateral = config.lateral;
@@ -227,6 +310,8 @@ public class VentanaSemaforo extends AbstractSimiScreen {
         colorBorde = config.colorBorde;
         visera = config.visera;
         daLuz = config.daLuz;
+        cuartaAparte = config.cuartaAparte;
+        cuartaAltura = config.cuartaAltura;
         metal = config.metal;
     }
 
@@ -268,8 +353,7 @@ public class VentanaSemaforo extends AbstractSimiScreen {
         ConfigSemaforo c = new ConfigSemaforo();
         c.luces.clear();
         for (Luz l : luces)
-            c.luces.add(new ConfigSemaforo.Luz(l.color, l.indicacion, l.anuncio() ? l.enlace : null, l.parpadea,
-                    l.retardo, l.efecto));
+            c.luces.add(l.aConfig());
         c.baliza = baliza;
         c.material = material;
         c.metal = metal;
@@ -279,6 +363,8 @@ public class VentanaSemaforo extends AbstractSimiScreen {
         c.colorBorde = colorBorde;
         c.visera = visera;
         c.daLuz = daLuz;
+        c.cuartaAparte = cuartaAparte;
+        c.cuartaAltura = cuartaAltura;
         return c;
     }
 
@@ -331,7 +417,7 @@ public class VentanaSemaforo extends AbstractSimiScreen {
 
     private boolean hayVentanita() {
         return menuIndicacion >= 0 || menuPaleta >= 0 || menuEnlace >= 0 || menuOpciones >= 0 || menuEfecto >= 0
-                || selectorPara >= 0;
+                || menuObjetos >= 0 || selectorPara >= 0 || menuEstilo;
     }
 
     private void cerrarVentanitas() {
@@ -340,8 +426,11 @@ public class VentanaSemaforo extends AbstractSimiScreen {
         menuEnlace = -1;
         menuOpciones = -1;
         menuEfecto = -1;
+        menuObjetos = -1;
+        buscadorObjetos = null;
         buscador = null;
         selectorPara = -1;
+        menuEstilo = false;
         arrastre = 0;
     }
 
@@ -357,7 +446,21 @@ public class VentanaSemaforo extends AbstractSimiScreen {
     private int luzY(int i) {
         if (baja)
             return guiTop + SIL_Y + Math.round((16 - focoBajo(i)[1]) * ESCALA);
-        return guiTop + SIL_Y + Math.round((5 + Estilos.ALTO.get(estilo).paso() * i) * ESCALA);
+        float paso = Estilos.ALTO.get(estilo).paso();
+        if (aparte() && i == 3) // debajo de la cabeza de 3, como SemaforoBlock#posicionCuartaAparte (sin salirse)
+            return Math.min(guiTop + PIE_Y - 4 - RADIO_CUARTA,
+                    guiTop + SIL_Y + Math.round((5 + 2 * paso + 11.5f - cuartaAltura) * ESCALA));
+        return guiTop + SIL_Y + Math.round((5 + paso * i) * ESCALA);
+    }
+
+    /** Semaforo alto de 4 luces con la cuarta aparte (en su placa, debajo de la cabeza de 3). */
+    private boolean aparte() {
+        return !baja && cuartaAparte && luces.size() == 4;
+    }
+
+    /** Luces que van en la cabeza (sin la cuarta aparte). */
+    private int enCabeza() {
+        return aparte() ? 3 : luces.size();
     }
 
     private float[] focoBajo(int i) {
@@ -366,24 +469,74 @@ public class VentanaSemaforo extends AbstractSimiScreen {
     }
 
     private int placaAbajo() {
-        return luzY(luces.size() - 1) + 5 * ESCALA;
+        return luzY(enCabeza() - 1) + 5 * ESCALA;
+    }
+
+    private static int codigo(int luz, int funcion) {
+        return luz * MAXF + funcion;
+    }
+
+    private static int luzDe(int codigo) {
+        return codigo < 0 ? -1 : codigo / MAXF;
+    }
+
+    private Func func(int codigo) {
+        return luces.get(codigo / MAXF).funcs.get(codigo % MAXF);
+    }
+
+    /** Alto de una funcion: su fila y, si tiene, la que cuelga de ella. */
+    private static int altoFunc(Func f) {
+        return HUECO + (f.colgante() ? HUECO : 0);
+    }
+
+    /** Alto de todas las filas de la luz i (sin el margen de su tarjeta). */
+    private int altoLuz(int i) {
+        int h = 0;
+        for (Func f : luces.get(i).funcs)
+            h += altoFunc(f);
+        return h - 4;
     }
 
     /**
-     * Parte de arriba de la fila de la luz i: a la altura de la luz, mas el hueco de los selectores de semaforo que
-     * cuelgan de las luces de anuncio de parada de encima, menos lo desplazado.
+     * Parte de arriba de la primera fila de la luz i: a la altura de la luz (en la senal baja, seguidas), pero
+     * siempre debajo de la tarjeta de la luz anterior; menos lo desplazado.
      */
     private int filaY(int i) {
-        int y = (baja ? guiTop + FILA_BAJA_Y + i * FILA_BAJA_PASO : luzY(i) - DESPL_ALTO / 2) - desplazFilas;
-        for (int j = 0; j < i; j++)
-            if (luces.get(j).colgante())
-                y += HUECO;
+        int y = 0, fin = Integer.MIN_VALUE / 2;
+        for (int j = 0; j <= i; j++) {
+            int base = baja ? guiTop + FILA_BAJA_Y : luzY(j) - DESPL_ALTO / 2;
+            y = Math.max(base, fin + SEP_TARJETAS);
+            fin = y + altoLuz(j);
+        }
+        return y - desplazFilas;
+    }
+
+    /** Fila de la funcion k de la luz i. */
+    private int funcY(int i, int k) {
+        int y = filaY(i);
+        for (int m = 0; m < k; m++)
+            y += altoFunc(luces.get(i).funcs.get(m));
         return y;
     }
 
-    /** Selector del semaforo anunciado por la luz i (solo si es de anuncio). */
-    private int enlaceY(int i) {
-        return filaY(i) + HUECO;
+    /** Fila que cuelga de la funcion k de la luz i (el semaforo anunciado o el efecto de la redstone). */
+    private int colganteY(int i, int k) {
+        return funcY(i, k) + HUECO;
+    }
+
+    /** Desplegable de la funcion: en las de redstone deja sitio al boton de la fuente y a los huecos. */
+    private static int anchoDespl(Func f) {
+        return !f.redstone() ? DESPL_ANCHO : f.frecuencia ? DESPL_ANCHO - 58 : DESPL_ANCHO - 20;
+    }
+
+    /** Boton de la fuente de la redstone (cable o frecuencia), 18 x 18. */
+    private int fuenteX(Func f) {
+        return guiLeft + DESPL_X + anchoDespl(f) + 2;
+    }
+
+    /** Hueco h (0 o 1) de la frecuencia, 18 x 18. */
+    private int huecoX(Func f, int h) {
+        return fuenteX(f) + 19 + h * 19;
     }
 
     /** Zona visible de la columna de la derecha (lo de fuera se recorta y se desplaza con la rueda). */
@@ -397,7 +550,7 @@ public class VentanaSemaforo extends AbstractSimiScreen {
 
     private int maxDesplaz() {
         int ultima = luces.size() - 1;
-        int fin = filaY(ultima) + desplazFilas + DESPL_ALTO + (luces.get(ultima).colgante() ? HUECO : 0);
+        int fin = filaY(ultima) + desplazFilas + altoLuz(ultima) + 2;
         return Math.max(0, fin - (zonaAbajo() - 3));
     }
 
@@ -413,7 +566,7 @@ public class VentanaSemaforo extends AbstractSimiScreen {
 
     @Override
     protected void renderWindow(GuiGraphics g, int mx, int my, float pt) {
-        g.blit(FONDO, guiLeft, guiTop, 0, 0, ANCHO, ALTO);
+        g.blit(FONDO, guiLeft, guiTop, 0, 0, ANCHO, ALTO, TEX_ANCHO, TEX_ALTO);
         boolean libre = !hayVentanita();
         int mxl = libre ? mx : -1000, myl = libre ? my : -1000;
 
@@ -440,12 +593,11 @@ public class VentanaSemaforo extends AbstractSimiScreen {
 
         desplazFilas = Mth.clamp(desplazFilas, 0, maxDesplaz());
         int resaltada = -1;
-        for (int i = 0; i < luces.size(); i++) {
-            int alto = DESPL_ALTO + (luces.get(i).colgante() ? HUECO : 0);
-            if (enZona(myl) && dentro(mxl, myl, guiLeft + FILA_X, filaY(i), DESPL_X - FILA_X + DESPL_ANCHO, alto)
+        for (int i = 0; i < luces.size(); i++)
+            if (enZona(myl) && dentro(mxl, myl, guiLeft + TARJETA_X, filaY(i) - 2, TARJETA_FIN - TARJETA_X, altoLuz(i) + 4)
                     || dentroLuz(mxl, myl, i))
                 resaltada = i;
-        }
+        resaltadaActual = resaltada;
 
         dibujarSilueta(g, mxl, myl, resaltada);
         dibujarFilas(g, mxl, myl);
@@ -577,23 +729,35 @@ public class VentanaSemaforo extends AbstractSimiScreen {
     // ------------------------------------------------------------------------------------------ estilo
 
     /** Colores 1 y 2: muestra de COLOR_ANCHO y, si no es el de siempre, una cruz para volver a el. */
-    private static final int COLOR_ANCHO = 34, COLOR_PASO = 62;
+    private static final int COLOR_ANCHO = 50, COLOR_PASO = 71;
 
     private int colorX(int k) {
-        return guiLeft + PREV_X + k * COLOR_PASO;
+        return guiLeft + EST_X + k * COLOR_PASO;
+    }
+
+    /** Ajustes de la columna izquierda: cada fila a su altura (las que no tocan no se dibujan). */
+    private int filaEstilo(int fila) {
+        return guiTop + EST_FILAS[fila];
+    }
+
+    private boolean hayCuartaAltura() {
+        return !baja && cuartaAparte;
     }
 
     private void dibujarEstilo(GuiGraphics g, int mx, int my) {
         int x = guiLeft + EST_X;
-        g.drawString(font, Component.translatable("bettertrainsignals.ventana.estilo"), x, guiTop + EST_Y - 11, 0xD0D0D0, false);
-        for (int e = 0; e < estilosEnLista(); e++) {
-            int y = guiTop + EST_Y + e * EST_PASO;
-            boolean elegido = e == estilo || baja && e == Estilos.POSICION && estilo == Estilos.POSICION_DER;
-            opcion(g, x, y, EST_ANCHO, OPC_ALTO, Estilos.nombre(baja, e), elegido, dentro(mx, my, x, y, EST_ANCHO, OPC_ALTO));
-        }
-        if (baja && (estilo == Estilos.POSICION || estilo == Estilos.POSICION_DER)) { // lado de la luz suelta
-            int y = ladoY();
-            g.drawString(font, Component.translatable("bettertrainsignals.ventana.lado"), x, y - 10, 0xD0D0D0, false);
+        // modelo: desplegable
+        int y = filaEstilo(F_MODELO);
+        g.drawString(font, Component.translatable("bettertrainsignals.ventana.estilo"), x, y - 10, 0xD0D0D0, false);
+        int enLista = baja && estilo == Estilos.POSICION_DER ? Estilos.POSICION : estilo;
+        campo(g, x, y, EST_ANCHO, OPC_ALTO, Estilos.nombre(baja, enLista), menuEstilo || dentro(mx, my, x, y, EST_ANCHO, OPC_ALTO));
+        // viseras (alto) o lado de la luz suelta (baja de posicion)
+        y = filaEstilo(F_VISERAS);
+        if (!baja) {
+            botonCiclo(g, x, y, EST_ANCHO, OPC_ALTO, Component.translatable("bettertrainsignals.ventana.viseras",
+                    Component.translatable("bettertrainsignals.ventana.viseras." + visera)),
+                    dentro(mx, my, x, y, EST_ANCHO, OPC_ALTO));
+        } else if (estilo == Estilos.POSICION || estilo == Estilos.POSICION_DER) {
             for (int k = 0; k < 2; k++) {
                 int bx = x + k * (EST_ANCHO / 2 + 1);
                 boolean elegido = (k == 0) == (estilo == Estilos.POSICION);
@@ -602,19 +766,8 @@ public class VentanaSemaforo extends AbstractSimiScreen {
                         elegido, dentro(mx, my, bx, y, EST_ANCHO / 2 - 1, OPC_ALTO));
             }
         }
-        if (!baja) { // viseras: cortas / normales / largas
-            int y = viserasY();
-            botonCiclo(g, x, y, EST_ANCHO, OPC_ALTO, Component.translatable("bettertrainsignals.ventana.viseras",
-                    Component.translatable("bettertrainsignals.ventana.viseras." + visera)),
-                    dentro(mx, my, x, y, EST_ANCHO, OPC_ALTO));
-        }
-        // dar luz alrededor (como una antorcha): por defecto no
-        x = guiLeft + PREV_X;
-        opcion(g, x, guiTop + LUZ_Y, PREV_ANCHO, OPC_ALTO, Component.translatable("bettertrainsignals.ventana.da_luz",
-                Component.translatable(daLuz ? "options.on" : "options.off")), daLuz,
-                dentro(mx, my, x, guiTop + LUZ_Y, PREV_ANCHO, OPC_ALTO));
-        // colores: 1 el cuerpo y 2 el borde blanco, uno al lado del otro (clic: cambiar; clic derecho: el de siempre)
-        int sy = guiTop + MATERIAL_Y;
+        // colores: 1 el cuerpo y 2 el borde blanco, uno al lado del otro (clic: cambiar; cruz: el de siempre)
+        int sy = filaEstilo(F_COLORES);
         g.drawString(font, Component.translatable("bettertrainsignals.ventana.colores"), x, sy - 10, 0xD0D0D0, false);
         for (int k = 0; k < 2; k++) {
             int cx0 = colorX(k), color = k == 0 ? colorCuerpo : colorBorde;
@@ -624,14 +777,31 @@ public class VentanaSemaforo extends AbstractSimiScreen {
             int luz = ((color >> 16 & 0xFF) + (color >> 8 & 0xFF) + (color & 0xFF)) / 3;
             textoCentrado(g, String.valueOf(k + 1), cx0, sy, COLOR_ANCHO, CELDA, luz > 140 ? 0x202020 : 0xFFFFFF, false);
             if (!colorDeSiempre(k)) { // volver al de siempre
-                int bx = cx0 + COLOR_ANCHO + 2;
+                int bx = cx0 + COLOR_ANCHO + 1;
                 boolean sobreQuitar = dentro(mx, my, bx, sy, CELDA, CELDA);
                 g.fill(bx, sy, bx + CELDA, sy + CELDA, CAMPO_BORDE);
                 g.fill(bx + 1, sy + 1, bx + CELDA - 1, sy + CELDA - 1, sobreQuitar ? 0xFFB33A3A : 0xFF6B6B6B);
                 cruz(g, bx + 6, sy + 6, 6, 0xFFFFFFFF);
             }
         }
+        // dar luz alrededor (como una antorcha): por defecto no
+        y = filaEstilo(F_DA_LUZ);
+        opcion(g, x, y, EST_ANCHO, OPC_ALTO, Component.translatable("bettertrainsignals.ventana.da_luz",
+                Component.translatable(daLuz ? "options.on" : "options.off")), daLuz, dentro(mx, my, x, y, EST_ANCHO, OPC_ALTO));
+        if (!baja) { // cuarta luz aparte (solo cuenta con 4 luces) y su altura
+            y = filaEstilo(F_CUARTA);
+            opcion(g, x, y, EST_ANCHO, OPC_ALTO, Component.translatable("bettertrainsignals.ventana.cuarta_aparte",
+                    Component.translatable(cuartaAparte ? "options.on" : "options.off")), cuartaAparte,
+                    dentro(mx, my, x, y, EST_ANCHO, OPC_ALTO));
+            if (hayCuartaAltura())
+                dibujarPasos(g, mx, my, x, filaEstilo(F_CUARTA_ALTURA), EST_ANCHO,
+                        Component.translatable("bettertrainsignals.ventana.cuarta_altura",
+                                (cuartaAltura > 0 ? "+" : "") + cuartaAltura).getString(),
+                        cuartaAltura > ConfigSemaforo.CUARTA_ALTURA_MIN, cuartaAltura < ConfigSemaforo.CUARTA_ALTURA_MAX,
+                        cuartaAltura != 0);
+        }
 
+        // derecha: solo la vista previa, en grande
         int vx = guiLeft + PREV_X, vy = guiTop + PREV_Y;
         g.fill(vx, vy, vx + PREV_ANCHO, vy + PREV_ALTO, CAMPO_BORDE);
         g.fill(vx + 1, vy + 1, vx + PREV_ANCHO - 1, vy + PREV_ALTO - 1, 0xFF2E3033);
@@ -640,15 +810,83 @@ public class VentanaSemaforo extends AbstractSimiScreen {
         g.disableScissor();
     }
 
+    /** Valor con un boton a cada lado para bajarlo o subirlo: [<] valor [>] (como el ajuste lateral). */
+    private void dibujarPasos(GuiGraphics g, int mx, int my, int x, int y, int w, String valor, boolean menos,
+                              boolean mas, boolean destacado) {
+        g.fill(x, y, x + w, y + OPC_ALTO, CAMPO_BORDE);
+        g.fill(x + 1, y + 1, x + w - 1, y + OPC_ALTO - 1, CAMPO);
+        g.fill(x + 1, y + 1, x + w - 1, y + 2, CAMPO_LUZ);
+        for (int lado = -1; lado <= 1; lado += 2) {
+            int bx = lado < 0 ? x : x + w - OPC_ALTO;
+            boolean activo = lado < 0 ? menos : mas;
+            boolean encima = activo && dentro(mx, my, bx, y, OPC_ALTO, OPC_ALTO);
+            g.fill(bx + 1, y + 1, bx + OPC_ALTO - 1, y + OPC_ALTO - 1, encima ? CAMPO_ENCIMA : 0xFF2C2C2C);
+            int color = !activo ? 0xFF555555 : encima ? 0xFFFFFFFF : 0xFFB0B0B0;
+            int cx = bx + OPC_ALTO / 2, cy = y + OPC_ALTO / 2;
+            for (int i = 0; i < 4; i++) { // triangulito con la punta hacia el lado
+                int col = cx + lado * (2 - i);
+                g.fill(col, cy - i, col + 1, cy + i + 1, color);
+            }
+        }
+        textoCentrado(g, valor, x, y, w, OPC_ALTO, destacado ? LATON : 0xFFFFFF, false);
+    }
+
+    /** -1 o +1 si el clic cae en uno de los botones de dibujarPasos (y se puede), 0 si no. */
+    private int clicPasos(double mx, double my, int x, int y, int w, boolean menos, boolean mas) {
+        if (menos && dentro(mx, my, x, y, OPC_ALTO, OPC_ALTO))
+            return -1;
+        if (mas && dentro(mx, my, x + w - OPC_ALTO, y, OPC_ALTO, OPC_ALTO))
+            return 1;
+        return 0;
+    }
+
+    /** Desplegable de modelos, debajo de su campo. */
+    private int[] rectMenuEstilo() {
+        int y = filaEstilo(F_MODELO) + OPC_ALTO;
+        return new int[] {guiLeft + EST_X, y, EST_ANCHO, estilosEnLista() * OPCION_ALTO + 2};
+    }
+
+    private void dibujarMenuEstilo(GuiGraphics g, int mx, int my) {
+        int[] r = rectMenuEstilo();
+        caja(g, r[0], r[1], r[2], r[3]);
+        int actual = baja && estilo == Estilos.POSICION_DER ? Estilos.POSICION : estilo;
+        for (int e = 0; e < estilosEnLista(); e++) {
+            int oy = r[1] + 1 + e * OPCION_ALTO;
+            if (dentro(mx, my, r[0] + 1, oy, r[2] - 2, OPCION_ALTO))
+                g.fill(r[0] + 1, oy, r[0] + r[2] - 1, oy + OPCION_ALTO, MENU_ENCIMA);
+            g.drawString(font, Estilos.nombre(baja, e), r[0] + 5, oy + 3, e == actual ? LATON : 0xFFFFFF, false);
+        }
+    }
+
+    private boolean clicMenuEstilo(double mx, double my) {
+        int[] r = rectMenuEstilo();
+        if (dentro(mx, my, r[0], r[1] + 1, r[2], r[3] - 2)) {
+            int e = ((int) my - r[1] - 1) / OPCION_ALTO;
+            if (e >= 0 && e < estilosEnLista() && e != estilo && !(baja && e == Estilos.POSICION && estilo == Estilos.POSICION_DER))
+                cambiarEstilo(e);
+            sonido();
+        }
+        cerrarVentanitas();
+        return true;
+    }
+
     /** El semaforo con el estilo y las texturas escogidas, con las luces de sus colores, girando poco a poco. */
     private void vistaSemaforo(GuiGraphics g, int cx, int cy) {
         SemaforoBlock bloque = baja ? ModBlocks.SEMAFORO_BAJO.get() : ModBlocks.SEMAFORO.get();
         BlockState estado = bloque.defaultBlockState().setValue(SemaforoBlock.ESTILO, estilo)
                 .setValue(SemaforoBlock.FACING, Direction.NORTH).setValue(SemaforoBlock.VISERA, visera);
         if (!baja)
-            estado = estado.setValue(SemaforoBlock.LUCES, Mth.clamp(luces.size(), ConfigSemaforo.MIN_LUCES, ConfigSemaforo.MAX_LUCES));
+            estado = estado.setValue(SemaforoBlock.LUCES, aparte() ? 3 : Mth.clamp(luces.size(), ConfigSemaforo.MIN_LUCES, ConfigSemaforo.MAX_LUCES));
         ModelData datos = ModelData.EMPTY;
-        float escala = baja ? 60 : 37, alto = baja ? 0.5f : 1.1f;
+        float escala = baja ? 80 : 52, alto = baja ? 0.5f : 1.1f;
+        if (!baja) { // centrada en el semaforo: de arriba de la cabeza a lo mas bajo (la cuarta aparte, si va)
+            float e0 = bloque.escalaModelo() / 16, paso = Estilos.ALTO.get(estilo).paso();
+            float arriba = 27.5f * e0;
+            float abajo = (aparte() ? 22.5f + bloque.posicionCuartaAparte(estilo, cuartaAltura)[1] - 5.5f
+                    : 22.5f - paso * (Mth.clamp(luces.size(), 2, 4) - 1) - 5.5f) * e0;
+            alto = (arriba + abajo) / 2;
+            escala = Math.min(58, (PREV_ALTO - 24) / (arriba - abajo));
+        }
         float giro = 200 + (float) Math.sin(Util.getMillis() / 2500.0) * 35;
         PoseStack ms = g.pose();
         ms.pushPose();
@@ -667,9 +905,13 @@ public class VentanaSemaforo extends AbstractSimiScreen {
         ms.scale(e, e, e);
         ms.translate(-0.5, 0, -0.5);
         for (int i = 0; i < luces.size(); i++) {
-            float[] d = bloque.desplazamientoLuz(estilo, i);
+            boolean suelta = aparte() && i == 3;
+            float[] d = suelta ? bloque.posicionCuartaAparte(estilo, cuartaAltura) : bloque.desplazamientoLuz(estilo, i);
             ms.pushPose();
-            ms.translate(d[0] / 16, d[1] / 16, 0);
+            ms.translate(d[0] / 16, d[1] / 16, suelta ? d[2] / 16 : 0);
+            if (suelta)
+                SemaforoRenderer.pintarTintado(ms, vc, Minecraft.getInstance().getModelManager()
+                        .getModel(SemaforoRenderer.modeloCuarta(estilo, visera)), colorCuerpo, colorBorde, LightTexture.FULL_BRIGHT);
             int c = luces.get(i).color;
             SemaforoRenderer.pintarFoco(ms, vc, (c >> 16 & 0xFF) / 255f, (c >> 8 & 0xFF) / 255f, (c & 0xFF) / 255f);
             ms.popPose();
@@ -680,14 +922,6 @@ public class VentanaSemaforo extends AbstractSimiScreen {
 
     private int estilosEnLista() {
         return baja ? Estilos.BAJO_EN_LISTA : Estilos.CUANTOS;
-    }
-
-    private int viserasY() {
-        return guiTop + EST_Y + Estilos.CUANTOS * EST_PASO + 1;
-    }
-
-    private int ladoY() {
-        return guiTop + EST_Y + estilosEnLista() * EST_PASO + 12;
     }
 
     private boolean colorDeSiempre(int k) {
@@ -701,50 +935,63 @@ public class VentanaSemaforo extends AbstractSimiScreen {
         if (baja) { // cada estilo de la baja tiene sus focos: se ponen sus luces
             luces.clear();
             for (ConfigSemaforo.Luz l : Estilos.BAJO.get(e).porDefecto())
-                luces.add(new Luz(l.color(), l.indicacion(), null, false, 0));
+                luces.add(new Luz(l));
         }
     }
 
     private boolean clicEstilo(double mx, double my, int boton) {
         int x = guiLeft + EST_X;
-        if (!baja && dentro(mx, my, x, viserasY(), EST_ANCHO, OPC_ALTO)) {
+        if (dentro(mx, my, x, filaEstilo(F_MODELO), EST_ANCHO, OPC_ALTO)) {
+            cerrarVentanitas();
+            menuEstilo = true;
+            sonido();
+            return true;
+        }
+        int y = filaEstilo(F_VISERAS);
+        if (!baja && dentro(mx, my, x, y, EST_ANCHO, OPC_ALTO)) {
             visera = (visera + (boton == 1 ? 2 : 1)) % 3;
             sonido();
             return true;
         }
         if (baja && (estilo == Estilos.POSICION || estilo == Estilos.POSICION_DER))
             for (int k = 0; k < 2; k++)
-                if (dentro(mx, my, x + k * (EST_ANCHO / 2 + 1), ladoY(), EST_ANCHO / 2 - 1, OPC_ALTO)) {
+                if (dentro(mx, my, x + k * (EST_ANCHO / 2 + 1), y, EST_ANCHO / 2 - 1, OPC_ALTO)) {
                     // mismo semaforo al reves: se conservan las luces
                     estilo = k == 0 ? Estilos.POSICION : Estilos.POSICION_DER;
                     sonido();
                     return true;
                 }
-        for (int e = 0; e < estilosEnLista(); e++)
-            if (dentro(mx, my, x, guiTop + EST_Y + e * EST_PASO, EST_ANCHO, OPC_ALTO)) {
-                if (e != estilo && !(baja && e == Estilos.POSICION && estilo == Estilos.POSICION_DER))
-                    cambiarEstilo(e);
-                sonido();
-                return true;
-            }
-        x = guiLeft + PREV_X;
-        if (dentro(mx, my, x, guiTop + LUZ_Y, PREV_ANCHO, OPC_ALTO)) {
-            daLuz = !daLuz;
-            sonido();
-            return true;
-        }
-        int sy = guiTop + MATERIAL_Y;
+        int sy = filaEstilo(F_COLORES);
         for (int k = 0; k < 2; k++) {
             if (dentro(mx, my, colorX(k), sy, COLOR_ANCHO, CELDA)) {
                 abrirSelector(k == 0 ? SELECTOR_CUERPO : SELECTOR_BORDE);
                 sonido();
                 return true;
             }
-            if (!colorDeSiempre(k) && dentro(mx, my, colorX(k) + COLOR_ANCHO + 2, sy, CELDA, CELDA)) {
+            if (!colorDeSiempre(k) && dentro(mx, my, colorX(k) + COLOR_ANCHO + 1, sy, CELDA, CELDA)) {
                 if (k == 0)
                     colorCuerpo = ConfigSemaforo.COLOR_CUERPO;
                 else
                     colorBorde = ConfigSemaforo.COLOR_BORDE;
+                sonido();
+                return true;
+            }
+        }
+        if (dentro(mx, my, x, filaEstilo(F_DA_LUZ), EST_ANCHO, OPC_ALTO)) {
+            daLuz = !daLuz;
+            sonido();
+            return true;
+        }
+        if (!baja && dentro(mx, my, x, filaEstilo(F_CUARTA), EST_ANCHO, OPC_ALTO)) {
+            cuartaAparte = !cuartaAparte;
+            sonido();
+            return true;
+        }
+        if (hayCuartaAltura()) {
+            int d = clicPasos(mx, my, x, filaEstilo(F_CUARTA_ALTURA), EST_ANCHO,
+                    cuartaAltura > ConfigSemaforo.CUARTA_ALTURA_MIN, cuartaAltura < ConfigSemaforo.CUARTA_ALTURA_MAX);
+            if (d != 0) {
+                cuartaAltura += d;
                 sonido();
                 return true;
             }
@@ -754,15 +1001,21 @@ public class VentanaSemaforo extends AbstractSimiScreen {
 
     private List<Component> ayudaEstilo(int mx, int my) {
         List<Component> lineas = new ArrayList<>();
-        int x = guiLeft + PREV_X, sy = guiTop + MATERIAL_Y;
-        if (dentro(mx, my, x, guiTop + LUZ_Y, PREV_ANCHO, OPC_ALTO)) {
+        int x = guiLeft + EST_X, sy = filaEstilo(F_COLORES);
+        if (dentro(mx, my, x, filaEstilo(F_DA_LUZ), EST_ANCHO, OPC_ALTO)) {
             lineas.add(Component.translatable("bettertrainsignals.ventana.da_luz.info").withStyle(ChatFormatting.GRAY));
+        } else if (!baja && dentro(mx, my, x, filaEstilo(F_CUARTA), EST_ANCHO, OPC_ALTO)) {
+            lineas.add(Component.translatable("bettertrainsignals.ventana.cuarta_aparte.info").withStyle(ChatFormatting.GRAY));
+            if (luces.size() < ConfigSemaforo.MAX_LUCES)
+                lineas.add(Component.translatable("bettertrainsignals.ventana.cuarta_aparte.cuatro").withStyle(ChatFormatting.YELLOW));
+        } else if (hayCuartaAltura() && dentro(mx, my, x, filaEstilo(F_CUARTA_ALTURA), EST_ANCHO, OPC_ALTO)) {
+            lineas.add(Component.translatable("bettertrainsignals.ventana.cuarta_altura.info").withStyle(ChatFormatting.GRAY));
         } else {
             for (int k = 0; k < 2; k++) {
                 if (dentro(mx, my, colorX(k), sy, COLOR_ANCHO, CELDA)) {
                     lineas.add(Component.translatable("bettertrainsignals.ventana.color" + (k + 1)));
                     lineas.add(Component.translatable("bettertrainsignals.ventana.color" + (k + 1) + ".info").withStyle(ChatFormatting.GRAY));
-                } else if (!colorDeSiempre(k) && dentro(mx, my, colorX(k) + COLOR_ANCHO + 2, sy, CELDA, CELDA)) {
+                } else if (!colorDeSiempre(k) && dentro(mx, my, colorX(k) + COLOR_ANCHO + 1, sy, CELDA, CELDA)) {
                     lineas.add(Component.translatable("bettertrainsignals.ventana.color.quitar"));
                 }
             }
@@ -817,7 +1070,7 @@ public class VentanaSemaforo extends AbstractSimiScreen {
     /** La baliza escogida en 3D, girando poco a poco. */
     private void vistaBaliza(GuiGraphics g, int cx, int cy) {
         PoseStack ms = g.pose();
-        float escala = baliza == Baliza.Tipo.NORMAL ? 30 : baliza == Baliza.Tipo.PEQUENA ? 40 : 50;
+        float escala = baliza == Baliza.Tipo.NORMAL ? 38 : baliza == Baliza.Tipo.PEQUENA ? 50 : 62;
         float giro = Util.getMillis() % 16000L / 16000f * 360;
         ms.pushPose();
         ms.translate(cx, cy, 150);
@@ -952,7 +1205,7 @@ public class VentanaSemaforo extends AbstractSimiScreen {
                 }
             }
         } else if (id.equals("discos")) { // un disco con borde blanco por luz, unidos por el mastil
-            for (int i = 0; i < luces.size(); i++) {
+            for (int i = 0; i < enCabeza(); i++) {
                 disco(g, cx, luzY(i), RADIO_LUZ + 7, 0xFFDADADA);
                 disco(g, cx, luzY(i), RADIO_LUZ + 6, PLACA);
             }
@@ -962,17 +1215,20 @@ public class VentanaSemaforo extends AbstractSimiScreen {
             rectC(g, cx, media, arriba, abajo, PLACA);
         }
 
+        if (aparte()) { // la placa octogonal de la cuarta luz, con su borde (en el juego va adelantada)
+            disco(g, cx, luzY(3), RADIO_CUARTA, 0xFFDADADA);
+            disco(g, cx, luzY(3), RADIO_CUARTA - 2, PLACA);
+        }
         for (int i = 0; i < luces.size(); i++) {
             Luz l = luces.get(i);
             int cy = luzY(i);
-            if (i == resaltada || i == menuPaleta || i == menuIndicacion || i == menuOpciones)
+            if (i == resaltada || i == menuPaleta || i == luzDe(menuIndicacion) || i == menuOpciones)
                 disco(g, cx, cy, RADIO_LUZ + 3, 0xFFFFFFFF);
             disco(g, cx, cy, RADIO_LUZ + 2, VISERA);
-            boolean apagada = l.indicacion == Indicacion.SIEMPRE_APAGADA;
+            boolean apagada = l.siempreApagada();
             disco(g, cx, cy, RADIO_LUZ, 0xFF000000 | (apagada ? oscurecer(l.color, 0.3f) : l.color));
-            g.fill(cx - 4, cy - 4, cx - 2, cy - 2, 0x88FFFFFF); // brillo del cristal
-            textoCentrado(g, String.valueOf(i + 1), cx - RADIO_LUZ, cy - RADIO_LUZ, 2 * RADIO_LUZ + 1, 2 * RADIO_LUZ + 1,
-                    0xFFFFFF, true);
+            g.fill(cx - 5, cy - 5, cx - 3, cy - 3, 0x88FFFFFF); // brillo del cristal (sin tocar el numero)
+            numeroCentrado(g, i, cx - RADIO_LUZ, cy - RADIO_LUZ, 2 * RADIO_LUZ + 1, apagada ? oscurecer(l.color, 0.3f) : l.color);
 
             // boton de quitar luz, en diagonal arriba a la izquierda
             if (luces.size() > ConfigSemaforo.MIN_LUCES) {
@@ -1016,14 +1272,13 @@ public class VentanaSemaforo extends AbstractSimiScreen {
         for (int i = 0; i < luces.size(); i++) {
             Luz l = luces.get(i);
             int lx = luzX(i), ly = luzY(i);
-            if (i == resaltada || i == menuPaleta || i == menuIndicacion || i == menuOpciones)
+            if (i == resaltada || i == menuPaleta || i == luzDe(menuIndicacion) || i == menuOpciones)
                 disco(g, lx, ly, RADIO_LUZ + 3, 0xFFFFFFFF);
             disco(g, lx, ly, RADIO_LUZ + 2, VISERA);
-            boolean apagada = l.indicacion == Indicacion.SIEMPRE_APAGADA;
+            boolean apagada = l.siempreApagada();
             disco(g, lx, ly, RADIO_LUZ, 0xFF000000 | (apagada ? oscurecer(l.color, 0.3f) : l.color));
-            g.fill(lx - 4, ly - 4, lx - 2, ly - 2, 0x88FFFFFF);
-            String n = String.valueOf(i + 1);
-            textoCentrado(g, n, lx - RADIO_LUZ, ly - RADIO_LUZ, 2 * RADIO_LUZ + 1, 2 * RADIO_LUZ + 1, 0xFFFFFF, true);
+            g.fill(lx - 5, ly - 5, lx - 3, ly - 3, 0x88FFFFFF);
+            numeroCentrado(g, i, lx - RADIO_LUZ, ly - RADIO_LUZ, 2 * RADIO_LUZ + 1, apagada ? oscurecer(l.color, 0.3f) : l.color);
         }
     }
 
@@ -1043,25 +1298,39 @@ public class VentanaSemaforo extends AbstractSimiScreen {
         dibujarFocosBajos(g, resaltada);
     }
 
+    /**
+     * Columna de la derecha: por cada luz, un recuadro difuminado con su numero (el mismo que lleva la bombilla), su
+     * color, sus opciones y sus funciones de mas a menos prioridad (flechas para subirlas y bajarlas, quitar, y un +
+     * en la ultima para anadir otra). Las de redstone llevan al lado de donde sale la senal (cable o frecuencia de
+     * Create, con sus dos objetos); las de anuncio y redstone, una fila colgando con el semaforo anunciado o el efecto.
+     */
     private void dibujarFilas(GuiGraphics g, int mx, int my) {
         avisoBajoRaton = -1;
+        avisoLuzBajoRaton = -1;
         if (!enZona(my)) {
             mx = -1000;
             my = -1000;
         }
-        g.enableScissor(guiLeft + FILA_X - 2, zonaArriba(), guiLeft + ANCHO - 4, zonaAbajo());
+        g.enableScissor(guiLeft + TARJETA_X - 1, zonaArriba(), guiLeft + ANCHO - 10, zonaAbajo());
         for (int i = 0; i < luces.size(); i++) {
             Luz l = luces.get(i);
             int y = filaY(i), bx = guiLeft + FILA_X;
 
+            // recuadro difuminado de la luz
+            int tx0 = guiLeft + TARJETA_X, tx1 = guiLeft + TARJETA_FIN, ty0 = y - 2, ty1 = y + altoLuz(i) + 2;
+            boolean sobreTarjeta = i == resaltadaActual;
+            g.fill(tx0, ty0, tx1, ty1, sobreTarjeta ? 0x2CFFFFFF : 0x16FFFFFF);
+            g.fill(tx0, ty0, tx1, ty0 + 1, 0x22FFFFFF);
+            g.fill(tx0, ty1 - 1, tx1, ty1, 0x22000000);
             // boton de la paleta (con el color de la luz dentro)
             boolean encima = dentro(mx, my, bx, y, BOTON, BOTON) || menuPaleta == i;
             int by = y + (DESPL_ALTO - 18) / 2; // botones de 18 px centrados en la fila
             (encima ? AllGuiTextures.BUTTON_HOVER : AllGuiTextures.BUTTON).render(g, bx + 1, by);
-            g.fill(bx + 4, by + 3, bx + 16, by + 15, CAMPO_BORDE);
-            g.fill(bx + 5, by + 4, bx + 15, by + 14, 0xFF000000 | l.color);
-            // el numero de la luz, a la izquierda del color, con margen
-            textoCentrado(g, String.valueOf(i + 1), bx - 11, y, 9, DESPL_ALTO, 0x9A9A9A, false);
+            // cuadro de 13 x 13 (11 x 11 de color): el numero (5 x 7) queda centrado al pixel
+            g.fill(bx + 3, by + 2, bx + 16, by + 15, CAMPO_BORDE);
+            g.fill(bx + 4, by + 3, bx + 15, by + 14, 0xFF000000 | l.color);
+            // su numero (el de la bombilla del dibujo) dentro del color
+            numeroCentrado(g, i, bx + 4, by + 3, 11, l.color);
 
             // opciones de la luz (parpadeo y retardo)
             int ox = guiLeft + OPCIONES_X;
@@ -1069,39 +1338,17 @@ public class VentanaSemaforo extends AbstractSimiScreen {
             (sobreOpciones ? AllGuiTextures.BUTTON_HOVER : AllGuiTextures.BUTTON).render(g, ox, by);
             iconoOpciones(g, ox + 9, by + 9, l);
 
-            // desplegable de la indicacion
-            campo(g, guiLeft + DESPL_X, y, DESPL_ANCHO, DESPL_ALTO, l.indicacion.nombre(),
-                    dentro(mx, my, guiLeft + DESPL_X, y, DESPL_ANCHO, DESPL_ALTO) || menuIndicacion == i);
-
-            int px = guiLeft + DESPL_X + DESPL_ANCHO + 2;
-            ResourceLocation escena = PonderSemaforos.escenaDe(l.indicacion);
-            if (escena != null) // interrogante: mantener W abre su escena de Ponder
-                pregunta(g, mx, my, px, y + 4, escena, l.indicacion.nombre());
-            if (!l.colgante())
-                continue;
-
-            // fila colgando de su luz: el semaforo anunciado o, en las de Redstone, que hace la redstone
-            int ey = enlaceY(i), xLinea = guiLeft + FILA_X + 10;
-            g.fill(xLinea, y + BOTON, xLinea + 1, ey + DESPL_ALTO / 2 + 1, 0xFF9A9A9A);
-            g.fill(xLinea, ey + DESPL_ALTO / 2, guiLeft + DESPL_X, ey + DESPL_ALTO / 2 + 1, 0xFF9A9A9A);
-            if (l.indicacion == Indicacion.REDSTONE) {
-                campo(g, guiLeft + DESPL_X, ey, DESPL_ANCHO, DESPL_ALTO, Component.translatable("bettertrainsignals.ventana.efecto",
-                        Component.translatable("bettertrainsignals.ventana.efecto." + l.efecto)),
-                        dentro(mx, my, guiLeft + DESPL_X, ey, DESPL_ANCHO, DESPL_ALTO) || menuEfecto == i);
-                continue;
-            }
-            campo(g, guiLeft + DESPL_X, ey, DESPL_ANCHO, DESPL_ALTO,
-                    Component.translatable("bettertrainsignals.ventana.anuncia", textoEnlace(l.enlace)),
-                    dentro(mx, my, guiLeft + DESPL_X, ey, DESPL_ANCHO, DESPL_ALTO) || menuEnlace == i);
-            if (aviso(l) != null) { // exclamacion roja: el enlace no tiene sentido
-                int ay = ey + 4;
-                boolean sobre = dentro(mx, my, px, ay, 12, 12);
+            // combinacion de funciones que no tiene sentido: triangulo amarillo debajo del color
+            if (l.funcs.size() > 1 && !ConfigSemaforo.avisos(l.aConfig()).isEmpty()) {
+                int ax = bx + 4, ay = y + HUECO + 1;
+                boolean sobre = dentro(mx, my, ax, ay, 13, 12);
                 if (sobre)
-                    avisoBajoRaton = i;
-                g.fill(px, ay, px + 12, ay + 12, CAMPO_BORDE);
-                g.fill(px + 1, ay + 1, px + 11, ay + 11, sobre ? 0xFFE0504A : ROJO_AVISO);
-                textoCentrado(g, "!", px, ay, 12, 12, 0xFFFFFF, false);
+                    avisoLuzBajoRaton = i;
+                triangulo(g, ax, ay, sobre ? 0xFFFFD070 : AMARILLO_AVISO);
             }
+
+            for (int k = 0; k < l.funcs.size(); k++)
+                dibujarFuncion(g, mx, my, i, k);
         }
         g.disableScissor();
 
@@ -1114,6 +1361,104 @@ public class VentanaSemaforo extends AbstractSimiScreen {
             g.fill(x, arriba, x + 3, arriba + alto, 0xFF202020);
             g.fill(x, py, x + 3, py + tam, 0xFF9A9A9A);
         }
+    }
+
+    /** Una funcion de la luz i: prioridad, desplegable, fuente y huecos (redstone), ?, quitar, anadir y su colgante. */
+    private void dibujarFuncion(GuiGraphics g, int mx, int my, int i, int k) {
+        Luz l = luces.get(i);
+        Func f = l.funcs.get(k);
+        int fy = funcY(i, k), cod = codigo(i, k), n = l.funcs.size();
+
+        if (n > 1) { // flechas de prioridad: arriba la que manda
+            flechaPrioridad(g, guiLeft + PRIO_X, fy + 1, true, k > 0, dentro(mx, my, guiLeft + PRIO_X, fy + 1, 9, 10));
+            flechaPrioridad(g, guiLeft + PRIO_X, fy + 11, false, k < n - 1, dentro(mx, my, guiLeft + PRIO_X, fy + 11, 9, 10));
+        }
+
+        int ancho = anchoDespl(f);
+        campo(g, guiLeft + DESPL_X, fy, ancho, DESPL_ALTO, f.indicacion.nombre(),
+                dentro(mx, my, guiLeft + DESPL_X, fy, ancho, DESPL_ALTO) || menuIndicacion == cod);
+
+        if (f.redstone()) {
+            int fx = fuenteX(f), sy = fy + 2;
+            (dentro(mx, my, fx, sy, 18, 18) ? AllGuiTextures.BUTTON_HOVER : AllGuiTextures.BUTTON).render(g, fx, sy);
+            g.renderItem(f.frecuencia ? new ItemStack(com.simibubi.create.AllBlocks.REDSTONE_LINK.get())
+                    : new ItemStack(net.minecraft.world.item.Items.REDSTONE), fx + 1, sy + 1);
+            if (f.frecuencia)
+                for (int h = 0; h < 2; h++) {
+                    int hx = huecoX(f, h);
+                    boolean sobre = dentro(mx, my, hx, sy, 18, 18) || menuObjetos == cod && huecoObjetos == h;
+                    g.fill(hx, sy, hx + 18, sy + 18, h == 0 ? HUECO_ROJO : HUECO_AZUL);
+                    g.fill(hx + 1, sy + 1, hx + 17, sy + 17, sobre ? 0xFF8B8B8B : 0xFF6E6E6E);
+                    ResourceLocation obj = f.frec(h);
+                    if (obj != null)
+                        g.renderItem(new ItemStack(BuiltInRegistries.ITEM.get(obj)), hx + 1, sy + 1);
+                }
+        }
+
+        ResourceLocation escena = PonderSemaforos.escenaDe(f.indicacion);
+        if (escena != null) // interrogante: mantener W abre su escena de Ponder
+            pregunta(g, mx, my, guiLeft + PREG_X, fy + 5, escena, f.indicacion.nombre());
+        if (n > 1) // quitar esta funcion
+            botonPequeno(g, guiLeft + QUITAR_X, fy + 5, false, dentro(mx, my, guiLeft + QUITAR_X, fy + 5, 12, 12));
+        if (k == n - 1 && n < MAXF) // anadir otra (con menos prioridad), sin ocupar otra fila
+            botonPequeno(g, guiLeft + ANADIR_X, fy + 5, true, dentro(mx, my, guiLeft + ANADIR_X, fy + 5, 12, 12));
+
+        if (!f.colgante())
+            return;
+        // fila colgando de la funcion: el semaforo anunciado o, en las de Redstone, que hace la redstone
+        int ey = colganteY(i, k), xLinea = guiLeft + DESPL_X + 3;
+        g.fill(xLinea, fy + DESPL_ALTO, xLinea + 1, ey + DESPL_ALTO / 2 + 1, 0xFF9A9A9A);
+        g.fill(xLinea, ey + DESPL_ALTO / 2, guiLeft + COLGANTE_X, ey + DESPL_ALTO / 2 + 1, 0xFF9A9A9A);
+        boolean sobreColgante = dentro(mx, my, guiLeft + COLGANTE_X, ey, COLGANTE_ANCHO, DESPL_ALTO);
+        if (f.redstone()) {
+            campo(g, guiLeft + COLGANTE_X, ey, COLGANTE_ANCHO, DESPL_ALTO, Component.translatable("bettertrainsignals.ventana.efecto",
+                    Component.translatable("bettertrainsignals.ventana.efecto." + f.efecto)), sobreColgante || menuEfecto == cod);
+            return;
+        }
+        campo(g, guiLeft + COLGANTE_X, ey, COLGANTE_ANCHO, DESPL_ALTO,
+                Component.translatable("bettertrainsignals.ventana.anuncia", textoEnlace(f)), sobreColgante || menuEnlace == cod);
+        if (aviso(f) != null) { // exclamacion roja: el enlace no tiene sentido
+            int px = guiLeft + PREG_X, ay = ey + 5;
+            boolean sobre = dentro(mx, my, px, ay, 12, 12);
+            if (sobre)
+                avisoBajoRaton = cod;
+            g.fill(px, ay, px + 12, ay + 12, CAMPO_BORDE);
+            g.fill(px + 1, ay + 1, px + 11, ay + 11, sobre ? 0xFFE0504A : ROJO_AVISO);
+            textoCentrado(g, "!", px, ay, 12, 12, 0xFFFFFF, false);
+        }
+    }
+
+    /** Flecha de prioridad (9 x 10): hacia arriba sube la funcion, hacia abajo la baja. */
+    private static void flechaPrioridad(GuiGraphics g, int x, int y, boolean arriba, boolean activa, boolean encima) {
+        int color = !activa ? 0xFF4A4A4A : encima ? 0xFFFFFFFF : 0xFFB0B0B0;
+        if (activa && encima)
+            g.fill(x, y, x + 9, y + 10, 0x40FFFFFF);
+        for (int f = 0; f < 3; f++) { // triangulo de 5 de base y 3 de alto
+            int yy = arriba ? y + 4 + f : y + 6 - f;
+            g.fill(x + 2 + (2 - f), yy, x + 7 - (2 - f), yy + 1, color);
+        }
+    }
+
+    /** Boton de 12 x 12: + verde (anadir) o x roja (quitar). */
+    private static void botonPequeno(GuiGraphics g, int x, int y, boolean anadir, boolean encima) {
+        g.fill(x, y, x + 12, y + 12, CAMPO_BORDE);
+        g.fill(x + 1, y + 1, x + 11, y + 11, encima ? (anadir ? 0xFF3E8E41 : 0xFFB33A3A) : 0xFF6B6B6B);
+        if (anadir) {
+            g.fill(x + 3, y + 5, x + 9, y + 7, 0xFFFFFFFF);
+            g.fill(x + 5, y + 3, x + 7, y + 9, 0xFFFFFFFF);
+        } else {
+            cruz(g, x + 3, y + 3, 6, 0xFFFFFFFF);
+        }
+    }
+
+    /** Triangulo de aviso (13 x 12) con una exclamacion. */
+    private static void triangulo(GuiGraphics g, int x, int y, int color) {
+        for (int f = 0; f < 11; f++) {
+            int media = f / 2;
+            g.fill(x + 6 - media, y + f, x + 7 + media, y + f + 1, color);
+        }
+        g.fill(x + 6, y + 3, x + 7, y + 7, 0xFF202020);
+        g.fill(x + 6, y + 8, x + 7, y + 9, 0xFF202020);
     }
 
     /** Interrogante de laton; con el raton encima, mantener W abre la escena de Ponder. */
@@ -1163,17 +1508,24 @@ public class VentanaSemaforo extends AbstractSimiScreen {
      * Si el enlace de una luz de anuncio no tiene sentido: {motivo, solucion}. Null si esta bien o no se sabe
      * (semaforo descargado o sin semaforo delante).
      */
-    private Component[] aviso(Luz l) {
+    private Component[] aviso(Func l) {
         if (!l.anuncio())
             return null;
-        int info = l.enlace == null ? autoInfo : 0;
-        if (l.enlace != null)
+        BlockPos destino = l.enlace != null ? l.enlace : autoDe(l);
+        int info = 0;
+        if (destino != null && destino.equals(autoPos)) {
+            info = autoInfo;
+        } else if (destino != null) {
+            info = AbrirVentana.CONOCIDO | AbrirVentana.CON_OCUPADA | AbrirVentana.SENAL_CREATE; // si no es un semaforo
             for (AbrirVentana.Candidato c : candidatos)
-                if (c.pos().equals(l.enlace))
+                if (c.pos().equals(destino))
                     info = c.info();
+            if (l.enlace != null && (info & AbrirVentana.SENAL_CREATE) != 0)
+                info = 0; // enlace a mano que ya no esta: lo dice el propio texto
+        }
         if ((info & AbrirVentana.CONOCIDO) == 0)
             return null;
-        Component otro = l.enlace == null ? nombreDe(autoPos, autoNombre) : textoEnlace(l.enlace);
+        Component otro = l.enlace == null ? nombreAuto(destino) : textoEnlace(l);
         String base = "bettertrainsignals.aviso.";
         if (l.indicacion == Indicacion.ANUNCIO_PRECAUCION && (info & AbrirVentana.CON_ANUNCIO) == 0) {
             String caso = (info & AbrirVentana.SENAL_CREATE) != 0 ? "precaucion_create" : "precaucion_sin_anuncio";
@@ -1202,11 +1554,27 @@ public class VentanaSemaforo extends AbstractSimiScreen {
             g.fill(ax + i, ay + i, ax + 5 - i, ay + i + 1, encima ? 0xFFFFFFFF : 0xFFB0B0B0);
     }
 
-    private Component textoEnlace(BlockPos enlace) {
+    /** Senal del automatico de la funcion: la que quedo fija o, si aun no hay, la que se escogeria ahora. */
+    private BlockPos autoDe(Func f) {
+        return f.autoFijo != null ? f.autoFijo : autoPos;
+    }
+
+    private Component nombreAuto(BlockPos p) {
+        if (p.equals(autoPos))
+            return nombreDe(autoPos, autoNombre);
+        for (AbrirVentana.Candidato c : candidatos)
+            if (c.pos().equals(p))
+                return Component.literal(c.nombre());
+        return nombreDe(p, null); // senal normal de Create
+    }
+
+    private Component textoEnlace(Func f) {
+        BlockPos enlace = f.enlace;
         if (enlace == null) {
-            if (autoPos == null)
+            BlockPos auto = autoDe(f);
+            if (auto == null)
                 return Component.translatable("bettertrainsignals.ventana.automatico_ninguno");
-            return Component.translatable("bettertrainsignals.ventana.automatico", nombreDe(autoPos, autoNombre));
+            return Component.translatable("bettertrainsignals.ventana.automatico", nombreAuto(auto));
         }
         for (AbrirVentana.Candidato c : candidatos)
             if (c.pos().equals(enlace))
@@ -1272,6 +1640,10 @@ public class VentanaSemaforo extends AbstractSimiScreen {
             dibujarOpciones(g, mx, my);
         if (menuEfecto >= 0)
             dibujarMenuEfecto(g, mx, my);
+        if (menuObjetos >= 0)
+            dibujarMenuObjetos(g, mx, my, pt);
+        if (menuEstilo)
+            dibujarMenuEstilo(g, mx, my);
         if (selectorPara >= 0)
             dibujarSelector(g, mx, my);
         g.pose().popPose();
@@ -1279,6 +1651,22 @@ public class VentanaSemaforo extends AbstractSimiScreen {
         if (hayVentanita()) {
             if (menuOpciones >= 0 && preguntaBajoRaton != null)
                 g.renderComponentTooltip(font, ayudaPonder(), mx, my);
+            if (menuObjetos >= 0) { // nombre del objeto bajo el raton
+                int[] r = rectObjetos();
+                int x0 = r[0] + 3, y0 = r[1] + 18;
+                if (mx >= x0 && my >= y0 && mx < x0 + OBJ_COLUMNAS * CELDA && my < y0 + OBJ_FILAS * CELDA) {
+                    int idx = (mx - x0) / CELDA + ((my - y0) / CELDA + desplazObjetos) * OBJ_COLUMNAS;
+                    List<ItemStack> lista = objetosFiltrados();
+                    if (idx < lista.size()) { // por delante de los objetos del selector (que van a z 300 + 150)
+                        g.pose().pushPose();
+                        g.pose().translate(0, 0, 400);
+                        g.renderTooltip(font, lista.get(idx) == null
+                                ? Component.translatable("bettertrainsignals.ventana.frecuencia.vaciar")
+                                : lista.get(idx).getHoverName(), mx, my);
+                        g.pose().popPose();
+                    }
+                }
+            }
             return;
         }
         super.renderWindowForeground(g, mx, my, pt);
@@ -1315,8 +1703,15 @@ public class VentanaSemaforo extends AbstractSimiScreen {
             }
             return lineas;
         }
-        if (avisoBajoRaton >= 0 && avisoBajoRaton < luces.size()) {
-            Component[] a = aviso(luces.get(avisoBajoRaton));
+        if (avisoLuzBajoRaton >= 0 && avisoLuzBajoRaton < luces.size()) {
+            lineas.add(Component.translatable("bettertrainsignals.aviso.funciones.titulo").withStyle(ChatFormatting.GOLD));
+            for (Component a : ConfigSemaforo.avisos(luces.get(avisoLuzBajoRaton).aConfig()))
+                lineas.add(Component.literal("- ").append(a));
+            lineas.add(Component.translatable("bettertrainsignals.aviso.funciones.igual").withStyle(ChatFormatting.GRAY));
+            return lineas;
+        }
+        if (avisoBajoRaton >= 0 && luzDe(avisoBajoRaton) < luces.size()) {
+            Component[] a = aviso(func(avisoBajoRaton));
             if (a != null) {
                 lineas.add(Component.translatable("bettertrainsignals.aviso.titulo").withStyle(ChatFormatting.RED));
                 lineas.add(a[0]);
@@ -1330,20 +1725,68 @@ public class VentanaSemaforo extends AbstractSimiScreen {
             int cx = luzX(i), cy = luzY(i);
             if (!baja && luces.size() > ConfigSemaforo.MIN_LUCES && dentro(mx, my, cx - 21, cy - 15, 9, 9))
                 lineas.add(Component.translatable("bettertrainsignals.ventana.quitar_luz"));
-            else if (enZona(my) && dentro(mx, my, guiLeft + FILA_X, filaY(i), BOTON, BOTON) || dentroLuz(mx, my, i))
-                lineas.add(Component.translatable("bettertrainsignals.ventana.color"));
-            else if (enZona(my) && dentro(mx, my, guiLeft + OPCIONES_X, filaY(i), 18, BOTON)) {
+            else if (enZona(my) && dentro(mx, my, guiLeft + FILA_X, filaY(i), BOTON, BOTON) || dentroLuz(mx, my, i)) {
+                lineas.add(Component.translatable("bettertrainsignals.ventana.luz_id", i + 1));
+                lineas.add(Component.translatable("bettertrainsignals.ventana.color").withStyle(ChatFormatting.GRAY));
+            } else if (enZona(my) && dentro(mx, my, guiLeft + OPCIONES_X, filaY(i), 18, BOTON)) {
                 Luz l = luces.get(i);
                 lineas.add(Component.translatable("bettertrainsignals.ventana.opciones"));
                 lineas.add(Component.translatable("bettertrainsignals.ventana.parpadeo." + (l.parpadea ? "si" : "no"))
                         .withStyle(ChatFormatting.GRAY));
                 lineas.add(Component.translatable("bettertrainsignals.ventana.retardo.valor", l.retardo)
                         .withStyle(ChatFormatting.GRAY));
+            } else if (enZona(my)) {
+                ayudaFunciones(lineas, mx, my, i);
             }
         }
         if (!baja && luces.size() < ConfigSemaforo.MAX_LUCES && dentro(mx, my, luzX(0) - 7, placaAbajo() + 4, 14, 14))
             lineas.add(Component.translatable("bettertrainsignals.ventana.anadir_luz"));
         return lineas;
+    }
+
+    /** Ayuda de los botones de las funciones de la luz i (prioridad, fuente, huecos, quitar y anadir). */
+    private void ayudaFunciones(List<Component> lineas, int mx, int my, int i) {
+        Luz l = luces.get(i);
+        int n = l.funcs.size();
+        for (int k = 0; k < n; k++) {
+            Func f = l.funcs.get(k);
+            int fy = funcY(i, k);
+            if (n > 1 && dentro(mx, my, guiLeft + PRIO_X, fy + 1, 9, 20)) {
+                boolean subir = my < fy + 11;
+                if (subir ? k == 0 : k == n - 1)
+                    lineas.add(Component.translatable("bettertrainsignals.ventana.prioridad", k + 1, n));
+                else
+                    lineas.add(Component.translatable(subir ? "bettertrainsignals.ventana.prioridad.subir"
+                            : "bettertrainsignals.ventana.prioridad.bajar"));
+                lineas.add(Component.translatable("bettertrainsignals.ventana.prioridad.info").withStyle(ChatFormatting.GRAY));
+                return;
+            }
+            if (f.redstone() && dentro(mx, my, fuenteX(f), fy + 2, 18, 18)) {
+                lineas.add(Component.translatable(f.frecuencia ? "bettertrainsignals.ventana.fuente.frecuencia"
+                        : "bettertrainsignals.ventana.fuente.cable"));
+                lineas.add(Component.translatable("bettertrainsignals.ventana.fuente.info").withStyle(ChatFormatting.GRAY));
+                return;
+            }
+            if (f.redstone() && f.frecuencia)
+                for (int h = 0; h < 2; h++)
+                    if (dentro(mx, my, huecoX(f, h), fy + 2, 18, 18)) {
+                        ResourceLocation obj = f.frec(h);
+                        lineas.add(Component.translatable("bettertrainsignals.ventana.frecuencia.hueco", h + 1,
+                                obj == null ? Component.translatable("bettertrainsignals.ventana.frecuencia.vacio")
+                                        : new ItemStack(BuiltInRegistries.ITEM.get(obj)).getHoverName()));
+                        lineas.add(Component.translatable("bettertrainsignals.ventana.frecuencia.info").withStyle(ChatFormatting.GRAY));
+                        return;
+                    }
+            if (n > 1 && dentro(mx, my, guiLeft + QUITAR_X, fy + 5, 12, 12)) {
+                lineas.add(Component.translatable("bettertrainsignals.ventana.quitar_funcion"));
+                return;
+            }
+            if (k == n - 1 && n < MAXF && dentro(mx, my, guiLeft + ANADIR_X, fy + 5, 12, 12)) {
+                lineas.add(Component.translatable("bettertrainsignals.ventana.anadir_funcion"));
+                lineas.add(Component.translatable("bettertrainsignals.ventana.anadir_funcion.info").withStyle(ChatFormatting.GRAY));
+                return;
+            }
+        }
     }
 
     private List<Component> ayudaPonder() {
@@ -1383,22 +1826,22 @@ public class VentanaSemaforo extends AbstractSimiScreen {
         for (Indicacion ind : Indicacion.values())
             w = Math.max(w, font.width(ind.nombre()) + 12);
         int x = Math.min(guiLeft + DESPL_X, guiLeft + ANCHO - 4 - w);
-        return new int[] {x, ySegunHueco(filaY(menuIndicacion), DESPL_ALTO, h), w, h};
+        return new int[] {x, ySegunHueco(funcY(luzDe(menuIndicacion), menuIndicacion % MAXF), DESPL_ALTO, h), w, h};
     }
 
     private int[] rectMenuEfecto() {
-        int h = 3 * OPCION_ALTO + 2, w = DESPL_ANCHO;
-        for (int k = 0; k < 3; k++)
+        int h = ConfigSemaforo.EFECTOS * OPCION_ALTO + 2, w = COLGANTE_ANCHO;
+        for (int k = 0; k < ConfigSemaforo.EFECTOS; k++)
             w = Math.max(w, font.width(Component.translatable("bettertrainsignals.ventana.efecto." + k)) + 12);
-        int x = Math.min(guiLeft + DESPL_X, guiLeft + ANCHO - 4 - w);
-        return new int[] {x, ySegunHueco(enlaceY(menuEfecto), DESPL_ALTO, h), w, h};
+        int x = Math.min(guiLeft + COLGANTE_X, guiLeft + ANCHO - 4 - w);
+        return new int[] {x, ySegunHueco(colganteY(luzDe(menuEfecto), menuEfecto % MAXF), DESPL_ALTO, h), w, h};
     }
 
     private void dibujarMenuEfecto(GuiGraphics g, int mx, int my) {
         int[] r = rectMenuEfecto();
         caja(g, r[0], r[1], r[2], r[3]);
-        int actual = luces.get(menuEfecto).efecto;
-        for (int k = 0; k < 3; k++) {
+        int actual = func(menuEfecto).efecto;
+        for (int k = 0; k < ConfigSemaforo.EFECTOS; k++) {
             int oy = r[1] + 1 + k * OPCION_ALTO;
             if (dentro(mx, my, r[0] + 1, oy, r[2] - 2, OPCION_ALTO))
                 g.fill(r[0] + 1, oy, r[0] + r[2] - 1, oy + OPCION_ALTO, MENU_ENCIMA);
@@ -1410,7 +1853,7 @@ public class VentanaSemaforo extends AbstractSimiScreen {
     private void dibujarMenuIndicacion(GuiGraphics g, int mx, int my) {
         int[] r = rectMenuIndicacion();
         caja(g, r[0], r[1], r[2], r[3]);
-        Indicacion actual = luces.get(menuIndicacion).indicacion;
+        Indicacion actual = func(menuIndicacion).indicacion;
         for (Indicacion ind : Indicacion.values()) {
             int oy = r[1] + 1 + ind.ordinal() * OPCION_ALTO;
             if (dentro(mx, my, r[0] + 1, oy, r[2] - 2, OPCION_ALTO))
@@ -1430,13 +1873,13 @@ public class VentanaSemaforo extends AbstractSimiScreen {
 
     private int[] rectMenuEnlace() {
         int h = 18 + ENLACE_FILAS * ENLACE_FILA_ALTO + 3;
-        int x = Math.min(guiLeft + DESPL_X, guiLeft + ANCHO - 4 - ENLACE_ANCHO);
-        return new int[] {x, ySegunHueco(enlaceY(menuEnlace), DESPL_ALTO, h), ENLACE_ANCHO, h};
+        int x = Math.min(guiLeft + COLGANTE_X, guiLeft + ANCHO - 4 - ENLACE_ANCHO);
+        return new int[] {x, ySegunHueco(colganteY(luzDe(menuEnlace), menuEnlace % MAXF), DESPL_ALTO, h), ENLACE_ANCHO, h};
     }
 
-    private void abrirMenuEnlace(int luz) {
+    private void abrirMenuEnlace(int codigo) {
         cerrarVentanitas();
-        menuEnlace = luz;
+        menuEnlace = codigo;
         desplazEnlace = 0;
         int[] r = rectMenuEnlace();
         buscador = new EditBox(font, r[0] + 4, r[1] + 4, r[2] - 8, 11, Component.empty());
@@ -1462,11 +1905,11 @@ public class VentanaSemaforo extends AbstractSimiScreen {
             Component texto;
             String coords = "";
             if (idx == 0) {
-                elegido = luces.get(menuEnlace).enlace == null;
+                elegido = func(menuEnlace).enlace == null;
                 texto = Component.translatable("bettertrainsignals.ventana.automatico_opcion").withStyle(ChatFormatting.ITALIC);
             } else {
                 AbrirVentana.Candidato c = lista.get(idx - 1);
-                elegido = c.pos().equals(luces.get(menuEnlace).enlace);
+                elegido = c.pos().equals(func(menuEnlace).enlace);
                 texto = Component.literal(c.nombre());
                 coords = c.pos().getX() + " " + c.pos().getY() + " " + c.pos().getZ();
             }
@@ -1488,6 +1931,130 @@ public class VentanaSemaforo extends AbstractSimiScreen {
             int py = r[1] + 18 + (alto - tam) * desplazEnlace / (total - ENLACE_FILAS);
             g.fill(r[0] + r[2] - 3, py, r[0] + r[2] - 1, py + tam, 0xFF8A8A8A);
         }
+    }
+
+    // ------------------------------------------------------------------------------------------ objetos (frecuencia)
+
+    private int[] rectObjetos() {
+        int w = OBJ_COLUMNAS * CELDA + 6, h = 18 + OBJ_FILAS * CELDA + 4;
+        Func f = func(menuObjetos);
+        int x = Math.max(guiLeft + 4, Math.min(huecoX(f, huecoObjetos) - 2, guiLeft + ANCHO - 4 - w));
+        return new int[] {x, ySegunHueco(funcY(luzDe(menuObjetos), menuObjetos % MAXF) + 2, 18, h), w, h};
+    }
+
+    private void abrirMenuObjetos(int codigo, int hueco) {
+        cerrarVentanitas();
+        menuObjetos = codigo;
+        huecoObjetos = hueco;
+        desplazObjetos = 0;
+        int[] r = rectObjetos();
+        buscadorObjetos = new EditBox(font, r[0] + 4, r[1] + 4, r[2] - 8, 11, Component.empty());
+        buscadorObjetos.setHint(Component.translatable("bettertrainsignals.ventana.buscar_objeto").withStyle(ChatFormatting.DARK_GRAY));
+        buscadorObjetos.setMaxLength(32);
+        buscadorObjetos.setResponder(s -> desplazObjetos = 0);
+        buscadorObjetos.setFocused(true);
+    }
+
+    /**
+     * Sin buscar: los objetos del inventario del jugador (cada uno una vez). Buscando: todos los objetos del juego
+     * cuyo nombre o id contiene el texto. La primera celda (null) deja el hueco vacio.
+     */
+    private List<ItemStack> objetosFiltrados() {
+        String q = buscadorObjetos == null ? "" : buscadorObjetos.getValue().toLowerCase(Locale.ROOT).strip();
+        List<ItemStack> lista = new ArrayList<>();
+        lista.add(null);
+        java.util.Set<net.minecraft.world.item.Item> vistos = new java.util.HashSet<>();
+        if (q.isEmpty()) {
+            var jugador = Minecraft.getInstance().player;
+            if (jugador != null)
+                for (ItemStack st : jugador.getInventory().items)
+                    if (!st.isEmpty() && vistos.add(st.getItem()))
+                        lista.add(new ItemStack(st.getItem()));
+            return lista;
+        }
+        for (net.minecraft.world.item.Item item : BuiltInRegistries.ITEM) {
+            if (item == net.minecraft.world.item.Items.AIR)
+                continue;
+            ItemStack st = new ItemStack(item);
+            if (st.getHoverName().getString().toLowerCase(Locale.ROOT).contains(q)
+                    || BuiltInRegistries.ITEM.getKey(item).toString().contains(q)) {
+                lista.add(st);
+                if (lista.size() > 400)
+                    break;
+            }
+        }
+        return lista;
+    }
+
+    private void dibujarMenuObjetos(GuiGraphics g, int mx, int my, float pt) {
+        int[] r = rectObjetos();
+        caja(g, r[0], r[1], r[2], r[3]);
+        buscadorObjetos.render(g, mx, my, pt);
+        List<ItemStack> lista = objetosFiltrados();
+        int filas = (lista.size() + OBJ_COLUMNAS - 1) / OBJ_COLUMNAS;
+        desplazObjetos = Mth.clamp(desplazObjetos, 0, Math.max(0, filas - OBJ_FILAS));
+        ResourceLocation actual = func(menuObjetos).frec(huecoObjetos);
+        int x0 = r[0] + 3, y0 = r[1] + 18;
+        for (int c = 0; c < OBJ_FILAS * OBJ_COLUMNAS; c++) {
+            int idx = c + desplazObjetos * OBJ_COLUMNAS;
+            if (idx >= lista.size())
+                break;
+            int x = x0 + (c % OBJ_COLUMNAS) * CELDA, y = y0 + (c / OBJ_COLUMNAS) * CELDA;
+            ItemStack st = lista.get(idx);
+            boolean elegido = st == null ? actual == null : BuiltInRegistries.ITEM.getKey(st.getItem()).equals(actual);
+            boolean encima = dentro(mx, my, x, y, CELDA, CELDA);
+            g.fill(x, y, x + CELDA, y + CELDA, elegido ? LATON : encima ? 0xFFFFFFFF : CAMPO_BORDE);
+            g.fill(x + 1, y + 1, x + CELDA - 1, y + CELDA - 1, encima ? CAMPO_ENCIMA : CAMPO);
+            if (st == null)
+                cruz(g, x + 5, y + 5, 8, 0xFF9A9A9A);
+            else
+                g.renderItem(st, x + 1, y + 1);
+        }
+        if (lista.size() == 1) { // inventario vacio o nada encontrado
+            List<FormattedCharSequence> lineas = font.split(Component.translatable(buscadorObjetos.getValue().isBlank()
+                    ? "bettertrainsignals.ventana.objetos.inventario_vacio" : "bettertrainsignals.ventana.objetos.sin_resultados"), r[2] - 30);
+            for (int k = 0; k < lineas.size() && k < 3; k++)
+                g.drawString(font, lineas.get(k), x0 + CELDA + 4, y0 + 2 + k * 10, 0x9A9A9A, false);
+        }
+        if (filas > OBJ_FILAS) { // barrita de desplazamiento
+            int alto = OBJ_FILAS * CELDA, tam = Math.max(6, alto * OBJ_FILAS / filas);
+            int py = y0 + (alto - tam) * desplazObjetos / (filas - OBJ_FILAS);
+            g.fill(r[0] + r[2] - 3, py, r[0] + r[2] - 1, py + tam, 0xFF8A8A8A);
+        }
+    }
+
+    /** Clic en el selector de objetos: el buscador, o una celda (la primera vacia el hueco). Fuera, lo cierra. */
+    private boolean clicObjetos(double mx, double my, int boton) {
+        int[] r = rectObjetos();
+        if (!dentro(mx, my, r[0], r[1], r[2], r[3])) {
+            cerrarVentanitas();
+            return true;
+        }
+        if (dentro(mx, my, buscadorObjetos.getX(), buscadorObjetos.getY(), buscadorObjetos.getWidth(), buscadorObjetos.getHeight())) {
+            buscadorObjetos.mouseClicked(mx, my, boton);
+            buscadorObjetos.setFocused(true);
+            return true;
+        }
+        int x0 = r[0] + 3, y0 = r[1] + 18;
+        if (mx < x0 || my < y0)
+            return true;
+        int col = ((int) mx - x0) / CELDA, fila = ((int) my - y0) / CELDA;
+        if (col >= OBJ_COLUMNAS || fila >= OBJ_FILAS)
+            return true;
+        List<ItemStack> lista = objetosFiltrados();
+        int idx = col + (fila + desplazObjetos) * OBJ_COLUMNAS;
+        if (idx >= lista.size())
+            return true;
+        ItemStack st = lista.get(idx);
+        ResourceLocation id = st == null ? null : BuiltInRegistries.ITEM.getKey(st.getItem());
+        Func f = func(menuObjetos);
+        if (huecoObjetos == 0)
+            f.frec1 = id;
+        else
+            f.frec2 = id;
+        sonido();
+        cerrarVentanitas();
+        return true;
     }
 
     private int[] rectOpciones() {
@@ -1670,14 +2237,16 @@ public class VentanaSemaforo extends AbstractSimiScreen {
         }
         if (selectorPara >= 0)
             return clicSelector(mx, my);
+        if (menuEstilo)
+            return clicMenuEstilo(mx, my);
         if (menuPaleta >= 0)
             return clicPaleta(mx, my);
         if (menuEfecto >= 0) {
             int[] r = rectMenuEfecto();
             if (dentro(mx, my, r[0], r[1] + 1, r[2], r[3] - 2)) {
                 int k = ((int) my - r[1] - 1) / OPCION_ALTO;
-                if (k >= 0 && k < 3)
-                    luces.get(menuEfecto).efecto = k;
+                if (k >= 0 && k < ConfigSemaforo.EFECTOS)
+                    func(menuEfecto).efecto = k;
                 sonido();
             }
             cerrarVentanitas();
@@ -1688,7 +2257,7 @@ public class VentanaSemaforo extends AbstractSimiScreen {
             if (dentro(mx, my, r[0], r[1] + 1, r[2], r[3] - 2)) {
                 int i = ((int) my - r[1] - 1) / OPCION_ALTO;
                 if (i >= 0 && i < Indicacion.values().length)
-                    luces.get(menuIndicacion).indicacion = Indicacion.values()[i];
+                    func(menuIndicacion).indicacion = Indicacion.values()[i];
                 sonido();
             }
             cerrarVentanitas();
@@ -1698,6 +2267,8 @@ public class VentanaSemaforo extends AbstractSimiScreen {
             return clicEnlace(mx, my, boton);
         if (menuOpciones >= 0)
             return clicOpciones(mx, my);
+        if (menuObjetos >= 0)
+            return clicObjetos(mx, my, boton);
 
         if (!dentro(mx, my, campoNombre.getX(), campoNombre.getY() - 2, campoNombre.getWidth() + 12, 13))
             campoNombre.setFocused(false);
@@ -1740,29 +2311,83 @@ public class VentanaSemaforo extends AbstractSimiScreen {
                 sonido();
                 return true;
             }
-            if (fila && dentro(mx, my, guiLeft + DESPL_X, filaY(i), DESPL_ANCHO, DESPL_ALTO)) {
-                cerrarVentanitas();
-                menuIndicacion = i;
+            if (fila && clicFunciones(mx, my, boton, i))
+                return true;
+        }
+        if (!baja && luces.size() < ConfigSemaforo.MAX_LUCES && dentro(mx, my, luzX(0) - 7, placaAbajo() + 4, 14, 14)) {
+            luces.add(new Luz(ConfigSemaforo.BLANCO, Indicacion.SIEMPRE_APAGADA));
+            sonido();
+            return true;
+        }
+        return super.mouseClicked(mx, my, boton);
+    }
+
+    /** Clic en las funciones de la luz i: prioridad, desplegable, fuente, huecos, quitar, anadir y colgante. */
+    private boolean clicFunciones(double mx, double my, int boton, int i) {
+        Luz l = luces.get(i);
+        int n = l.funcs.size();
+        for (int k = 0; k < n; k++) {
+            Func f = l.funcs.get(k);
+            int fy = funcY(i, k), cod = codigo(i, k);
+            if (n > 1 && k > 0 && dentro(mx, my, guiLeft + PRIO_X, fy + 1, 9, 10)) { // subir
+                java.util.Collections.swap(l.funcs, k, k - 1);
                 sonido();
                 return true;
             }
-            if (fila && luces.get(i).colgante() && dentro(mx, my, guiLeft + DESPL_X, enlaceY(i), DESPL_ANCHO, DESPL_ALTO)) {
-                if (luces.get(i).indicacion == Indicacion.REDSTONE) { // desplegable con los tres efectos
+            if (n > 1 && k < n - 1 && dentro(mx, my, guiLeft + PRIO_X, fy + 11, 9, 10)) { // bajar
+                java.util.Collections.swap(l.funcs, k, k + 1);
+                sonido();
+                return true;
+            }
+            if (dentro(mx, my, guiLeft + DESPL_X, fy, anchoDespl(f), DESPL_ALTO)) {
+                cerrarVentanitas();
+                menuIndicacion = cod;
+                sonido();
+                return true;
+            }
+            if (f.redstone()) {
+                if (dentro(mx, my, fuenteX(f), fy + 2, 18, 18)) { // cable <-> frecuencia de Create
+                    f.frecuencia = !f.frecuencia;
+                    sonido();
+                    return true;
+                }
+                if (f.frecuencia)
+                    for (int h = 0; h < 2; h++)
+                        if (dentro(mx, my, huecoX(f, h), fy + 2, 18, 18)) {
+                            if (boton == 1) { // clic derecho: vaciar
+                                if (h == 0)
+                                    f.frec1 = null;
+                                else
+                                    f.frec2 = null;
+                            } else {
+                                abrirMenuObjetos(cod, h);
+                            }
+                            sonido();
+                            return true;
+                        }
+            }
+            if (n > 1 && dentro(mx, my, guiLeft + QUITAR_X, fy + 5, 12, 12)) {
+                l.funcs.remove(k);
+                sonido();
+                return true;
+            }
+            if (k == n - 1 && n < MAXF && dentro(mx, my, guiLeft + ANADIR_X, fy + 5, 12, 12)) {
+                l.funcs.add(new Func(Indicacion.REDSTONE)); // lo mas normal: redstone encima de otra funcion
+                sonido();
+                return true;
+            }
+            if (f.colgante() && dentro(mx, my, guiLeft + COLGANTE_X, colganteY(i, k), COLGANTE_ANCHO, DESPL_ALTO)) {
+                if (f.redstone()) { // desplegable con los efectos
                     cerrarVentanitas();
-                    menuEfecto = i;
+                    menuEfecto = cod;
                 } else {
-                    abrirMenuEnlace(i);
+                    abrirMenuEnlace(cod);
                 }
                 sonido();
                 return true;
             }
         }
-        if (!baja && luces.size() < ConfigSemaforo.MAX_LUCES && dentro(mx, my, luzX(0) - 7, placaAbajo() + 4, 14, 14)) {
-            luces.add(new Luz(ConfigSemaforo.BLANCO, Indicacion.SIEMPRE_APAGADA, null, false, 0));
-            sonido();
-            return true;
-        }
-        return super.mouseClicked(mx, my, boton);
+        return false;
     }
 
     private boolean clicPaleta(double mx, double my) {
@@ -1859,10 +2484,12 @@ public class VentanaSemaforo extends AbstractSimiScreen {
             return true;
         int idx = f + desplazEnlace;
         List<AbrirVentana.Candidato> lista = filtrados();
-        if (idx == 0)
-            luces.get(menuEnlace).enlace = null;
+        if (idx == 0) { // automatico: se vuelve a buscar la mas cercana y se queda fija
+            func(menuEnlace).enlace = null;
+            func(menuEnlace).autoFijo = null;
+        }
         else if (idx - 1 < lista.size())
-            luces.get(menuEnlace).enlace = lista.get(idx - 1).pos();
+            func(menuEnlace).enlace = lista.get(idx - 1).pos();
         else
             return true;
         sonido();
@@ -1874,6 +2501,10 @@ public class VentanaSemaforo extends AbstractSimiScreen {
     public boolean mouseScrolled(double mx, double my, double delta) {
         if (menuEnlace >= 0) {
             desplazEnlace -= (int) Math.signum(delta);
+            return true;
+        }
+        if (menuObjetos >= 0) {
+            desplazObjetos -= (int) Math.signum(delta);
             return true;
         }
         if (pestana == P_GUARDADAS) {
@@ -1895,6 +2526,8 @@ public class VentanaSemaforo extends AbstractSimiScreen {
                 return true;
             }
             if (menuEnlace >= 0 && buscador != null && buscador.keyPressed(key, scan, mods))
+                return true;
+            if (menuObjetos >= 0 && buscadorObjetos != null && buscadorObjetos.keyPressed(key, scan, mods))
                 return true;
             return true;
         }
@@ -1923,6 +2556,8 @@ public class VentanaSemaforo extends AbstractSimiScreen {
     public boolean charTyped(char c, int mods) {
         if (menuEnlace >= 0 && buscador != null)
             return buscador.charTyped(c, mods);
+        if (menuObjetos >= 0 && buscadorObjetos != null)
+            return buscadorObjetos.charTyped(c, mods);
         if (hayVentanita())
             return true;
         if (campoRenombrar != null)
@@ -1951,6 +2586,15 @@ public class VentanaSemaforo extends AbstractSimiScreen {
     /** Rectangulo centrado en el pixel cx (de cx - media a cx + media, ambos incluidos). */
     private static void rectC(GuiGraphics g, int cx, int media, int y0, int y1, int color) {
         g.fill(cx - media, y0, cx + media + 1, y1, color);
+    }
+
+    /**
+     * Numero de la luz i centrado al pixel en un cuadrado de {@code lado} px (impar) del color {@code fondo}: sin
+     * sombra (la sombra lo descentra), blanco sobre colores oscuros y casi negro sobre los claros.
+     */
+    private void numeroCentrado(GuiGraphics g, int i, int x, int y, int lado, int fondo) {
+        int luz = ((fondo >> 16 & 0xFF) * 3 + (fondo >> 8 & 0xFF) * 6 + (fondo & 0xFF)) / 10;
+        textoCentrado(g, String.valueOf(i + 1), x, y, lado, lado, luz > 150 ? 0x1E1E1E : 0xFFFFFF, false);
     }
 
     /** Texto centrado de verdad en una caja (el ancho de la fuente incluye 1 px de espacio al final). */

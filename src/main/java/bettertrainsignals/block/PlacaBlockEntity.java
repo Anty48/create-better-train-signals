@@ -12,7 +12,10 @@ import net.minecraft.world.level.block.state.BlockState;
  */
 public class PlacaBlockEntity extends CopiaBlockEntity {
     public static final int MAX = 6;
+    /** Altura de la placa respecto a la de siempre (y 8..15), en px: puede salirse un poco del bloque. */
+    public static final int MIN_ALTURA = -10, MAX_ALTURA = 3;
     private String texto = "";
+    private int altura;
 
     public PlacaBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlocks.PLACA_BE.get(), pos, state);
@@ -22,8 +25,13 @@ public class PlacaBlockEntity extends CopiaBlockEntity {
         return texto;
     }
 
-    public void setTexto(String nuevo) {
+    public int getAltura() {
+        return altura;
+    }
+
+    public void setTexto(String nuevo, int nuevaAltura) {
         texto = limpiar(nuevo);
+        altura = Math.max(MIN_ALTURA, Math.min(MAX_ALTURA, nuevaAltura));
         setChanged();
         if (level != null && !level.isClientSide)
             level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_ALL);
@@ -42,11 +50,13 @@ public class PlacaBlockEntity extends CopiaBlockEntity {
     protected void saveAdditional(CompoundTag tag) {
         super.saveAdditional(tag);
         tag.putString("Texto", texto);
+        tag.putInt("Altura", altura);
     }
 
     @Override
     public void load(CompoundTag tag) {
         super.load(tag);
         texto = limpiar(tag.getString("Texto"));
+        altura = Math.max(MIN_ALTURA, Math.min(MAX_ALTURA, tag.getInt("Altura")));
     }
 }

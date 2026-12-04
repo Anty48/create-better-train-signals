@@ -715,6 +715,78 @@ def modelos_estilos():
     blockstate("semaforo_bajo", variantes)
 
 
+# ---------------------------------------------------------------- cuarta luz aparte
+# Semaforo alto de 4 luces con la cuarta "aparte": la cabeza es la de 3 y la cuarta va debajo, en una placa
+# octogonal de 10 px (lo que mide de ancho la cabeza estandar en el centro) con su borde, adelantada respecto al
+# poste; detras, una cajita redonda como las de la cabeza y de ella un brazo hasta el poste. No es parte del
+# bloque: la pinta SemaforoRenderer (tintada con los colores del semaforo) en el sitio de la luz, como las
+# bombillas. Se hace en las coordenadas de la primera luz (REF_FOCO); el renderer la baja y la adelanta
+# (SemaforoBlock.posicionCuartaAparte). Dos juegos de texturas: el del estandar (las de su placa) y el de los estilos.
+
+# medias alturas del octogono por franjas de x (desde el centro): fuera el borde, dentro el cuerpo (0.5 px menos)
+OCTOGONO_FUERA = [(0, 2.5, 5), (2.5, 3.5, 4.5), (3.5, 4.5, 3.5), (4.5, 5, 2.5)]
+OCTOGONO_DENTRO = [(0, 2, 4.5), (2, 3, 4), (3, 4, 3), (4, 4.5, 2)]
+
+
+def octogono(xc, yc, z0, z1):
+    """Placa octogonal: cuerpo y borde en piezas que no se solapan (mismo plano, sin Z-fighting)."""
+    def alto(franjas, x):
+        return next((h for a, b, h in franjas if a <= x < b), 0)
+
+    def piezas_franja(a, b, y0, y1, tex):
+        if a == 0:   # la franja del centro va entera, de -b a b
+            return [caja((xc - b, yc + y0, z0), (xc + b, yc + y1, z1), tex, nombre="placa_cuarta")]
+        return [caja((xc - b, yc + y0, z0), (xc - a, yc + y1, z1), tex, nombre="placa_cuarta"),
+                caja((xc + a, yc + y0, z0), (xc + b, yc + y1, z1), tex, nombre="placa_cuarta")]
+
+    piezas = []
+    for a, b, h in OCTOGONO_DENTRO:
+        piezas += piezas_franja(a, b, -h, h, "#cuerpo")
+    cortes = sorted({v for a, b, _ in OCTOGONO_FUERA + OCTOGONO_DENTRO for v in (a, b)})
+    for a, b in zip(cortes, cortes[1:]):
+        fuera, dentro = alto(OCTOGONO_FUERA, a), alto(OCTOGONO_DENTRO, a)
+        if dentro == 0:
+            piezas += piezas_franja(a, b, -fuera, fuera, "#borde")
+        else:
+            piezas += piezas_franja(a, b, dentro, fuera, "#borde") + piezas_franja(a, b, -fuera, -dentro, "#borde")
+    return piezas
+
+
+def modelos_cuarta_luz():
+    viseras, _ = viseras_y_bombilla()
+    xc, yc = REF_FOCO
+    # texturas del estandar: el fondo de su placa (gris claro con grano, se tine con el color 1) y su borde gris
+    fondo = Image.open(os.path.join(ASSETS, "textures", "block", "senal_frente_fondo.png")).convert("RGBA")
+    trozo = fondo.crop((0, 2, 8, 18))
+    tex = Image.new("RGBA", (16, 16))
+    tex.paste(trozo, (0, 0))
+    tex.paste(trozo, (8, 0))
+    tex.save(os.path.join(ASSETS, "textures", "block", "cuarta_fondo.png"))
+    borde = Image.open(os.path.join(ASSETS, "textures", "block", "senal_frente_borde.png")).convert("RGBA")
+    gris = next(c for c in borde.getdata() if c[3] > 0)
+    Image.new("RGBA", (16, 16), gris).save(os.path.join(ASSETS, "textures", "block", "cuarta_borde.png"))
+    juegos = {"": TEX_ESTILO,
+              "_estandar": dict(TEX_ESTILO, cuerpo=f"{MOD}:block/cuarta_fondo", borde=f"{MOD}:block/cuarta_borde",
+                                particle=f"{MOD}:block/cuarta_fondo")}
+    for juego, texturas_ in juegos.items():
+        for visera, sufijo in VISERAS.items():
+            elems = octogono(xc, yc, 5, 6)
+            # cajita redonda detras (como las tapas de la cabeza) y el brazo hasta el poste: mas estrecho que el
+            # mastil (sin caras en el mismo plano que las suyas) y metido 0.75 px dentro de el
+            elems += [caja((xc - 1, yc - 2, 6), (xc + 1, yc + 2, 7.5), "#trasera", nombre="caja"),
+                      caja((xc - 2, yc - 1, 6), (xc - 1, yc + 1, 7.5), "#trasera", nombre="caja"),
+                      caja((xc + 1, yc - 1, 6), (xc + 2, yc + 1, 7.5), "#trasera", nombre="caja"),
+                      caja((xc - 0.75, yc - 0.75, 7.5), (xc + 0.75, yc + 0.75, 6.75 + ADELANTO_CUARTA), "#cuerpo",
+                           nombre="brazo")]
+            elems += viseras_de(visera, viseras)
+            escribir(f"models/block/cuarta_luz{juego}{sufijo}.json", {
+                "credit": "Modelo generado por tools/generar_recursos.py con piezas del semaforo de Anty48",
+                "textures": texturas_, "elements": tintar_cuerpo(elems)})
+
+
+ADELANTO_CUARTA = 4   # px que se adelanta la placa (tiene que coincidir con SemaforoBlock.ADELANTO_CUARTA)
+
+
 # ---------------------------------------------------------------- poste
 def modelos_poste():
     m = leer("standar_signal_post.json")
@@ -802,18 +874,29 @@ def modelos_poste():
 
     # poste con placa: el poste y una placa negra delante (cara norte); el texto lo pinta PlacaRenderer.
     # En el copycat solo el poste copia el material: la placa usa su propia textura y ModeloCopia no la toca.
+    # poste con placa: el bloque es solo el poste; la placa negra la pinta PlacaRenderer (con su texto) a la altura
+    # que escoja el jugador (PlacaBlockEntity.altura, de pixel en pixel, puede salirse un poco del bloque). El item
+    # lleva la placa en su sitio de siempre. En el copycat solo el poste copia el material.
     placa = caja((4, 8, 4.5), (12, 15, 6), "#placa", nombre="placa")
+    escribir("models/block/placa_poste.json", {
+        "textures": {"placa": "minecraft:block/black_concrete", "particle": "minecraft:block/black_concrete"},
+        "elements": [copy.deepcopy(placa)]})
     for sufijo, base in (("", modelos["poste"]), ("_sin_base", modelos["poste_sin_base"])):
         normal = {"parent": "block/block", "loader": "forge:elements", "transform": TRANSFORM_POSTE,
-                  "render_type": "minecraft:cutout", "textures": dict(tex, placa="minecraft:block/black_concrete"),
-                  "elements": base["elements"] + [placa]}
+                  "render_type": "minecraft:cutout", "textures": dict(tex),
+                  "elements": base["elements"]}
         escribir(f"models/block/poste_placa{sufijo}.json", normal)
         escribir_diagonal(f"models/block/poste_placa{sufijo}.json", normal)
         cc = copycat(dict(normal, elements=base["elements"]))
-        cc["textures"]["placa"] = "minecraft:block/black_concrete"
-        cc["elements"].append(copy.deepcopy(placa))
         escribir(f"models/block/poste_placa{sufijo}_copycat.json", cc)
         escribir_diagonal(f"models/block/poste_placa{sufijo}_copycat.json", cc)
+        if sufijo == "":   # items: con la placa
+            escribir("models/item/poste_placa_semaforo.json", dict(normal, textures=dict(tex, placa="minecraft:block/black_concrete"),
+                                                                  elements=base["elements"] + [copy.deepcopy(placa)]))
+            cci = copy.deepcopy(cc)
+            cci["textures"]["placa"] = "minecraft:block/black_concrete"
+            cci["elements"].append(copy.deepcopy(placa))
+            escribir("models/item/poste_placa_semaforo_copycat.json", cci)
     giro = {"north": 0, "east": 90, "south": 180, "west": 270}
     for bloque, sufijo in (("poste_placa_semaforo", ""), ("poste_placa_semaforo_copycat", "_copycat")):
         variantes = {}
@@ -823,7 +906,6 @@ def modelos_poste():
                     m = f"{MOD}:block/poste_placa{'' if b == 'true' else '_sin_base'}{sufijo}{'_diag' if diag == 'true' else ''}"
                     variantes[f"base={b},facing={f},diagonal={diag}"] = dict({"model": m}, **({"y": y} if y else {}))
         blockstate(bloque, variantes)
-        escribir(f"models/item/{bloque}.json", {"parent": f"{MOD}:block/poste_placa{sufijo}"})
 
 
 # ---------------------------------------------------------------- texturas
@@ -1067,12 +1149,12 @@ BORDE_CUERPO = (184, 184, 184, 255)
 TRAMA = ((64, 64, 64, 255), (48, 48, 48, 255))
 LINEA_FONDO = (120, 120, 120, 255)
 
-ANCHO, ALTO = 256, 200   # deben coincidir con VentanaSemaforo
+ANCHO, ALTO = 320, 220   # deben coincidir con VentanaSemaforo (textura de 512 x 256)
 CABECERA, SEPARADOR, PIE = 15, 5, 30
 
 
 def ventana():
-    im = Image.new("RGBA", (256, 256), (0, 0, 0, 0))
+    im = Image.new("RGBA", (512, 256), (0, 0, 0, 0))
     px = im.load()
 
     def fila_barra(y, luz, medio, sombra, primera=False, ultima=False):
@@ -1324,6 +1406,7 @@ if __name__ == "__main__":
     textura_copycat_poste()  # coloca las zonas y pinta la textura
     modelos_poste()          # segunda pasada, ya con las zonas colocadas
     modelos_estilos()
+    modelos_cuarta_luz()
     texturas()
     modelos_baliza()
     ventana()

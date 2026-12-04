@@ -52,6 +52,7 @@ public record AbrirVentana(BlockPos pos, String nombre, CompoundTag config, Bloc
                 candidatos.add(new Candidato(e.pos(), e.nombre(), info(be.getLevel(), e.pos())));
         candidatos.sort(Comparator.comparing(Candidato::nombre, AbrirVentana::compararNatural));
 
+        be.resolverAutos(); // el automatico de cada funcion queda fijo en su configuracion
         BlockPos auto = be.objetivoAutomatico();
         RegistroSemaforos.Entrada deAuto = auto == null ? null : registro.get(be.getLevel().dimension(), auto);
         // una senal normal de Create se pone en rojo pero nunca en anuncio de parada

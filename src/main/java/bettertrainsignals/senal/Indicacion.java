@@ -5,8 +5,8 @@ import java.util.Locale;
 import net.minecraft.network.chat.Component;
 
 /**
- * Lo que representa una luz del semaforo: cuando se enciende.
- * Dos luces con la misma indicacion se encienden a la vez. El orden es el del desplegable de la ventana.
+ * Una funcion de una luz del semaforo: cuando se enciende. Una luz puede tener varias (por orden de prioridad).
+ * Dos luces con la misma funcion se encienden a la vez. El orden es el del desplegable de la ventana.
  */
 public enum Indicacion {
     /** Seccion libre y ninguna luz de anuncio (de parada o de precaucion) encendida. */
@@ -39,6 +39,11 @@ public enum Indicacion {
     /** Indicaciones que restringen el paso: mientras una se mantiene encendida por su retardo, no hay via libre. */
     public boolean restrictiva() {
         return this == VIA_OCUPADA || this == ANUNCIO_PARADA || this == ANUNCIO_PRECAUCION || this == OCUPADA_DESVIO_LIBRE;
+    }
+
+    /** Depende del estado de la via (y de los semaforos de delante): dos de estas en una luz no se distinguen. */
+    public boolean deVia() {
+        return this != REDSTONE && this != SIEMPRE_APAGADA;
     }
 
     public static Indicacion porNombre(String nombre, Indicacion porDefecto) {
